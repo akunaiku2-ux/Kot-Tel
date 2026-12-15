@@ -7,9 +7,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import java.io.IOException
 import java.util.Locale
 import javax.inject.Inject
@@ -34,60 +36,15 @@ public interface FetchSink {
 }
 
 @Singleton
-public class OkHttpLinkFetcher @Inject constructor(
-    private val client: OkHttpClient,
-) {
+public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpClient) {
+    @Suppress("TooGenericExceptionCaught")
     public suspend fun fetch(request: LinkRequest, sink: FetchSink): FetchResult = withContext(Dispatchers.IO) {
         require(request.maxBytes > 0L)
         val parsed = request.url.toHttpUrlOrNull() ?: throw IOException("Invalid HTTP URL")
         require(parsed.scheme.lowercase(Locale.ROOT) in setOf("http", "https"))
-        val response =
-            client
-                .newCall(
-                    Request
-                        .Builder()
-                        .url(parsed)
-                        .header("Accept-Encoding", "identity")
-                        .build(),
-                ).execute()
+        val response = execute(parsed)
         try {
-            if (parsed.isHttps && !response.request.url.isHttps) {
-                throw IOException("Refusing HTTPS downgrade redirect")
-            }
-            if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
-            val declared = response.body.contentLength().takeIf { it >= 0L }
-            if (declared != null &&
-                declared > request.maxBytes
-            ) {
-                throw IOException("Remote file exceeds configured size limit")
-            }
-            val fileName =
-                safeFileName(
-                    request.displayName
-                        ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
-                    parsed.pathSegments
-                        .lastOrNull()
-                        .orEmpty()
-                        .ifBlank { "download" },
-                )
-            val contentType = response.body.contentType()?.toString()
-            val supportsRanges = response.header("Accept-Ranges")?.equals("bytes", ignoreCase = true) == true
-            sink.begin(fileName, contentType, declared)
-            val buffer = ByteArray(BUFFER_BYTES)
-            var total = 0L
-            response.body.byteStream().use { input ->
-                while (true) {
-                    coroutineContext.ensureActive()
-                    val count = input.read(buffer)
-                    if (count < 0) break
-                    total = Math.addExact(total, count.toLong())
-                    if (total > request.maxBytes) throw IOException("Remote file exceeds configured size limit")
-                    sink.append(total - count, buffer, count)
-                }
-            }
-            val result = FetchResult(fileName, contentType, total, supportsRanges)
-            sink.complete(result)
-            result
+            consumeResponse(request, sink, parsed, response)
         } catch (cancelled: CancellationException) {
             withContext(NonCancellable) { sink.discard() }
             throw cancelled
@@ -97,6 +54,58 @@ public class OkHttpLinkFetcher @Inject constructor(
         } finally {
             response.close()
         }
+    }
+
+    private fun execute(url: HttpUrl): Response =
+        client
+            .newCall(
+                Request
+                    .Builder()
+                    .url(url)
+                    .header("Accept-Encoding", "identity")
+                    .build(),
+            ).execute()
+
+    private suspend fun consumeResponse(
+        request: LinkRequest,
+        sink: FetchSink,
+        url: HttpUrl,
+        response: Response,
+    ): FetchResult {
+        if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
+        if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
+        val declared = response.body.contentLength().takeIf { it >= 0L }
+        if (declared != null && declared > request.maxBytes) throw IOException("Remote file exceeds configured size limit")
+        val fileName = responseFileName(request, url, response)
+        val contentType = response.body.contentType()?.toString()
+        val supportsRanges = response.header("Accept-Ranges")?.equals("bytes", ignoreCase = true) == true
+        sink.begin(fileName, contentType, declared)
+        val total = copyResponseBody(request, sink, response)
+        val result = FetchResult(fileName, contentType, total, supportsRanges)
+        sink.complete(result)
+        return result
+    }
+
+    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String =
+        safeFileName(
+            request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
+            url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
+        )
+
+    private suspend fun copyResponseBody(request: LinkRequest, sink: FetchSink, response: Response): Long {
+        val buffer = ByteArray(BUFFER_BYTES)
+        var total = 0L
+        response.body.byteStream().use { input ->
+            while (true) {
+                coroutineContext.ensureActive()
+                val count = input.read(buffer)
+                if (count < 0) break
+                total = Math.addExact(total, count.toLong())
+                if (total > request.maxBytes) throw IOException("Remote file exceeds configured size limit")
+                sink.append(total - count, buffer, count)
+            }
+        }
+        return total
     }
 
     private companion object {

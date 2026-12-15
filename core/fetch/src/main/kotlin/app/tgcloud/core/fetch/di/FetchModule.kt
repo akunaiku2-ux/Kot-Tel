@@ -17,15 +17,13 @@ public object FetchModule {
     private const val MAX_FETCH_DURATION_HOURS = 6L
 
     @Provides @Singleton
-    public fun client(): OkHttpClient =
-        OkHttpClient
-            .Builder()
-            .connectTimeout(20, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
-            .callTimeout(MAX_FETCH_DURATION_HOURS, TimeUnit.HOURS)
-            .followRedirects(true)
-            .followSslRedirects(true)
-            .build()
+    public fun client(): OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS)
+        .callTimeout(MAX_FETCH_DURATION_HOURS, TimeUnit.HOURS)
+        .followRedirects(true)
+        .followSslRedirects(true)
+        .build()
 
     @Provides @Singleton
     public fun controller(transfers: TransferController): LinkFetchController = LinkFetchControllerImpl(transfers)
