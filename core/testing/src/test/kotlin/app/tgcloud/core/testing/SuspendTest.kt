@@ -11,7 +11,7 @@ internal fun <T> runImmediate(block: suspend () -> T): T {
         object : Continuation<T> {
             override val context = EmptyCoroutineContext
 
-            override fun resumeWith(resumeResult: Result<T>): Unit {
+            override fun resumeWith(resumeResult: Result<T>) {
                 result = resumeResult
             }
         },

@@ -11,11 +11,7 @@ public class FakeByteSource(bytes: ByteArray) : RandomAccessByteSource {
     override val sizeBytes: Long
         get() = content.size.toLong()
 
-    override suspend fun readAt(
-        offsetBytes: Long,
-        requestedBytes: Int,
-        cancellation: CancellationSignal,
-    ): ByteArray {
+    override suspend fun readAt(offsetBytes: Long, requestedBytes: Int, cancellation: CancellationSignal): ByteArray {
         cancellation.throwIfCancellationRequested()
         require(offsetBytes >= 0L) { "Read offset must not be negative." }
         require(requestedBytes >= 0) { "Requested byte count must not be negative." }

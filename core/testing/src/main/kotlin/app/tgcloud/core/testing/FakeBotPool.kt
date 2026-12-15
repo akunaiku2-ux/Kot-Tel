@@ -12,10 +12,7 @@ import app.tgcloud.core.model.TelegramAccountId
 import app.tgcloud.core.telegram.TelegramClient
 
 /** Deterministic least-leased fake pool; it does not model TDLib or Telegram rate limits. */
-public class FakeBotPool(
-    clients: List<TelegramClient>,
-    private val timeSource: TimeSource,
-) : BotPool {
+public class FakeBotPool(clients: List<TelegramClient>, private val timeSource: TimeSource) : BotPool {
     private val lock: Any = Any()
     private val clientsById: Map<TelegramAccountId, TelegramClient> = clients.associateBy { it.accountId }
     private val activeLeases: MutableMap<TelegramAccountId, Int> =
@@ -26,12 +23,12 @@ public class FakeBotPool(
         require(clientsById.size == clients.size) { "Fake bot pool account ids must be unique." }
     }
 
-    public fun setCooldown(cooldown: AccountCooldown): Unit {
+    public fun setCooldown(cooldown: AccountCooldown) {
         require(cooldown.accountId in clientsById) { "Cooldown account is not in this fake pool." }
         synchronized(lock) { cooldowns[cooldown.accountId] = cooldown }
     }
 
-    public fun clearCooldown(accountId: TelegramAccountId): Unit {
+    public fun clearCooldown(accountId: TelegramAccountId) {
         synchronized(lock) { cooldowns.remove(accountId) }
     }
 
@@ -39,10 +36,7 @@ public class FakeBotPool(
         activeLeases[accountId] ?: 0
     }
 
-    override suspend fun acquire(
-        request: BotPoolRequest,
-        cancellation: CancellationSignal,
-    ): BotPoolAcquireResult {
+    override suspend fun acquire(request: BotPoolRequest, cancellation: CancellationSignal): BotPoolAcquireResult {
         cancellation.throwIfCancellationRequested()
         val now = timeSource.wallTime()
         return synchronized(lock) {
@@ -71,14 +65,12 @@ public class FakeBotPool(
         }
     }
 
-    private inner class FakeLease(
-        override val client: TelegramClient,
-    ) : BotLease {
+    private inner class FakeLease(override val client: TelegramClient) : BotLease {
         private var closed: Boolean = false
 
         override val accountId: TelegramAccountId = client.accountId
 
-        override fun close(): Unit {
+        override fun close() {
             synchronized(lock) {
                 if (closed) return
                 closed = true

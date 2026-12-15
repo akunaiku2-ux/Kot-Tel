@@ -13,7 +13,7 @@ import org.junit.Test
 /** Contract tests for scoped index compare-and-set semantics. */
 public class DriveIndexStoreTest {
     @Test
-    public fun compareAndSetRejectsStaleRevisionAndScopesAreIsolated(): Unit {
+    public fun compareAndSetRejectsStaleRevisionAndScopesAreIsolated() {
         val store = InMemoryDriveIndexStore()
         val scope = IndexScope(TelegramAccountId("account-a"), TelegramChatId(-100L))
         val empty = runImmediate { store.load(scope) }
@@ -29,8 +29,11 @@ public class DriveIndexStoreTest {
         val stale = runImmediate { store.compareAndSet(scope, 0L, replacement) }
         assertTrue(stale is IndexWriteResult.Conflict)
         assertEquals(1L, (stale as IndexWriteResult.Conflict).current.revision)
-        assertEquals(0L, runImmediate {
-            store.load(IndexScope(TelegramAccountId("account-b"), TelegramChatId(-100L)))
-        }.revision)
+        assertEquals(
+            0L,
+            runImmediate {
+                store.load(IndexScope(TelegramAccountId("account-b"), TelegramChatId(-100L)))
+            }.revision,
+        )
     }
 }

@@ -12,17 +12,17 @@ import app.tgcloud.core.model.TelegramMessageId
 import app.tgcloud.core.model.TelegramMessageRef
 import app.tgcloud.core.model.UploadPartClaimResult
 import app.tgcloud.core.model.UploadPartState
-import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 
 /** Contract tests for idempotency, uncertainty, and fencing semantics. */
 public class UploadPartLedgerTest {
     private val now: Instant = Instant.parse("2026-12-15T12:00:00Z")
 
     @Test
-    public fun samePartAndDigestIsIdempotentAndUncertainSendRequiresReconciliation(): Unit {
+    public fun samePartAndDigestIsIdempotentAndUncertainSendRequiresReconciliation() {
         val ledger = InMemoryUploadPartLedger()
         val part = identity()
         val first = runImmediate { ledger.claim(part, now, now.plusSeconds(30)) }
@@ -53,7 +53,7 @@ public class UploadPartLedgerTest {
     }
 
     @Test
-    public fun confirmedUploadIsReturnedForRepeatedClaimAndChangedChecksumConflicts(): Unit {
+    public fun confirmedUploadIsReturnedForRepeatedClaimAndChangedChecksumConflicts() {
         val ledger = InMemoryUploadPartLedger()
         val part = identity()
         val claimed = runImmediate { ledger.claim(part, now, now.plusSeconds(30)) } as UploadPartClaimResult.Claimed
@@ -64,18 +64,24 @@ public class UploadPartLedgerTest {
             messageId = TelegramMessageId(1L),
         )
         assertEquals(LedgerMutationResult.APPLIED, runImmediate { ledger.markUploaded(claimed.claim, remote, now) })
-        assertEquals(UploadPartClaimResult.AlreadyUploaded(remote), runImmediate {
-            ledger.claim(part, now.plusSeconds(1), now.plusSeconds(31))
-        })
+        assertEquals(
+            UploadPartClaimResult.AlreadyUploaded(remote),
+            runImmediate {
+                ledger.claim(part, now.plusSeconds(1), now.plusSeconds(31))
+            },
+        )
 
         val changed = part.copy(storedSha256 = Sha256Digest("b".repeat(64)))
-        assertEquals(UploadPartClaimResult.IdentityConflict, runImmediate {
-            ledger.claim(changed, now.plusSeconds(1), now.plusSeconds(31))
-        })
+        assertEquals(
+            UploadPartClaimResult.IdentityConflict,
+            runImmediate {
+                ledger.claim(changed, now.plusSeconds(1), now.plusSeconds(31))
+            },
+        )
     }
 
     @Test
-    public fun expiredPreSendClaimCanBeFencedAndReclaimed(): Unit {
+    public fun expiredPreSendClaimCanBeFencedAndReclaimed() {
         val ledger = InMemoryUploadPartLedger()
         val part = identity()
         val firstResult = runImmediate { ledger.claim(part, now, now.plusSeconds(1)) }

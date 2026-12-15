@@ -13,7 +13,7 @@ import org.junit.Test
 /** Contract tests for plain/stored byte accounting and random-access fakes. */
 public class FakeChunkServicesTest {
     @Test
-    public fun testOnlyCodecReportsPlainAndStoredSizesSeparatelyAndReadsRanges(): Unit {
+    public fun testOnlyCodecReportsPlainAndStoredSizesSeparatelyAndReadsRanges() {
         val plaintext = byteArrayOf(1, 2, 3, 4, 5)
         val fileId = FileId("file-a")
         val key = runImmediate { InMemoryFileKeyStore().create(fileId) }

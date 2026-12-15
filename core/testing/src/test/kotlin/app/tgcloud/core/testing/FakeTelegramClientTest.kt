@@ -9,15 +9,15 @@ import app.tgcloud.core.model.PartKey
 import app.tgcloud.core.model.Sha256Digest
 import app.tgcloud.core.model.TelegramAccountId
 import app.tgcloud.core.model.TelegramChatId
-import java.security.MessageDigest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.security.MessageDigest
 
 /** Contract test for stored-byte upload and exact range reads. */
 public class FakeTelegramClientTest {
     @Test
-    public fun sendFindAndReadRangeUseStoredBytesAndPartIdentity(): Unit {
+    public fun sendFindAndReadRangeUseStoredBytesAndPartIdentity() {
         val stored = byteArrayOf(10, 20, 30, 40)
         val account = TelegramAccountId("account-a")
         val chat = TelegramChatId(-100L)

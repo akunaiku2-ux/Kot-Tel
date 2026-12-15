@@ -60,11 +60,11 @@ public class InMemorySyncCheckpointStore : SyncCheckpointStore {
         checkpoints[scope]
     }
 
-    override suspend fun put(checkpoint: SyncCheckpoint): Unit {
+    override suspend fun put(checkpoint: SyncCheckpoint) {
         synchronized(lock) { checkpoints[checkpoint.scope] = checkpoint }
     }
 
-    override suspend fun clear(scope: IndexScope): Unit {
+    override suspend fun clear(scope: IndexScope) {
         synchronized(lock) { checkpoints.remove(scope) }
     }
 }
@@ -74,7 +74,7 @@ public class FakeSyncCoordinator : SyncCoordinator {
     private val lock: Any = Any()
     private val results: MutableMap<IndexScope, MutableList<SyncResult>> = linkedMapOf()
 
-    public fun enqueue(scope: IndexScope, result: SyncResult): Unit {
+    public fun enqueue(scope: IndexScope, result: SyncResult) {
         synchronized(lock) {
             results.getOrPut(scope) { mutableListOf() }.add(result)
         }

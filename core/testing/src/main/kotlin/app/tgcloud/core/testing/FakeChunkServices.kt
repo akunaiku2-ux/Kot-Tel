@@ -33,7 +33,7 @@ public class InMemoryFileKeyStore : FileKeyStore {
         keys[fileId]
     }
 
-    override suspend fun delete(fileId: FileId): Unit {
+    override suspend fun delete(fileId: FileId) {
         synchronized(lock) { keys.remove(fileId) }
     }
 }
@@ -96,10 +96,7 @@ public class FakeChunkCryptor : ChunkCryptor {
 }
 
 /** Plaintext range fake for consumers that need to test the ChunkReader contract without cryptography. */
-public class FakeChunkReader(
-    override val manifest: ChunkManifest,
-    plaintext: ByteArray,
-) : ChunkReader {
+public class FakeChunkReader(override val manifest: ChunkManifest, plaintext: ByteArray) : ChunkReader {
     private val content: ByteArray = plaintext.copyOf()
 
     init {

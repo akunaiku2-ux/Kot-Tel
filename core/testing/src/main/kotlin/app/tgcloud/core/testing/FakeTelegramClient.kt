@@ -26,6 +26,7 @@ public data class FakeSentPart(
 )
 
 /** In-memory Telegram boundary fake. It makes no claim about Telegram's runtime limits or behavior. */
+@Suppress("TooManyFunctions")
 public class FakeTelegramClient(
     override val accountId: TelegramAccountId,
     initialAuthState: TelegramAuthState = TelegramAuthState.Ready,
@@ -47,27 +48,27 @@ public class FakeTelegramClient(
         return AutoCloseable { synchronized(lock) { observers.remove(observer) } }
     }
 
-    override suspend fun submitPhoneNumber(phoneNumber: String, cancellation: CancellationSignal): Unit {
+    override suspend fun submitPhoneNumber(phoneNumber: String, cancellation: CancellationSignal) {
         cancellation.throwIfCancellationRequested()
         require(phoneNumber.isNotBlank()) { "Phone number must not be blank." }
         updateAuthState(TelegramAuthState.WaitingForCode)
     }
 
-    override suspend fun submitCode(code: CharArray, cancellation: CancellationSignal): Unit {
+    override suspend fun submitCode(code: CharArray, cancellation: CancellationSignal) {
         cancellation.throwIfCancellationRequested()
         require(code.isNotEmpty()) { "Code must not be empty." }
         check(authState() == TelegramAuthState.WaitingForCode) { "Fake client is not waiting for a code." }
         updateAuthState(TelegramAuthState.Ready)
     }
 
-    override suspend fun submitPassword(password: CharArray, cancellation: CancellationSignal): Unit {
+    override suspend fun submitPassword(password: CharArray, cancellation: CancellationSignal) {
         cancellation.throwIfCancellationRequested()
         require(password.isNotEmpty()) { "Password must not be empty." }
         check(authState() == TelegramAuthState.WaitingForPassword) { "Fake client is not waiting for a password." }
         updateAuthState(TelegramAuthState.Ready)
     }
 
-    override suspend fun logOut(cancellation: CancellationSignal): Unit {
+    override suspend fun logOut(cancellation: CancellationSignal) {
         cancellation.throwIfCancellationRequested()
         updateAuthState(TelegramAuthState.LoggedOut)
     }
@@ -128,7 +129,7 @@ public class FakeTelegramClient(
         return TelegramStorageOptimizationResult(removedCacheFileCount = 0, freedBytes = 0L)
     }
 
-    override fun close(): Unit {
+    override fun close() {
         updateAuthState(TelegramAuthState.Closed)
         synchronized(lock) { observers.clear() }
     }
@@ -156,10 +157,7 @@ public class FakeTelegramClient(
         listeners.forEach { it(next) }
     }
 
-    private suspend fun readAll(
-        source: RandomAccessByteSource,
-        cancellation: CancellationSignal,
-    ): ByteArray {
+    private suspend fun readAll(source: RandomAccessByteSource, cancellation: CancellationSignal): ByteArray {
         require(source.sizeBytes <= Int.MAX_VALUE.toLong()) { "Fake client cannot buffer more than a JVM array." }
         val result = ByteArray(source.sizeBytes.toInt())
         var offset = 0

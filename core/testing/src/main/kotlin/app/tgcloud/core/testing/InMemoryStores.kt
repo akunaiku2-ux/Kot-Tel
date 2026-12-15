@@ -25,11 +25,11 @@ public class InMemoryTelegramAccountStore : TelegramAccountStore {
             .sortedBy { it.id.value }
     }
 
-    override suspend fun upsert(account: TelegramAccount): Unit {
+    override suspend fun upsert(account: TelegramAccount) {
         synchronized(lock) { accounts[account.id] = account }
     }
 
-    override suspend fun remove(accountId: TelegramAccountId): Unit {
+    override suspend fun remove(accountId: TelegramAccountId) {
         synchronized(lock) { accounts.remove(accountId) }
     }
 }
@@ -49,7 +49,7 @@ public class InMemoryFileCatalog : FileCatalog {
             .sortedBy { it.id.value }
     }
 
-    override suspend fun upsert(file: DriveFile): Unit {
+    override suspend fun upsert(file: DriveFile) {
         synchronized(lock) { files[file.id] = file }
     }
 
@@ -73,11 +73,11 @@ public class InMemoryAccountCooldownStore : AccountCooldownStore {
         cooldowns.values.sortedBy { it.accountId.value }
     }
 
-    override suspend fun put(cooldown: AccountCooldown): Unit {
+    override suspend fun put(cooldown: AccountCooldown) {
         synchronized(lock) { cooldowns[cooldown.accountId] = cooldown }
     }
 
-    override suspend fun clear(accountId: TelegramAccountId): Unit {
+    override suspend fun clear(accountId: TelegramAccountId) {
         synchronized(lock) { cooldowns.remove(accountId) }
     }
 }

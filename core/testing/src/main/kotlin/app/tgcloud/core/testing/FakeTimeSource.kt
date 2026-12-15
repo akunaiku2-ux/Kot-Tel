@@ -5,10 +5,7 @@ import java.time.Duration
 import java.time.Instant
 
 /** Deterministic test clock. Wall time can move independently to model user/device clock changes. */
-public class FakeTimeSource(
-    initialWallTime: Instant,
-    initialMonotonicMillis: Long = 0L,
-) : TimeSource {
+public class FakeTimeSource(initialWallTime: Instant, initialMonotonicMillis: Long = 0L) : TimeSource {
     private var wallClock: Instant = initialWallTime
     private var elapsedMillis: Long = initialMonotonicMillis
 
@@ -23,19 +20,19 @@ public class FakeTimeSource(
     override fun monotonicMillis(): Long = elapsedMillis
 
     @Synchronized
-    public fun setWallTime(value: Instant): Unit {
+    public fun setWallTime(value: Instant) {
         wallClock = value
     }
 
     @Synchronized
-    public fun advanceBy(duration: Duration): Unit {
+    public fun advanceBy(duration: Duration) {
         require(!duration.isNegative) { "Fake time cannot advance by a negative duration." }
         wallClock = wallClock.plus(duration)
         elapsedMillis = Math.addExact(elapsedMillis, duration.toMillis())
     }
 
     @Synchronized
-    public fun advanceMonotonicBy(milliseconds: Long): Unit {
+    public fun advanceMonotonicBy(milliseconds: Long) {
         require(milliseconds >= 0L) { "Monotonic time cannot move backwards." }
         elapsedMillis = Math.addExact(elapsedMillis, milliseconds)
     }

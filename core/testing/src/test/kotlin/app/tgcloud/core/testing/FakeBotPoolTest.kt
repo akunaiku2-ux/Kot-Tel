@@ -7,15 +7,15 @@ import app.tgcloud.core.model.AccountCooldown
 import app.tgcloud.core.model.AccountCooldownReason
 import app.tgcloud.core.model.TelegramAccountId
 import app.tgcloud.core.telegram.TelegramAuthState
-import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 
 /** Contract tests for pool lease, cooldown, and fake-auth behavior. */
 public class FakeBotPoolTest {
     @Test
-    public fun selectionIsLeastLeasedAndCooldownReturnsResumeAt(): Unit {
+    public fun selectionIsLeastLeasedAndCooldownReturnsResumeAt() {
         val now = Instant.parse("2026-12-15T12:00:00Z")
         val clock = FakeTimeSource(now)
         val accountA = TelegramAccountId("account-a")
@@ -43,7 +43,7 @@ public class FakeBotPoolTest {
     }
 
     @Test
-    public fun fakeClientAuthObserverReceivesTransitionsAndRangeReadsReturnExactBytes(): Unit {
+    public fun fakeClientAuthObserverReceivesTransitionsAndRangeReadsReturnExactBytes() {
         val account = TelegramAccountId("account-a")
         val client = FakeTelegramClient(account, initialAuthState = TelegramAuthState.LoggedOut)
         val observed = mutableListOf<TelegramAuthState>()
