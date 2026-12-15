@@ -1,6 +1,9 @@
 package app.tgcloud.core.backup.data
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -35,8 +38,11 @@ public class BackupControllerImpl
 
         override suspend fun upsertRule(rule: BackupRule): String {
             require(rule.sourceUri.isNotBlank() && rule.destFolderId.isNotBlank())
-            require(rule.periodicHours == 0 || rule.periodicHours >= 1)
+            require(rule.periodicHours >= 0)
             require(rule.keepVersions >= 0)
+            val treeUri = Uri.parse(rule.sourceUri)
+            require(DocumentsContract.isTreeUri(treeUri)) { "Backup source must be a SAF tree URI" }
+            context.contentResolver.takePersistableUriPermission(treeUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
             dao.putRule(rule.toEntity())
             val unique = "backup:${rule.id}"
             if (rule.enabled && rule.periodicHours > 0) {

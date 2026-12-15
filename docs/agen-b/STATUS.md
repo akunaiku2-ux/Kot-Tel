@@ -21,8 +21,8 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 ## Status integrasi/kejujuran
 
 - Transfer persisten, kebijakan network/cooldown/retry, HTTP fetcher, loopback/Media3 bridge, cache, SAF scanner/backup scheduling, dan torrent policy tersedia sebagai implementasi awal.
-- Transfer gateway gagal eksplisit sampai kontrak A v0 tersedia. `PartRangeSource` juga placeholder, sehingga stream belum dapat membaca file sungguhan. OkHttp fetcher belum tersambung ke gateway, jadi jalur `FETCH` queue belum bekerja end-to-end.
-- Backup belum memiliki sinkronisasi remote/versioning yang tuntas; fingerprint dicatat oleh scan worker setelah enqueue, bukan setelah transfer sukses. Pemulihan/retensi remote belum dapat diklaim end-to-end.
+- Transfer gateway gagal eksplisit sampai kontrak A v0 tersedia. `PartRangeSource` juga placeholder, sehingga stream belum dapat membaca file sungguhan. OkHttp fetcher belum tersambung ke gateway, jadi jalur `FETCH` queue belum bekerja end-to-end; ledger job_parts belum dipakai untuk resume idempoten per-part.
+- Backup mengambil persistable SAF tree permission dan menjadwalkan scan, tetapi belum memiliki sinkronisasi remote/versioning yang tuntas; fingerprint dicatat setelah enqueue, bukan setelah transfer sukses. Pemulihan/retensi remote belum dapat diklaim end-to-end.
 - Foreground worker transfer membuat notification channel, tetapi service shells transfer/torrent belum diluncurkan oleh controller atau memiliki actions/progress terintegrasi.
 - Torrent dengan sengaja mengembalikan `UNSUPPORTED_ENGINE`; tidak ada native jlibtorrent di APK.
 - Belum ada Android unit/instrumentation/device test, build APK, tes kredensial nyata, atau pengukuran performa perangkat. Skenario usulan ada di `tests/integration/agen-b/SCENARIOS.md`.
