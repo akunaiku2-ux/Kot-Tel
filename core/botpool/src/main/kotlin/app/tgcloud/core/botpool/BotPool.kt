@@ -47,8 +47,5 @@ public interface BotLease : AutoCloseable {
  */
 public interface BotPool {
     /** Acquires an eligible account lease or returns a deferred/no-account result. */
-    public suspend fun acquire(
-        request: BotPoolRequest,
-        cancellation: CancellationSignal,
-    ): BotPoolAcquireResult
+    public suspend fun acquire(request: BotPoolRequest, cancellation: CancellationSignal): BotPoolAcquireResult
 }
