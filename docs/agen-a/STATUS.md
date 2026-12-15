@@ -8,7 +8,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
 - PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI annotations membantu memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, dan Sync. Run `49505258678` gagal di Telegram dengan 17 findings; sepuluh anotasi `SpacingBetweenDeclarationsWithComments` pada auth/failure types telah dikoreksi. Helper sementara kini mengagregasi findings ke satu anotasi agar rerun bisa menunjukkan sisa temuan.
+- CI annotations membantu memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, dan Sync. Telegram run `49505258678` menemukan 17 findings, termasuk sepuluh spacing pada auth/failure types. Rerun `49518779081` memberi detail tujuh sisanya: format class signature `TelegramOperationException` dan function signature `TelegramClientProvider.open`; keduanya sudah dikoreksi, helper sementara masih ada sampai rerun.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.

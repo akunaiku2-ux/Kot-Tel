@@ -61,10 +61,8 @@ public sealed interface TelegramFailure {
 }
 
 /** Exception wrapper that carries a sanitized [TelegramFailure]. */
-public class TelegramOperationException(
-    public val failure: TelegramFailure,
-    cause: Throwable? = null,
-) : Exception("Telegram operation failed.", cause)
+public class TelegramOperationException(public val failure: TelegramFailure, cause: Throwable? = null) :
+    Exception("Telegram operation failed.", cause)
 
 /** Best-effort local cache cleanup report; it describes no remote document deletions. */
 public data class TelegramStorageOptimizationResult(
@@ -131,8 +129,5 @@ public interface TelegramClient : AutoCloseable {
 
 /** Opens a binding-neutral client for an already registered account. */
 public fun interface TelegramClientProvider {
-    public suspend fun open(
-        accountId: TelegramAccountId,
-        cancellation: CancellationSignal,
-    ): TelegramClient
+    public suspend fun open(accountId: TelegramAccountId, cancellation: CancellationSignal): TelegramClient
 }
