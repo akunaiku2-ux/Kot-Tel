@@ -129,7 +129,7 @@ public class TransferControllerImpl
 
         override suspend fun cancel(jobId: String): Boolean {
             val job = dao.get(jobId) ?: return false
-            if (!JobStateMachine.canTransition(job.state, JobState.CANCELLED)) return false
+            if (!JobStateMachine.canTransition(job.state.toAlgorithm(), JobState.CANCELLED.toAlgorithm())) return false
             val changed = dao.transition(jobId, job.state.name, JobState.CANCELLED.name, clock.nowMillis()) > 0
             if (changed) {
                 workScheduler.cancel()
@@ -143,7 +143,7 @@ public class TransferControllerImpl
             target: JobState,
         ): Boolean {
             val job = dao.get(jobId) ?: return false
-            if (!JobStateMachine.canTransition(job.state, target)) return false
+            if (!JobStateMachine.canTransition(job.state.toAlgorithm(), target.toAlgorithm())) return false
             val changed = dao.transition(jobId, job.state.name, target.name, clock.nowMillis()) > 0
             if (changed && target == JobState.PAUSED) {
                 workScheduler.cancel()
@@ -236,7 +236,7 @@ public class TransferControllerImpl
                         ) > 0
                     continue
                 }
-                if (!JobStateMachine.canTransition(job.state, JobState.PREPARING)) continue
+                if (!JobStateMachine.canTransition(job.state.toAlgorithm(), JobState.PREPARING.toAlgorithm())) continue
                 if (dao.transition(job.id, job.state.name, JobState.PREPARING.name, clock.nowMillis()) == 0) continue
                 if (dao.transition(job.id, JobState.PREPARING.name, JobState.RUNNING.name, clock.nowMillis()) ==
                     0
