@@ -85,9 +85,9 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
     }
 
     private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String = safeFileName(
-            request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
-            url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
-        )
+        request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
+        url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
+    )
 
     private fun validateResponse(url: HttpUrl, response: Response) {
         if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
