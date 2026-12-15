@@ -22,7 +22,6 @@ robolectric = "4.18.1"
 detekt = "2.0.0-alpha.8"
 
 # === AGEN-A ===
-junit4 = "4.13.2"
 # === /AGEN-A ===
 
 # === AGEN-B ===
@@ -52,7 +51,6 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 # === AGEN-A ===
-junit4 = { module = "junit:junit", version.ref = "junit4" }
 # === /AGEN-A ===
 
 # === AGEN-B ===
