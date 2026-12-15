@@ -11,13 +11,13 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
-| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI B terbaru `49498846428` (HEAD `54a0ead`, kode tetap `668794b`) merah di `:core:backup:detekt` (246 issues) sebelum assemble; C PR #6 head terbaru lulus tetapi belum merge ke basis |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI B terbaru `49499480405` (HEAD `58dab62`, kode tetap `668794b`) merah di `:core:backup:detekt` (246 issues) sebelum assemble; C PR #6 head terbaru lulus tetapi belum merge ke basis |
 | 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
 | 12 | `:core:backup` SAF scan + scheduling/restore | jalan | scan menerapkan glob sebelum hashing, mempertahankan entri yang ada namun dikecualikan, dan hanya merekonsiliasi setelah query tree lengkap; remote versioning dan konfirmasi transfer belum tuntas |
 | 13 | `:core:torrent` pipeline + service tanpa native `.so` | jalan terbatas | mendeklarasikan `UNSUPPORTED_ENGINE`; tidak melakukan BitTorrent |
-| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A diajukan PR #9 (head `fb98c9f`), belum merge; CI sebelumnya gagal dan run terbaru pending, API di `main` belum berubah |
+| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A diajukan PR #9 (head `bfc8d56`), belum merge; run sebelumnya gagal dan run `49499027363` sedang berjalan, API di `main` belum berubah |
 | 15 | Dukungan UI C/API untuk transfer/player/backup/cache | sebagian | kontrak API tersedia; UI tidak diintegrasikan |
 | 16 | Crash/reboot/network/low-memory/device tests | terblokir | butuh CI/perangkat arm64; tidak dieksekusi |
 | 17 | Ukuran APK/RAM/CPU/baterai/LeakCanary | terblokir | butuh release build + perangkat |
