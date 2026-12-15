@@ -29,7 +29,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 
 ## Langkah berikutnya
 
-1. Minta CI C menjalankan `assembleDebug` dan `testDebugUnitTest` untuk enam modul B; perbaiki temuan compiler di PR B yang sama.
-2. Setelah kontrak A v0 masuk, implementasikan adapter transfer/range dan hapus binding placeholder.
-3. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap.
-4. Jalankan skenario perangkat arm64 pada `SCENARIOS.md`; gerbang B-G2..G5 tetap tertahan sampai bukti ada.
+1. Pantau PR C #6 (head `d1f51b7`, CI `49496791865` lulus, masih open). Setelah workflow/report masuk `main`, `git fetch origin`, baca Checkstyle summary/artifact untuk run B, lalu perbaiki finding Detekt sebelum mengklaim compile.
+2. PR A #9 memuat draf seluruh API issue #7 tetapi belum merge dan CI gagal; setelah `contract-v0` masuk `main`, implementasikan adaptor di `:core:transfer`/`:core:stream` memakai fakes A dan hapus port placeholder yang digantikan.
+3. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap; semantik lokal source/glob kini ditangani di `BackupTreeScanner` dan `BackupPlanner.missingPaths`.
+4. Jalankan skenario perangkat arm64 pada `tests/integration/agen-b/SCENARIOS.md` ketika build/perangkat tersedia; gerbang B-G2..G5 tetap tertahan sampai bukti ada.

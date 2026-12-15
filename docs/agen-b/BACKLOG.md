@@ -27,3 +27,11 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 ## Definisi selesai wilayah B (U15) — belum tercapai
 
 Belum berbukti: Android compile/CI enam modul, integrasi kontrak A, fake gateway end-to-end, backup remote consistency, torrent engine native, uji instrumentasi player seek/resume dan ketahanan perangkat. Jangan menandai B-G2..G5 selesai tanpa bukti.
+
+## LANGKAH BERIKUTNYA
+
+1. Cek status PR #6/CI; setelah workflow C masuk `main`, jalankan `git fetch origin`, baca summary/Checkstyle artifact run B, dan bereskan `:core:backup:detekt` sebelum memperlakukan assemble sebagai bukti.
+2. Sinkron issue #7 dengan PR A #9; setelah `contract-v0` masuk `main`, buat adaptor B di `core/transfer` dan `core/stream` terhadap `BotPool`, `ChunkReader`, `UploadPartLedger`, `TimeSource` dan fake A; uji pembatalan/range/idempotensi.
+3. Lanjutkan konsistensi backup di `BackupScanWorker`: jangan commit fingerprint sebagai sukses sebelum transfer selesai; rancang relasi job/remote ID yang retry-safe sebelum restore/retensi remote diklaim.
+4. Lakukan `./gradlew :core:backup:testDebugUnitTest` dan `:core:backup:assembleDebug` saat Gradle wrapper/Android SDK bisa diakses. Percobaan lokal terbaru `:core:backup:detekt` gagal mengunduh distribusi `services.gradle.org` karena SSL EOF; jangan mengulang perintah itu tanpa akses jaringan/cache berubah.
+5. Setelah compile CI tersedia, jalankan skenario perangkat arm64 dari `tests/integration/agen-b/SCENARIOS.md`; sampai ada perangkat, tandai sebagai dilewati dan jangan mengklaim G2–G5.
