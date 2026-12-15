@@ -1,0 +1,25 @@
+<resources>
+    <string name="channels_title">Kanal dan bot pool</string>
+    <string name="channels_loading">Memuat status kanal lokal</string>
+    <string name="channels_error_title">Status kanal tidak tersedia</string>
+    <string name="channels_error_message">Pratinjau lokal tidak dapat dimuat. Coba lagi.</string>
+    <string name="channels_retry">Coba lagi</string>
+    <string name="channels_preview_title">Pratinjau lokal saja</string>
+    <string name="channels_preview_message">Tidak ada kanal Telegram atau bot yang terhubung. Contoh ini tidak menghubungi Telegram atau mengaktifkan transfer.</string>
+    <string name="channels_pool_section">Kesehatan bot pool</string>
+    <string name="channels_pool_not_configured">Belum dikonfigurasi</string>
+    <string name="channels_pool_healthy">Sehat</string>
+    <string name="channels_pool_degraded">Perlu perhatian</string>
+    <string name="channels_pool_offline">Offline</string>
+    <string name="channels_bot_count">Bot siap: %1$d dari %2$d</string>
+    <string name="channels_profile_section">Profil transfer</string>
+    <string name="channels_profile_conservative">Konservatif</string>
+    <string name="channels_profile_description">Nilai awal yang aman ditampilkan sebagai referensi; layanan transfer belum dikonfigurasi.</string>
+    <string name="channels_list_section">Kanal penyimpanan</string>
+    <string name="channels_empty_title">Belum ada kanal yang dikonfigurasi</string>
+    <string name="channels_empty_description">Hubungkan kanal hanya setelah akun dan layanan penyimpanan tersedia.</string>
+    <string name="channels_add_disabled">Tambah kanal tidak tersedia</string>
+    <string name="channels_status_ready">Siap</string>
+    <string name="channels_status_offline">Offline</string>
+    <string name="channels_status_attention">Perlu perhatian</string>
+</resources>

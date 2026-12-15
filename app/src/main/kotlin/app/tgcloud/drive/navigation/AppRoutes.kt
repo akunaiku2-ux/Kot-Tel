@@ -18,4 +18,13 @@ internal data class FileDetailRoute(val fileId: String)
 internal data object TransfersRoute
 
 @Serializable
+internal data object ChannelsRoute
+
+@Serializable
+internal data class PlayerRoute(val sourceId: String)
+
+@Serializable
+internal data object CacheRoute
+
+@Serializable
 internal data object SettingsRoute

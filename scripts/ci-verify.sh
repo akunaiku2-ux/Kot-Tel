@@ -9,7 +9,10 @@ done
 # :core:testing exposes the Agen A contract fakes; compiling/testing it also compiles all Agen A core modules.
 ./gradlew --no-daemon --parallel --stacktrace --console=plain -PciDetektReport=true \
   :app:assembleDebug :app:testDebugUnitTest :core:designsystem:testDebugUnitTest \
+  :feature:accounts:testDebugUnitTest :feature:cache:testDebugUnitTest \
+  :feature:channels:testDebugUnitTest :feature:drive:testDebugUnitTest \
   :feature:filedetail:testDebugUnitTest :feature:onboarding:testDebugUnitTest \
+  :feature:player:testDebugUnitTest :feature:settings:testDebugUnitTest \
   :feature:transfers:testDebugUnitTest \
   :core:testing:testDebugUnitTest \
   :app:lintDebug "${module_tasks[@]}" ktlintCheck detekt >"$log_file" 2>&1

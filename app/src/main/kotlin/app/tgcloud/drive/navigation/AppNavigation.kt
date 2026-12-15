@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -33,8 +34,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.tgcloud.drive.R
-import app.tgcloud.drive.data.settings.AppSettings
-import app.tgcloud.drive.data.settings.ThemeMode
+import app.tgcloud.feature.settings.AppSettings
+import app.tgcloud.feature.settings.ThemeMode
 
 @Composable
 internal fun AppNavigationHost(
@@ -127,13 +128,20 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
         label = stringResource(R.string.nav_drive),
         icon = Icons.Filled.Home,
         selected = currentDestination?.hasRoute<DriveRoute>() == true ||
-            currentDestination?.hasRoute<FileDetailRoute>() == true,
+            currentDestination?.hasRoute<FileDetailRoute>() == true ||
+            currentDestination?.hasRoute<PlayerRoute>() == true,
     ),
     TopLevelDestination(
         route = TransfersRoute,
         label = stringResource(R.string.nav_transfers),
         icon = Icons.AutoMirrored.Filled.List,
         selected = currentDestination?.hasRoute<TransfersRoute>() == true,
+    ),
+    TopLevelDestination(
+        route = ChannelsRoute,
+        label = stringResource(R.string.nav_channels),
+        icon = Icons.Filled.Info,
+        selected = currentDestination?.hasRoute<ChannelsRoute>() == true,
     ),
     TopLevelDestination(
         route = AccountsRoute,
@@ -145,7 +153,8 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
         route = SettingsRoute,
         label = stringResource(R.string.nav_settings),
         icon = Icons.Filled.Settings,
-        selected = currentDestination?.hasRoute<SettingsRoute>() == true,
+        selected = currentDestination?.hasRoute<SettingsRoute>() == true ||
+            currentDestination?.hasRoute<CacheRoute>() == true,
     ),
 )
 

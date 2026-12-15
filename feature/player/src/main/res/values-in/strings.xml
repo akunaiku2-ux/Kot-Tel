@@ -1,0 +1,23 @@
+<resources>
+    <string name="player_title">Pemutar</string>
+    <string name="player_loading">Memuat pratinjau pemutaran</string>
+    <string name="player_missing_title">Sumber pemutaran tidak tersedia</string>
+    <string name="player_missing_description">Kembali ke Drive dan pilih sumber pratinjau contoh.</string>
+    <string name="player_back_to_drive">Kembali ke Drive</string>
+    <string name="player_error_title">Detail pemutaran tidak dapat dimuat</string>
+    <string name="player_error_message">Pratinjau lokal sementara tidak tersedia. Coba lagi.</string>
+    <string name="player_retry">Coba lagi</string>
+    <string name="player_preview_title">Pratinjau lokal saja</string>
+    <string name="player_preview_message">Tidak ada sumber audio, dekoder, atau layanan pemutaran yang terhubung. Kontrol ini tidak akan memulai pemutaran.</string>
+    <string name="player_status_buffering">Memuat buffer</string>
+    <string name="player_status_playing">Diputar</string>
+    <string name="player_status_paused">Dijeda</string>
+    <string name="player_status_stopped">Berhenti</string>
+    <string name="player_status_unavailable">Pemutaran tidak tersedia</string>
+    <string name="player_status_error">Kesalahan pemutaran</string>
+    <string name="player_creator_unknown">Kreator tidak diketahui</string>
+    <string name="player_position_accessibility">Posisi pemutaran tidak tersedia pada pratinjau</string>
+    <string name="player_previous">Sebelumnya</string>
+    <string name="player_play">Putar</string>
+    <string name="player_next">Berikutnya</string>
+</resources>

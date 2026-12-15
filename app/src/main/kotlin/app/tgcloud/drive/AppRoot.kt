@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -21,14 +23,15 @@ import app.tgcloud.core.designsystem.component.TgCloudStatusBanner
 import app.tgcloud.core.designsystem.theme.TgCloudSpacing
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import app.tgcloud.drive.R
-import app.tgcloud.drive.data.settings.AppSettingsUiState
-import app.tgcloud.drive.data.settings.AppSettingsViewModel
-import app.tgcloud.drive.data.settings.ThemeMode
 import app.tgcloud.drive.navigation.AppNavigationHost
+import app.tgcloud.feature.settings.R as SettingsR
+import app.tgcloud.feature.settings.SettingsUiState
+import app.tgcloud.feature.settings.SettingsViewModel
+import app.tgcloud.feature.settings.ThemeMode
 
 @Composable
 internal fun TgCloudApp() {
-    val viewModel: AppSettingsViewModel = hiltViewModel()
+    val viewModel: SettingsViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val darkTheme = when (state.settings.themeMode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -46,15 +49,19 @@ internal fun TgCloudApp() {
 }
 
 @Composable
-private fun AppMainContent(state: AppSettingsUiState, viewModel: AppSettingsViewModel) {
+private fun AppMainContent(state: SettingsUiState, viewModel: SettingsViewModel) {
     Column(modifier = Modifier.fillMaxSize()) {
         if (state.hasError) {
-            TgCloudStatusBanner(
-                title = stringResource(R.string.settings_storage_error_title),
-                message = stringResource(R.string.settings_storage_error_message),
-                tone = TgCloudMessageTone.Critical,
-                modifier = Modifier.padding(TgCloudSpacing.large),
-            )
+            Column(modifier = Modifier.fillMaxWidth().padding(TgCloudSpacing.large)) {
+                TgCloudStatusBanner(
+                    title = stringResource(SettingsR.string.settings_storage_error_title),
+                    message = stringResource(SettingsR.string.settings_storage_error_message),
+                    tone = TgCloudMessageTone.Critical,
+                )
+                TextButton(onClick = viewModel::retry) {
+                    Text(text = stringResource(SettingsR.string.settings_storage_error_retry))
+                }
+            }
         }
         Box(modifier = Modifier.weight(1f)) {
             AppNavigationHost(

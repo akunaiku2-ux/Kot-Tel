@@ -1,0 +1,23 @@
+<resources>
+    <string name="player_title">Player</string>
+    <string name="player_loading">Loading playback preview</string>
+    <string name="player_missing_title">Playback source unavailable</string>
+    <string name="player_missing_description">Return to Drive and choose a sample preview source.</string>
+    <string name="player_back_to_drive">Back to Drive</string>
+    <string name="player_error_title">Playback details could not be loaded</string>
+    <string name="player_error_message">The local preview is temporarily unavailable. Try again.</string>
+    <string name="player_retry">Try again</string>
+    <string name="player_preview_title">Local preview only</string>
+    <string name="player_preview_message">No audio source, decoder, or playback service is connected. These controls will not start playback.</string>
+    <string name="player_status_buffering">Buffering</string>
+    <string name="player_status_playing">Playing</string>
+    <string name="player_status_paused">Paused</string>
+    <string name="player_status_stopped">Stopped</string>
+    <string name="player_status_unavailable">Playback unavailable</string>
+    <string name="player_status_error">Playback error</string>
+    <string name="player_creator_unknown">Unknown creator</string>
+    <string name="player_position_accessibility">Playback position, unavailable in preview</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_play">Play</string>
+    <string name="player_next">Next</string>
+</resources>

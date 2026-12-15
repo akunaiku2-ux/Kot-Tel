@@ -11,18 +11,25 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import app.tgcloud.drive.data.filedetail.LOCAL_PREVIEW_FILE_ID
-import app.tgcloud.drive.data.settings.AppSettings
-import app.tgcloud.drive.data.settings.ThemeMode
-import app.tgcloud.drive.features.accounts.AccountsScreen
-import app.tgcloud.drive.features.accounts.AccountsViewModel
-import app.tgcloud.drive.features.drive.DriveScreen
-import app.tgcloud.drive.features.drive.DriveViewModel
-import app.tgcloud.drive.features.settings.SettingsScreen
+import app.tgcloud.drive.data.player.LOCAL_PREVIEW_PLAYER_ID
+import app.tgcloud.feature.accounts.AccountsScreen
+import app.tgcloud.feature.accounts.AccountsViewModel
+import app.tgcloud.feature.cache.CacheScreen
+import app.tgcloud.feature.cache.CacheViewModel
+import app.tgcloud.feature.channels.ChannelsScreen
+import app.tgcloud.feature.channels.ChannelsViewModel
+import app.tgcloud.feature.drive.DriveScreen
+import app.tgcloud.feature.drive.DriveViewModel
 import app.tgcloud.feature.filedetail.FileDetailActions
 import app.tgcloud.feature.filedetail.FileDetailScreen
 import app.tgcloud.feature.filedetail.FileDetailViewModel
 import app.tgcloud.feature.onboarding.OnboardingScreen
 import app.tgcloud.feature.onboarding.OnboardingViewModel
+import app.tgcloud.feature.player.PlayerScreen
+import app.tgcloud.feature.player.PlayerViewModel
+import app.tgcloud.feature.settings.AppSettings
+import app.tgcloud.feature.settings.SettingsScreen
+import app.tgcloud.feature.settings.ThemeMode
 import app.tgcloud.feature.transfers.TransferScreen
 import app.tgcloud.feature.transfers.TransferViewModel
 
@@ -37,8 +44,11 @@ internal fun NavGraphBuilder.appDestinations(
     driveDestination(navController)
     fileDetailDestination(navController)
     transfersDestination()
+    channelsDestination()
+    playerDestination(navController)
+    cacheDestination(navController)
     accountsDestination()
-    settingsDestination(settings, onThemeModeChange, onDynamicColorChange)
+    settingsDestination(navController, settings, onThemeModeChange, onDynamicColorChange)
 }
 
 private fun NavGraphBuilder.onboardingDestination(navController: NavHostController, onOnboardingComplete: () -> Unit) {
@@ -71,6 +81,8 @@ private fun NavGraphBuilder.driveDestination(navController: NavHostController) {
             onOpenAccounts = { navController.navigateToTopLevel(AccountsRoute) },
             onOpenFile = { fileId -> navController.navigate(FileDetailRoute(fileId)) },
             onOpenExampleFile = { navController.navigate(FileDetailRoute(LOCAL_PREVIEW_FILE_ID)) },
+            onOpenSamplePlayer = { navController.navigate(PlayerRoute(LOCAL_PREVIEW_PLAYER_ID)) },
+            onRetry = viewModel::retry,
         )
     }
 }
@@ -104,6 +116,41 @@ private fun NavGraphBuilder.transfersDestination() {
     }
 }
 
+private fun NavGraphBuilder.channelsDestination() {
+    composable<ChannelsRoute> {
+        val viewModel: ChannelsViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        ChannelsScreen(state = state, onRetry = viewModel::retry)
+    }
+}
+
+private fun NavGraphBuilder.playerDestination(navController: NavHostController) {
+    composable<PlayerRoute> { backStackEntry ->
+        val route = backStackEntry.toRoute<PlayerRoute>()
+        val viewModel: PlayerViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        LaunchedEffect(route.sourceId) { viewModel.load(route.sourceId) }
+        PlayerScreen(
+            state = state,
+            onBack = { navController.popBackStack() },
+            onRetry = viewModel::retry,
+        )
+    }
+}
+
+private fun NavGraphBuilder.cacheDestination(navController: NavHostController) {
+    composable<CacheRoute> {
+        val viewModel: CacheViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        CacheScreen(
+            state = state,
+            onBack = { navController.popBackStack() },
+            onRetry = viewModel::retry,
+            onClearCache = {},
+        )
+    }
+}
+
 private fun NavGraphBuilder.accountsDestination() {
     composable<AccountsRoute> {
         val viewModel: AccountsViewModel = hiltViewModel()
@@ -120,6 +167,7 @@ private fun NavGraphBuilder.accountsDestination() {
 }
 
 private fun NavGraphBuilder.settingsDestination(
+    navController: NavHostController,
     settings: AppSettings,
     onThemeModeChange: (ThemeMode) -> Unit,
     onDynamicColorChange: (Boolean) -> Unit,
@@ -129,6 +177,7 @@ private fun NavGraphBuilder.settingsDestination(
             settings = settings,
             onThemeModeChange = onThemeModeChange,
             onDynamicColorChange = onDynamicColorChange,
+            onOpenCache = { navController.navigate(CacheRoute) },
         )
     }
 }

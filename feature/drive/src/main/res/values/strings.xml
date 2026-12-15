@@ -1,0 +1,16 @@
+<resources>
+    <string name="drive_title">Drive</string>
+    <string name="drive_search">Search files</string>
+    <string name="drive_loading">Loading files</string>
+    <string name="drive_empty_title">No files yet</string>
+    <string name="drive_empty_description">Connect a Telegram account to browse files. The file catalog is not connected in this build.</string>
+    <string name="drive_open_accounts">Open accounts</string>
+    <string name="drive_preview_details">Open sample file details</string>
+    <string name="drive_open_sample_player">Open sample player</string>
+    <string name="drive_retry">Try again</string>
+    <string name="drive_no_matches_title">No matching files</string>
+    <string name="drive_no_matches_description">Try another search term or clear the search field.</string>
+    <string name="drive_error_title">Drive is unavailable</string>
+    <string name="drive_error_description">The local file source could not be read. Try again later.</string>
+    <string name="drive_file_preview">Preview for %1$s</string>
+</resources>

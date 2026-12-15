@@ -1,0 +1,15 @@
+<resources>
+    <string name="cache_title">Cache</string>
+    <string name="cache_loading">Memuat ringkasan cache lokal</string>
+    <string name="cache_error_title">Ringkasan cache tidak tersedia</string>
+    <string name="cache_error_message">Pratinjau lokal tidak dapat dimuat. Coba lagi.</string>
+    <string name="cache_retry">Coba lagi</string>
+    <string name="cache_preview_title">Pratinjau lokal saja</string>
+    <string name="cache_preview_message">Layanan cache belum terhubung. Tidak ada berkas yang diperiksa, dihapus, atau diubah.</string>
+    <string name="cache_empty_title">Data cache belum terhubung</string>
+    <string name="cache_empty_description">Layanan cache lokal harus tersedia sebelum TG Cloud dapat menampilkan penggunaan penyimpanan.</string>
+    <string name="cache_usage_section">Penggunaan cache</string>
+    <string name="cache_clear">Hapus cache</string>
+    <string name="cache_clear_unavailable">Penghapusan belum tersedia sampai layanan cache terhubung.</string>
+    <string name="cache_back_to_settings">Kembali ke pengaturan</string>
+</resources>

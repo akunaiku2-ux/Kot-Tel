@@ -1,0 +1,29 @@
+<resources>
+    <string name="accounts_title">Telegram accounts</string>
+    <string name="accounts_description">The sign-in fields below exercise the account interface only.</string>
+    <string name="accounts_demo_notice_title">Local demo only</string>
+    <string name="accounts_demo_notice">No Telegram request is sent and no account is saved. Use placeholder values; a real client adapter is not connected.</string>
+    <string name="accounts_loading">Checking local sign-in state</string>
+    <string name="accounts_error_title">Demo sign-in could not continue</string>
+    <string name="accounts_error_message">The local demo is unavailable. Your input was cleared and no request was sent.</string>
+    <string name="accounts_auth_logged_out_title">No Telegram account connected</string>
+    <string name="accounts_auth_logged_out_message">The local demo will not sign in to Telegram.</string>
+    <string name="accounts_auth_waiting_phone_title">Enter a phone number</string>
+    <string name="accounts_auth_waiting_code_title">Enter a verification code</string>
+    <string name="accounts_auth_waiting_password_title">Two-step verification</string>
+    <string name="accounts_auth_step_message">The local fake advances the screen only. It does not send or verify this value.</string>
+    <string name="accounts_auth_ready_title">Demo steps complete</string>
+    <string name="accounts_ready_message">The local fake reached its ready state. This does not mean a Telegram account is authenticated.</string>
+    <string name="accounts_auth_failed_title">Sign-in is not available</string>
+    <string name="accounts_auth_failed_message">A real Telegram authentication adapter is not connected in this build.</string>
+    <string name="accounts_auth_closed_title">Demo session closed</string>
+    <string name="accounts_auth_closed_message">Start again when you want to review the local sign-in flow.</string>
+    <string name="accounts_ready_disclaimer">This screen is a UI prototype. No account, phone number, code, or password is stored.</string>
+    <string name="accounts_phone_number">Phone number</string>
+    <string name="accounts_verification_code">Verification code</string>
+    <string name="accounts_password">Two-step password</string>
+    <string name="accounts_action_continue">Continue demo</string>
+    <string name="accounts_action_send_code">Continue with code</string>
+    <string name="accounts_action_verify">Continue with password</string>
+    <string name="accounts_reset_demo">Reset demo sign-in</string>
+</resources>
