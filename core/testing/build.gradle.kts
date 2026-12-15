@@ -55,12 +55,15 @@ val printDetektReports = tasks.register("printDetektReports") {
         if (findings.isEmpty()) {
             println("::notice title=Detekt report::No XML findings found; diagnostic finalizer executed.")
         } else {
-            val summary = "${findings.size} findings: " + findings.joinToString(" | ")
-            val escapedSummary = summary
-                .replace("%", "%25")
-                .replace("\r", "%0D")
-                .replace("\n", "%0A")
-            println("::error title=Detekt report::$escapedSummary")
+            val chunks = findings.chunked(20)
+            chunks.forEachIndexed { index, chunk ->
+                val summary = "Findings ${index + 1}/${chunks.size}: " + chunk.joinToString(" | ")
+                val escapedSummary = summary
+                    .replace("%", "%25")
+                    .replace("\r", "%0D")
+                    .replace("\n", "%0A")
+                println("::error title=Detekt report chunk ${index + 1}/${chunks.size}::$escapedSummary")
+            }
         }
     }
 }
