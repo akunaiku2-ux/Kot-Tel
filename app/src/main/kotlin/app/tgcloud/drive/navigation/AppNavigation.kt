@@ -114,6 +114,17 @@ private fun NavGraphBuilder.appDestinations(
     onDynamicColorChange: (Boolean) -> Unit,
     onOnboardingComplete: () -> Unit,
 ) {
+    onboardingDestination(navController, onOnboardingComplete)
+    driveDestination(navController)
+    fileDetailDestination(navController)
+    accountsDestination(navController)
+    settingsDestination(settings, onThemeModeChange, onDynamicColorChange)
+}
+
+private fun NavGraphBuilder.onboardingDestination(
+    navController: NavHostController,
+    onOnboardingComplete: () -> Unit,
+) {
     composable<OnboardingRoute> {
         val viewModel: OnboardingViewModel = hiltViewModel()
         val state by viewModel.state.collectAsStateWithLifecycle()
@@ -131,6 +142,9 @@ private fun NavGraphBuilder.appDestinations(
             },
         )
     }
+}
+
+private fun NavGraphBuilder.driveDestination(navController: NavHostController) {
     composable<DriveRoute> {
         val viewModel: DriveViewModel = hiltViewModel()
         val state by viewModel.state.collectAsStateWithLifecycle()
@@ -142,6 +156,9 @@ private fun NavGraphBuilder.appDestinations(
             onOpenExampleFile = { navController.navigate(FileDetailRoute(LOCAL_PREVIEW_FILE_ID)) },
         )
     }
+}
+
+private fun NavGraphBuilder.fileDetailDestination(navController: NavHostController) {
     composable<FileDetailRoute> { backStackEntry ->
         val route = backStackEntry.toRoute<FileDetailRoute>()
         val viewModel: FileDetailViewModel = hiltViewModel()
@@ -159,6 +176,9 @@ private fun NavGraphBuilder.appDestinations(
             ),
         )
     }
+}
+
+private fun NavGraphBuilder.accountsDestination(navController: NavHostController) {
     composable<AccountsRoute> {
         val viewModel: AccountsViewModel = hiltViewModel()
         val state by viewModel.state.collectAsStateWithLifecycle()
@@ -171,6 +191,13 @@ private fun NavGraphBuilder.appDestinations(
             onReset = viewModel::resetDemo,
         )
     }
+}
+
+private fun NavGraphBuilder.settingsDestination(
+    settings: AppSettings,
+    onThemeModeChange: (ThemeMode) -> Unit,
+    onDynamicColorChange: (Boolean) -> Unit,
+) {
     composable<SettingsRoute> {
         SettingsScreen(
             settings = settings,
