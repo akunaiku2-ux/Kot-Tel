@@ -11,7 +11,7 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
-| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI B terbaru `49519393272` (HEAD `5a8d402`) merah di `:core:backup:detekt` (244 issues) sebelum assemble; annotation tersedia, namun finding individual belum diintegrasikan ke branch ini; C PR #6 head `d1f51b7` lulus run `49496791865` tetapi belum merge ke basis |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI B terbaru `49520789368` (HEAD `399af66`) merah di `:core:backup:detekt` (244 issues) sebelum assemble; annotation tersedia, namun finding individual belum diintegrasikan ke branch ini; C PR #6 head `d1f51b7` lulus run `49496791865` tetapi belum merge ke basis |
 | 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |

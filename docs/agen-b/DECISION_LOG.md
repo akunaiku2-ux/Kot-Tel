@@ -47,7 +47,7 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Membalikkan:** tambahkan dependensi `jlibtorrent` + `jlibtorrent-android-arm64` di blok katalog B, implementasikan `JlibtorrentEngine`, uji ABI dengan `scripts/verify-apk.sh`, ukur `.so`.
 
 ## 7. Kontrak A: port lokal sampai draf v0 masuk main
-- **Data:** `origin/main` (`4a9b432`) belum memuat API A. Draf PR #9 ditinjau B pada HEAD `915ef6e`; PR kini maju ke `1de705e` dan belum merge (CI `49520056088` gagal di `:core:testing:detekt`, 94 findings, sebelum compile) sudah mengusulkan seluruh kebutuhan issue #7: range read, `ChunkReader`/`RandomAccessByteSource`, manifest plaintext/stored, upload ledger, cooldown `resumeAt`, cache cleanup, dan `TimeSource`.
+- **Data:** `origin/main` (`4a9b432`) belum memuat API A. Draf PR #9 ditinjau B pada HEAD `915ef6e`; PR kini maju ke `885b05c` dan belum merge (CI `49520734293` gagal di `:core:testing:detekt`, 94 findings, sebelum compile) sudah mengusulkan seluruh kebutuhan issue #7: range read, `ChunkReader`/`RandomAccessByteSource`, manifest plaintext/stored, upload ledger, cooldown `resumeAt`, cache cleanup, dan `TimeSource`.
 - **Keputusan:** definisikan *ports* B (`TransferGateway`, `PartRangeSource`, `DrivePort`, waktu lokal) + fake agar modul tetap teruji tanpa mengikat ke API PR A yang belum stabil. B tidak mengubah kontrak A atau menyalin modul A ke branch sendiri. Setelah `contract-v0` masuk main, tinjau signature dan implementasikan adaptor tipis.
 - **Membalikkan:** jika API hasil merge berbeda dari draf, buka `contract-change` sebelum mengubah adaptor publik B; lalu hapus fake lokal yang telah digantikan.
 
