@@ -26,6 +26,13 @@
 - **Keputusan:** satu APK `arm64-v8a`, R8/shrinkResources untuk release, signing dilakukan lewat secret/env dan APK hanya sebagai artifact; `dist/*.apk` di-ignore.
 - **Membalikkan:** perubahan distribusi harus mempertahankan hanya arm64 dan pemulihan kunci.
 
+## 2026-12-15 — C5 CI parallelism dan wrapper
+- **Konteks:** baseline CI penuh sukses 3m13s; workflow Android Kotlin hanya memakai Gradle.
+- **Opsi:** simpan Gradle 9.6 / no parallel vs Gradle 9.9.4 + parallel CI (worker tetap dua).
+- **Data:** detekt alpha.8 merekomendasikan Gradle 9.9.4; setup-gradle menandai 9.6.0 outdated. Runner GitHub 2-core class expected; hasil waktu upgrade diukur dari run C5.
+- **Keputusan:** upgrade wrapper dengan checksum, jalankan `--parallel` hanya CI; tetap serial lokal. Abaikan docs-only workflow dengan paths-ignore; path source/build/workflow tetap menguji.
+- **Membalikkan:** revert wrapper/flag/path filter bila Gradle CI gagal, p95 memperburuk waktu, atau required check tidak terlaksana pada perubahan relevan.
+
 ## 2026-12-15 — Branch dan workflow
 - **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
 - **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.

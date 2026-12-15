@@ -1,0 +1,22 @@
+# Audit dan optimasi CI/CD (C5)
+
+Tanggal audit: 2026-12-15 UTC. Branch PR Agen C mengikuti `arena/e69cb84d-kot-tel`.
+
+## Audit baseline
+
+- [TERVERIFIKASI-KODE] Repo Android Kotlin/Gradle: `settings.gradle.kts`, `gradle/libs.versions.toml`, wrapper; tidak ditemukan package manager Node/Rust/Flutter/Python aplikasi di workflow.
+- [TERVERIFIKASI-KODE] Satu workflow `.github/workflows/ci.yml`. Cache Gradle hanya melalui `gradle/actions/setup-gradle` (tidak ada cache Gradle ganda pada setup-java); tidak ada cache teknologi yang tak dipakai.
+- [TERVERIFIKASI-KODE] Trigger tunggal `pull_request` ke `main` dan `push` ke `main`; permissions minimum `contents: read`; action pin SHA; timeout per job; PR hanya debug; release hanya push main.
+- [HASIL-EKSPERIMEN] PR bootstrap CI run `49480039773`: verify + debug APK + ABI/zipalign + artifact lulus dalam 3m13s setelah konfigurasi bootstrap. Ini baseline pertama yang seluruh alur build-nya lulus, bukan median statistik.
+- [HASIL-EKSPERIMEN] Debug artifact diverifikasi oleh `scripts/verify-apk.sh`; instrumentasi arm64/emulator tidak disiapkan/tersedia, tidak diklaim berjalan.
+
+## Perubahan C5 dalam PR optimasi
+
+1. Upgrade Gradle wrapper dari 9.6.0 ke 9.9.4, dengan SHA-256 resmi pin. Alasan: selaras rekomendasi detekt 2.0.0-alpha.8 dan menghilangkan warning lifecycle dari setup-gradle.
+2. Aktifkan eksekusi Gradle paralel khusus CI (`--parallel`, max workers tetap 2 dari `gradle.properties`); lokal tetap `org.gradle.parallel=false` demi batas RAM.
+3. Abaikan docs-only (`docs/**`, `**/*.md`) untuk PR/push Android workflow. Perubahan workflow/build/source/config tetap memicu job; PR yang hanya mengubah dokumentasi tidak memerlukan build APK.
+4. Cache Gradle tetap satu jalur melalui setup-gradle. Permissions, SHA pin, timeout, artifacts/retention, release concurrency no-cancel, signed-if-secrets / unsigned fallback tetap dipertahankan.
+
+## Verifikasi optimasi
+
+Hasil terhadap perubahan ini dicatat setelah workflow selesai. Kecepatan relatif dinilai dari `gh run view <id> --json jobs` / elapsed job; satu baseline dan satu run bukan benchmark statistik. Bila `--parallel` memperlambat atau menyebabkan contention, lepaskan flag pada CI dan catat hasil. Pastikan docs-only memang skipped dan perubahan `build.gradle.kts` tetap menjalankan required check.
