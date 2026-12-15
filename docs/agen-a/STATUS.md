@@ -4,34 +4,34 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Tahap aktif: **A2 REA / A-G1 selesai pada branch kerja**. Implementasi aplikasi belum dimulai.
+- Tahap: **A2 REA / gate A-G1 selesai pada branch kerja**; tidak ada implementasi aplikasi dimulai.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
-- HEAD basis sebelum perubahan docs: `4a9b43276ee3d279a8d67080d3c528936a71dce0`; `origin/main` pada fetch siklus ini identik.
-- Pertahankan perubahan worktree yang ada sebelum kerja A: `M gradlew.bat` (line-ending-only). Tidak masuk staging/commit.
-- `.refs/` tetap ignored dan tidak masuk commit.
+- Commit REA utama: `d604620b768db5a88489f9d0052d88ecb06530e7` (`[A] docs: complete Telegram/data REA A-G1`).
+- PR docs: #9, `[A] Complete Telegram/data REA and A-G1`, https://github.com/akunaiku2-ux/Kot-Tel/pull/9; open, mergeable.
+- Issue handoff: #3 (B) comment https://github.com/akunaiku2-ux/Kot-Tel/issues/3#issuecomment-7727161324; #2 (A/coordinator) comment https://github.com/akunaiku2-ux/Kot-Tel/issues/2#issuecomment-7727161334.
+- Pertahankan perubahan worktree sebelum kerja A: `M gradlew.bat` (line-ending-only). Tidak distage/commit.
+- `.refs/` tetap ignored; tidak ada clone/artifact referensi masuk PR.
 
 ## Hasil REA
 
-- Dibuat path coverage + inventaris 10 repo terpin (5 wajib dan 5 kandidat tambahan), 10 laporan repo, ringkasan modul, `teldrive-botpool.md`, `SYNTHESIS-A.md`, `FOR-B.md`, `FOR-C.md` dan `EXTRA-REPOS.md`.
-- Seluruh temuan dibedakan sebagai kode, dokumentasi/laporan, inspeksi statis artifact atau hipotesis; tidak ada source referensi disalin.
-- `EXTRA-REPOS.md` memakai 5/6 slot tambahan A; binding final belum dipilih.
-- Tidak ada Telegram runtime experiment, kredensial uji, device/native integration, build atau test runner yang dijalankan selama REA.
+- Coverage/inventaris untuk 5 repo utama + 5 kandidat tambahan, 10 laporan repo dan ringkasan modul.
+- Lengkap: `rea/teldrive-botpool.md`, `rea/SYNTHESIS-A.md`, `rea/FOR-B.md`, `rea/FOR-C.md`, `rea/EXTRA-REPOS.md`.
+- Tidak ada source code referensi disalin; lisensi GPL-3.0 dan Teldrive unclear license dicatat.
+- Tidak ada Telegram runtime experiment, kredensial uji, device/native integration, build, test runner, benchmark, ukuran APK atau pengukuran RAM oleh Agent A pada REA.
 
 ## Gate A-G1
 
-**LULUS — dokumentasi A2 di branch kerja.** Bukti pemeriksaan akhir:
+**LULUS — pada branch/PR #9.** Verifikasi statis akhir:
 
-- 16 artifact wajib A-G1 hadir; total 35 Markdown di `docs/agen-a/`.
-- Validasi statis memeriksa 362 citation path/line terhadap clone yang dipin; 38 citation menyebut commit eksplisit dan seluruhnya cocok dengan HEAD clone; tidak ada path/range citation yang hilang atau melampaui panjang file.
-- Link Markdown lokal, placeholder, trailing whitespace dan artifact wajib: 0 error.
-- `git diff --check` tidak mengeluarkan error. Pemeriksaan trailing whitespace juga mencakup seluruh Markdown baru yang belum distage.
-- Claim angka Telegram size/rate/FloodWait tetap **tidak** dinyatakan terverifikasi; semua source policy dan upstream reports diberi keterangan.
-
-Kelulusan A-G1 tidak bermakna batas Telegram/runtime terverifikasi dan tidak menjadi izin untuk eksperimen produksi.
+- 35 Markdown Agent A; 16 artifact wajib A-G1 ada.
+- 362 citation path/line tervalidasi terhadap clone commit-pinned; 38 citation menyebut commit eksplisit dan pin cocok dengan HEAD clone; tidak ada path/range salah.
+- Link Markdown lokal, placeholder, trailing whitespace dan file wajib: 0 error.
+- `git diff --cached --check` lulus sebelum commit.
+- `gh pr checks 9` melaporkan tidak ada checks pada branch (docs-only/path filtering). PR belum di-merge; tidak ada hasil CI yang diklaim.
+- Tidak ada angka batas Telegram atau runtime FloodWait yang dinyatakan independen-terverifikasi.
 
 ## LANGKAH BERIKUTNYA
 
-1. Stage hanya `docs/agen-a/**`; jalankan `git diff --cached --check`, tinjau bahwa `gradlew.bat` dan `.refs/` tidak ikut.
-2. Commit `[A]` docs-only dan push hanya branch aktif `arena/721ff746-kot-tel`; buat PR `[A] REA Telegram/data and A-G1` ke `main`.
-3. Kirim ringkasan yang berguna untuk B/C pada issue info #3/#2 setelah PR/link tersedia; catat komentar/URL/commit.
-4. Jangan mulai A3/implementation dalam batas tugas A2 ini. Jika siklus berikut melanjutkan master prompt, baca status/inbox/issues lalu mulai A3 setelah review gate tetap berlaku.
+1. Simpan pembaruan STATUS/BACKLOG ini sebagai docs-only commit ke branch aktif, pastikan `gradlew.bat` tetap unstaged.
+2. Push hanya `arena/721ff746-kot-tel`; PR #9 tetap terbuka karena tidak ada status checks yang dilaporkan. Jangan menyatakan CI hijau atau merge tanpa bukti check.
+3. Batas siklus A2 sudah tercapai. Tahap master berikutnya adalah A3 Contract v0 + Fake setelah PR dokumentasi ditangani; tidak memulai A3/kode pada siklus REA ini.
