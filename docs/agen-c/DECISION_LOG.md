@@ -15,8 +15,9 @@
 
 ## 2026-12-15 — Detekt
 - **Konteks:** detekt stabil 1.23.8 lebih lama dari toolchain; detekt 2.0.0-alpha.8 mendukung Gradle modern dan memiliki rekomendasi compiler/AGP sesuai.
-- **Keputusan:** pilih 2.0.0-alpha.8 dengan plugin ID `dev.detekt`; Gradle 9.6 wrapper memenuhi minimum yang didokumentasikan meski bukan tuple rekomendasi penuh. ktlint-gradle 15.0.1 menjadi formatter/linter utama.
-- **Membalikkan:** pindah ke stable ketika rilis stable kompatibel dapat diverifikasi dan CI lulus.
+- **Keputusan:** pilih 2.0.0-alpha.8 dengan plugin ID `dev.detekt`; Gradle 9.6 wrapper memenuhi minimum yang didokumentasikan meski bukan tuple rekomendasi penuh. Pakai ktlint wrapper resmi `dev.detekt:detekt-rules-ktlint-wrapper` sebagai ruleset ktlint dalam detekt.
+- **Bukti eksperimen:** ktlint-gradle 15.0.1 gagal pada AGP 9 built-in Kotlin karena plugin mencoba memuat `org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet`; menambah KGP classpath lalu memicu konflik kelas `BaseVariant` saat AGP 9 diaktifkan. Hindari KGP klasik.
+- **Membalikkan:** pindah ke detekt stable/ktlint-gradle baru hanya jika kombinasi kompatibel dibuktikan CI.
 
 ## 2026-12-15 — Artefak rilis & ABI
 - **Konteks:** distribusi sideload satu ABI dan tak boleh mengirim signing material ke Git.

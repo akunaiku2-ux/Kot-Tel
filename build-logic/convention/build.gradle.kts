@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     `kotlin-dsl`
 }
@@ -11,13 +9,8 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-kotlin {
-    compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
-}
-
 dependencies {
     implementation(libs.android.gradle.plugin)
-    implementation(libs.kotlin.gradle.plugin)
     implementation(libs.compose.compiler.gradle.plugin)
     implementation(libs.hilt.gradle.plugin)
     implementation(libs.ksp.gradle.plugin)

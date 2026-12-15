@@ -1,12 +1,11 @@
 plugins {
-    alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.detekt) apply false
 }
 
 subprojects {
-    apply(plugin = "org.jlleitschuh.gradle.ktlint")
     apply(plugin = "dev.detekt")
+    val catalog = extensions.getByType<org.gradle.api.artifacts.VersionCatalogsExtension>().named("libs")
+    dependencies.add("detektPlugins", catalog.findLibrary("detekt-ktlint-wrapper").get())
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
@@ -14,7 +13,9 @@ subprojects {
 }
 
 tasks.register("ktlintCheck") {
-    dependsOn(subprojects.map { it.tasks.named("ktlintCheck") })
+    group = "verification"
+    description = "Runs detekt with the ktlint wrapper rule set across Android modules."
+    dependsOn(subprojects.map { it.tasks.named("detekt") })
 }
 
 tasks.register("detekt") {

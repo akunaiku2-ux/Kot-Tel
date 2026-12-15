@@ -15,7 +15,7 @@
 | Kotlin Compose compiler plugin | `org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.5.0` | Apache-2.0 |
 | Jetpack Compose BOM | `androidx.compose:compose-bom:2026.12.00` | AndroidX, Apache-2.0 |
 | Activity Compose | `androidx.activity:activity-compose:1.13.0` | AndroidX, Apache-2.0 |
-| ktlint Gradle | `org.jlleitschuh.gradle.ktlint:15.0.1` | MIT (to be verified by generated dependency report) |
+| ktlint rules wrapper | `dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8` | Apache-2.0 (bundled with detekt line; confirm in final license report) |
 | detekt | `dev.detekt:detekt-gradle-plugin:2.0.0-alpha.8` (plugin id `dev.detekt`) | Apache-2.0 |
 | Dagger Hilt | `com.google.dagger:hilt-android:2.61` + Gradle plugin | Apache-2.0 |
 | KSP | `com.google.devtools.ksp:2.3.15` | Apache-2.0 |

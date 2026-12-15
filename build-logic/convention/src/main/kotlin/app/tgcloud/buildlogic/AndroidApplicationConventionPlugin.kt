@@ -5,8 +5,6 @@ import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -44,9 +42,6 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     "/META-INF/{AL2.0,LGPL2.1}",
                     "META-INF/DEPENDENCIES",
                 )
-            }
-            extensions.configure<KotlinAndroidProjectExtension> {
-                compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
             }
         }
     }
