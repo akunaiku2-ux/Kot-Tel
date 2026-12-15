@@ -1,3 +1,5 @@
+@file:Suppress("FunctionNaming", "NoUnitReturn")
+
 package app.tgcloud.core.designsystem.component
 
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +24,6 @@ import androidx.compose.ui.unit.dp
 import app.tgcloud.core.designsystem.theme.TgCloudShapes
 import app.tgcloud.core.designsystem.theme.TgCloudSpacing
 import kotlin.math.roundToInt
-
-/** Semantic roles for a non-interactive status message. */
-public enum class TgCloudMessageTone {
-    Informational,
-    Positive,
-    Caution,
-    Critical,
-}
 
 /** A heading row with optional trailing controls, such as a filter or “See all” action. */
 @Composable
@@ -124,11 +118,7 @@ public fun TgCloudStatusBanner(
 
 /** A determinate or indeterminate progress bar with a spoken label and percentage when known. */
 @Composable
-public fun TgCloudProgressIndicator(
-    label: String,
-    progress: Float?,
-    modifier: Modifier = Modifier,
-): Unit {
+public fun TgCloudProgressIndicator(label: String, progress: Float?, modifier: Modifier = Modifier): Unit {
     val safeProgress = progress?.takeIf { it.isFinite() }?.coerceIn(0f, 1f)
     val spokenLabel = progressSemanticsLabel(label, safeProgress)
     val progressModifier = modifier

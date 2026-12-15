@@ -1,3 +1,5 @@
+@file:Suppress("FunctionNaming")
+
 package app.tgcloud.core.designsystem.component
 
 import androidx.compose.foundation.layout.Arrangement
@@ -15,18 +17,18 @@ import app.tgcloud.core.designsystem.theme.TgCloudTheme
 
 @Preview(name = "TG Cloud · Light", showBackground = true)
 @Composable
-private fun TgCloudLightPreview(): Unit {
+private fun TgCloudLightPreview() {
     TgCloudComponentsPreview(darkTheme = false)
 }
 
 @Preview(name = "TG Cloud · Dark", showBackground = true)
 @Composable
-private fun TgCloudDarkPreview(): Unit {
+private fun TgCloudDarkPreview() {
     TgCloudComponentsPreview(darkTheme = true)
 }
 
 @Composable
-private fun TgCloudComponentsPreview(darkTheme: Boolean): Unit {
+private fun TgCloudComponentsPreview(darkTheme: Boolean) {
     TgCloudTheme(darkTheme = darkTheme, dynamicColor = false) {
         Surface {
             Column(
