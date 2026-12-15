@@ -52,7 +52,7 @@ public class OkHttpLinkFetcherTest {
         server.enqueue(MockResponse().setBody("12345"))
         server.start()
         try {
-            val sink = RecordingSink()
+            val sink = RecordingSink(discardFailure = IOException("cleanup failed"))
             val failure = captureIoFailure {
                 OkHttpLinkFetcher(OkHttpClient()).fetch(
                     LinkRequest(server.url("/large").toString(), "folder", maxBytes = 4L),
@@ -61,6 +61,7 @@ public class OkHttpLinkFetcherTest {
             }
 
             assertTrue(failure.message.orEmpty().contains("size limit"))
+            assertEquals("cleanup failed", failure.suppressed.single().message)
             assertNull(sink.fileName)
             assertTrue(sink.discarded)
         } finally {
@@ -93,23 +94,71 @@ public class OkHttpLinkFetcherTest {
     }
 
     @Test
+    public fun rejectsUnsuccessfulResponseBeforeBeginningSink() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setResponseCode(404).setBody("missing"))
+        server.start()
+        try {
+            val sink = RecordingSink()
+            val failure = captureIoFailure {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/missing").toString(), "folder"),
+                    sink,
+                )
+            }
+
+            assertTrue(failure.message.orEmpty().contains("HTTP 404"))
+            assertNull(sink.fileName)
+            assertTrue(sink.discarded)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    public fun discardsSinkWhenCompletionFails() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setBody("payload"))
+        server.start()
+        try {
+            val sink = RecordingSink(completionFailure = IOException("sink commit failed"))
+            val failure = captureIoFailure {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/complete").toString(), "folder"),
+                    sink,
+                )
+            }
+
+            assertEquals("sink commit failed", failure.message)
+            assertTrue(sink.discarded)
+            assertEquals("payload", sink.bytes.clone().readUtf8())
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
     public fun discardsSinkWhenAppendIsCancelled() = runBlocking {
         val server = MockWebServer()
         server.enqueue(MockResponse().setBody("cancel me"))
         server.start()
         try {
-            val sink = RecordingSink(cancelOnAppend = true)
-            var cancelled = false
+            val sink = RecordingSink(
+                cancelOnAppend = true,
+                discardFailure = IOException("cleanup failed"),
+            )
+            var cancellation: CancellationException? = null
             try {
                 OkHttpLinkFetcher(OkHttpClient()).fetch(
                     LinkRequest(server.url("/cancel").toString(), "folder"),
                     sink,
                 )
-            } catch (_: CancellationException) {
-                cancelled = true
+            } catch (error: CancellationException) {
+                cancellation = error
             }
 
-            assertTrue(cancelled)
+            assertTrue(cancellation != null)
+            assertEquals("cleanup failed", cancellation?.suppressed?.single()?.message)
             assertTrue(sink.discarded)
             assertNull(sink.completedResult)
         } finally {
@@ -126,7 +175,11 @@ public class OkHttpLinkFetcherTest {
         throw AssertionError("Expected IOException")
     }
 
-    private class RecordingSink(private val cancelOnAppend: Boolean = false) : FetchSink {
+    private class RecordingSink(
+        private val cancelOnAppend: Boolean = false,
+        private val completionFailure: IOException? = null,
+        private val discardFailure: IOException? = null,
+    ) : FetchSink {
         var fileName: String? = null
         var declaredLength: Long? = null
         var completedResult: FetchResult? = null
@@ -147,10 +200,12 @@ public class OkHttpLinkFetcherTest {
 
         override suspend fun complete(result: FetchResult) {
             completedResult = result
+            completionFailure?.let { throw it }
         }
 
         override suspend fun discard() {
             discarded = true
+            discardFailure?.let { throw it }
         }
     }
 }

@@ -46,13 +46,21 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         try {
             consumeResponse(request, sink, parsed, response)
         } catch (cancelled: CancellationException) {
-            withContext(NonCancellable) { sink.discard() }
+            discardAfterFailure(sink, cancelled)
             throw cancelled
         } catch (error: Exception) {
-            withContext(NonCancellable) { sink.discard() }
+            discardAfterFailure(sink, error)
             throw error
         } finally {
             response.close()
+        }
+    }
+
+    private suspend fun discardAfterFailure(sink: FetchSink, failure: Exception) {
+        try {
+            withContext(NonCancellable) { sink.discard() }
+        } catch (discardError: Exception) {
+            if (discardError !== failure) failure.addSuppressed(discardError)
         }
     }
 
