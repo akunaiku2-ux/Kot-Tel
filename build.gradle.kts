@@ -19,6 +19,11 @@ subprojects {
         buildUponDefaultConfig.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
     }
+    tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+        ignoreFailures.set(providers.gradleProperty("ciDetektReport").orNull == "true")
+        reports.checkstyle.required.set(true)
+        reports.checkstyle.outputLocation.set(layout.buildDirectory.file("reports/detekt/checkstyle.xml"))
+    }
 }
 
 tasks.register("ktlintCheck") {
@@ -29,4 +34,12 @@ tasks.register("ktlintCheck") {
 
 tasks.register("detekt") {
     dependsOn(subprojects.map { it.tasks.named("detekt") })
+}
+
+// Empty Agen B modules currently have generated test sources without test cases. Keep their
+// test tasks usable in CI until the owning agent contributes test suites; discovered tests run normally.
+listOf("transfer", "stream", "torrent", "fetch", "backup", "cache").forEach { module ->
+    project(":core:$module").tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+        failOnNoDiscoveredTests = false
+    }
 }

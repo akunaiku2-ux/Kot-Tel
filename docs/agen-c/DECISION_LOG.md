@@ -42,3 +42,32 @@
 ## 2026-12-15 — Branch dan workflow
 - **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
 - **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.
+
+## 2026-12-15 — CI modul Agen B dan Hilt WorkManager
+- **Konteks:** issue #8 meminta CI memverifikasi enam modul Agen B yang belum menjadi dependency app serta menyiapkan konfigurasi Hilt worker.
+- **Keputusan:** jalankan `assembleDebug` dan `testDebugUnitTest` untuk transfer, stream, torrent, fetch, backup, dan cache. CI melaporkan source test hadir tetapi tidak menemukan test case pada placeholder; izinkan no-discovered-tests hanya pada test tasks modul ini. Jika Agen B menambahkan tes, Gradle tetap menjalankannya. App menginjeksi `HiltWorkerFactory` melalui `Configuration.Provider` dan menghapus hanya metadata `WorkManagerInitializer` dari Startup provider.
+- **Bukti:** PR #6 CI run `49490858227` lulus dalam 3m21s, termasuk build, semua task test yang diminta, lint/Detekt, verifikasi APK, dan artifact.
+- **Membalikkan:** hapus pengecualian no-discovered-tests per modul saat semua modul memiliki test suite yang terdeteksi; jangan mengubah ownership implementasi B.
+
+## 2026-12-15 — Diagnostik Detekt lintas PR
+- **Konteks:** komentar lanjutan issue #8 menyebut PR Agen B #10 gagal dengan banyak finding Detekt dan log artifact tidak dapat diakses dari sandbox.
+- **Keputusan:** parse seluruh Checkstyle XML menjadi tabel job summary; pertahankan annotation singkat yang actionable dan upload semua Checkstyle report sebagai artifact meskipun langkah verifikasi gagal (`if: always()`). Kegagalan build tetap mempertahankan exit status Gradle.
+- **Validasi:** shell syntax, kompilasi Python, dan tes sintetik report clean/failing lulus. CI run PR #6 `49491911011` hijau; langkah upload Detekt berhasil dan artifact `detekt-reports-172d02b871a8353a957d2425ba9ab9d7eb832c64` tersedia (7,903 byte). PR #10 perlu rerun setelah integrasi ke main agar findings sebenarnya ikut tersedia.
+- **Membalikkan:** hapus artifact/summary hanya jika output menyebabkan batas ukuran/retensi bermasalah; jangan menonaktifkan Detekt findings atau menggagalkan kegagalan validasi Gradle.
+
+## 2026-12-15 — Penyelarasan versi WorkManager / AndroidX Hilt
+- **Konteks:** issue #11 menyatakan B meneliti pin stabil WorkManager 2.12.0 dan AndroidX Hilt Work 1.4.0; C sebelumnya memakai versi lebih lama (2.10.5/1.2.0).
+- **Keputusan:** selaraskan pin common milik C ke 2.12.0 dan 1.4.0. Jangan mengedit katalog namespaced di blok AGEN-B; B dapat mengalihkannya ke common refs setelah perubahan tersedia.
+- **Validasi:** CI PR #6 run `49494133102` lulus pada app WorkManager/Hilt configuration setelah pin diperbarui. PR #10 CI masih gagal di Detekt sebelum compile, sehingga belum menjadi bukti resolusi/kompilasi modul B.
+- **Membalikkan:** kembali ke versi lebih lama hanya bila CI menunjukkan inkompatibilitas nyata dan bukan masalah kode.
+
+## 2026-12-15 — Hilt worker aggregation di C4
+- **Konteks:** issue #8 mencatat Hilt `@HiltWorker` factories dari modul library memerlukan modul tersebut pada compile classpath aplikasi.
+- **Keputusan:** ketika C4 menghubungkan API B, app harus depend pada `:core:transfer` dan `:core:backup`; tidak menambah project deps pada bootstrap UI sekarang sebelum kontrak/API dipakai.
+- **Membalikkan:** tinjau ulang bila ownership worker berpindah atau workers tidak lagi di modul tersebut; pertahankan aplikasi pada C-owned surfaces saja.
+
+## 2026-12-15 — Compose semantics/UI tests JVM
+- **Konteks:** backlog C2 meminta pengujian semantics aktual untuk progress, empty state, dan status banner; unit test label saja tidak mengeksekusi Compose.
+- **Keputusan:** gunakan Compose UI test rule dengan Robolectric 4.18.1 agar tests berjalan pada `testDebugUnitTest` tanpa menambah emulator CI. Empat test memeriksa content descriptions dan teks yang tampil.
+- **Validasi:** run `49494832236` gagal saat `compileDebugUnitTestKotlin`; reporter diperluas untuk memperlihatkan compiler diagnostics. Run `49495377522` menemukan import `assertExists` unresolved; diganti ke API `assertIsDisplayed`. CI run `49496028509` lulus dalam 3m51s termasuk UI tests baru.
+- **Membalikkan:** jika test rule tidak kompatibel dengan Compose BOM aktual atau butuh banyak workaround, gunakan instrumentation tests hanya jika CI emulator memang tersedia; jangan hapus semantik coverage.
