@@ -6,6 +6,10 @@ Status: rencana, bukan implementasi atau persetujuan API. Diperbarui 2026-12-15 
 
 Master prompt A4/A7 menetapkan Room, ekspor schema, WAL dan FTS; implementasi draft `SQLiteOpenHelper` saat ini bukan Room dan tidak memenuhi persyaratan tersebut. Draft v1 menyimpan file/tombstone; v2 menambahkan metadata akun dan cooldown. Tidak ada app wiring yang diketahui, tetapi jangan menganggap database draft tidak memiliki data pengguna. Jangan menghapus atau menimpa database untuk berpindah implementasi.
 
+## Data versi dan perbandingan awal
+
+Pada 2026-12-15 dokumentasi resmi mencantumkan Room 2.8.5 dan Room 3.0.3 sebagai stabil: [Room 2.x](https://developer.android.com/jetpack/androidx/releases/room) dan [Room 3](https://developer.android.com/jetpack/androidx/releases/room3). Room 3 berganti package, memerlukan `SQLiteDriver`, memakai API berbasis coroutine dan menambahkan FTS5. Room 2.x mempertahankan API `SupportSQLite` dan mendukung Room FTS4. Pilihan akhir belum dibuat: prototipe dan uji migrasi dari database SQLite draft harus membandingkan keselamatan data, kompatibilitas KSP/JDK dan dukungan FTS sebelum app wiring. Tidak memakai destructive migration sebagai jalan pintas. Perbandingan ini berdasarkan dokumentasi, bukan hasil build atau benchmark.
+
 ## Langkah implementasi
 
 1. Verifikasi versi Room stabil dan kompatibilitas Kotlin/KSP dari sumber resmi; tambahkan hanya alias milik A pada version catalog dan dependency pada `:core:database`. Jangan mengubah file C. Convention modul sudah menerapkan KSP; verifikasi lewat build, bukan asumsi bahwa Room telah terkonfigurasi.
