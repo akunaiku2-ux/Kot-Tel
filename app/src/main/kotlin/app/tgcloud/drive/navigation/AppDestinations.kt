@@ -23,6 +23,8 @@ import app.tgcloud.drive.features.settings.SettingsScreen
 import app.tgcloud.feature.filedetail.FileDetailActions
 import app.tgcloud.feature.filedetail.FileDetailScreen
 import app.tgcloud.feature.filedetail.FileDetailViewModel
+import app.tgcloud.feature.transfers.TransferScreen
+import app.tgcloud.feature.transfers.TransferViewModel
 
 internal fun NavGraphBuilder.appDestinations(
     navController: NavHostController,
@@ -34,6 +36,7 @@ internal fun NavGraphBuilder.appDestinations(
     onboardingDestination(navController, onOnboardingComplete)
     driveDestination(navController)
     fileDetailDestination(navController)
+    transfersDestination()
     accountsDestination()
     settingsDestination(settings, onThemeModeChange, onDynamicColorChange)
 }
@@ -89,6 +92,15 @@ private fun NavGraphBuilder.fileDetailDestination(navController: NavHostControll
                 onDelete = {},
             ),
         )
+    }
+}
+
+private fun NavGraphBuilder.transfersDestination() {
+    composable<TransfersRoute> {
+        val viewModel: TransferViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        LaunchedEffect(viewModel) { viewModel.load() }
+        TransferScreen(state = state, onRetry = viewModel::retry)
     }
 }
 

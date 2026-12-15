@@ -4,6 +4,7 @@
     <string name="settings_storage_error_title">Settings could not be loaded</string>
     <string name="settings_storage_error_message">TG Cloud is using temporary default settings. Changes may not persist until local storage is available.</string>
     <string name="nav_drive">Drive</string>
+    <string name="nav_transfers">Transfers</string>
     <string name="nav_accounts">Accounts</string>
     <string name="nav_settings">Settings</string>
 

@@ -1,0 +1,28 @@
+<resources>
+    <string name="transfers_title">Transfers</string>
+    <string name="transfers_loading">Loading transfers</string>
+    <string name="transfers_empty_title">Queue is empty</string>
+    <string name="transfers_empty_description">Uploads and downloads will appear here when a transfer service is connected.</string>
+    <string name="transfers_error_title">Transfers are unavailable</string>
+    <string name="transfers_error_description">The transfer queue could not be read. Try again.</string>
+    <string name="transfers_retry">Try again</string>
+    <string name="transfers_preview_title">Local preview only</string>
+    <string name="transfers_preview_message">This queue is sample data. Controls remain unavailable until transfer services are connected.</string>
+    <string name="transfers_queue_title">Queue</string>
+    <string name="transfers_queue_count">%1$d items</string>
+    <string name="transfers_direction_download">Download</string>
+    <string name="transfers_direction_upload">Upload</string>
+    <string name="transfers_status_queued">Queued</string>
+    <string name="transfers_status_running">In progress</string>
+    <string name="transfers_status_cooling_down">Cooling down</string>
+    <string name="transfers_status_paused">Paused</string>
+    <string name="transfers_status_completed">Completed</string>
+    <string name="transfers_status_failed">Failed</string>
+    <string name="transfers_item_summary">%1$s · %2$s</string>
+    <string name="transfers_progress_accessibility">Transfer progress for %1$s: %2$s</string>
+    <string name="transfers_cooldown_countdown">Retry in %1$02d:%2$02d</string>
+    <string name="transfers_pause">Pause</string>
+    <string name="transfers_resume">Resume</string>
+    <string name="transfers_prioritize">Move up</string>
+    <string name="transfers_cancel">Cancel</string>
+</resources>

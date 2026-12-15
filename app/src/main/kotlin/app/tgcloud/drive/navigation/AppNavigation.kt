@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
@@ -127,6 +128,12 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
         icon = Icons.Filled.Home,
         selected = currentDestination?.hasRoute<DriveRoute>() == true ||
             currentDestination?.hasRoute<FileDetailRoute>() == true,
+    ),
+    TopLevelDestination(
+        route = TransfersRoute,
+        label = stringResource(R.string.nav_transfers),
+        icon = Icons.AutoMirrored.Filled.List,
+        selected = currentDestination?.hasRoute<TransfersRoute>() == true,
     ),
     TopLevelDestination(
         route = AccountsRoute,

@@ -1,0 +1,28 @@
+<resources>
+    <string name="transfers_title">Transfer</string>
+    <string name="transfers_loading">Memuat transfer</string>
+    <string name="transfers_empty_title">Antrean kosong</string>
+    <string name="transfers_empty_description">Unggahan dan unduhan akan muncul di sini saat layanan transfer terhubung.</string>
+    <string name="transfers_error_title">Transfer tidak tersedia</string>
+    <string name="transfers_error_description">Antrean transfer tidak dapat dibaca. Coba lagi.</string>
+    <string name="transfers_retry">Coba lagi</string>
+    <string name="transfers_preview_title">Pratinjau lokal saja</string>
+    <string name="transfers_preview_message">Antrean ini adalah data contoh. Kontrol belum tersedia sampai layanan transfer terhubung.</string>
+    <string name="transfers_queue_title">Antrean</string>
+    <string name="transfers_queue_count">%1$d item</string>
+    <string name="transfers_direction_download">Unduh</string>
+    <string name="transfers_direction_upload">Unggah</string>
+    <string name="transfers_status_queued">Dalam antrean</string>
+    <string name="transfers_status_running">Berlangsung</string>
+    <string name="transfers_status_cooling_down">Jeda batas laju</string>
+    <string name="transfers_status_paused">Dijeda</string>
+    <string name="transfers_status_completed">Selesai</string>
+    <string name="transfers_status_failed">Gagal</string>
+    <string name="transfers_item_summary">%1$s · %2$s</string>
+    <string name="transfers_progress_accessibility">Progres transfer %1$s: %2$s</string>
+    <string name="transfers_cooldown_countdown">Coba lagi dalam %1$02d:%2$02d</string>
+    <string name="transfers_pause">Jeda</string>
+    <string name="transfers_resume">Lanjutkan</string>
+    <string name="transfers_prioritize">Naikkan</string>
+    <string name="transfers_cancel">Batalkan</string>
+</resources>

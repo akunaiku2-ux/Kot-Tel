@@ -4,6 +4,7 @@
     <string name="settings_storage_error_title">Pengaturan tidak dapat dimuat</string>
     <string name="settings_storage_error_message">TG Cloud memakai setelan sementara. Perubahan mungkin tidak tersimpan hingga penyimpanan lokal tersedia.</string>
     <string name="nav_drive">Drive</string>
+    <string name="nav_transfers">Transfer</string>
     <string name="nav_accounts">Akun</string>
     <string name="nav_settings">Pengaturan</string>
 

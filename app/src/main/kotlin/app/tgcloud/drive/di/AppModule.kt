@@ -10,9 +10,11 @@ import app.tgcloud.drive.data.drive.EmptyDriveRepository
 import app.tgcloud.drive.data.filedetail.LocalDemoFileDetailRepository
 import app.tgcloud.drive.data.settings.AppSettingsRepository
 import app.tgcloud.drive.data.settings.DataStoreAppSettingsRepository
+import app.tgcloud.drive.data.transfers.LocalDemoTransferRepository
 import app.tgcloud.drive.integration.telegram.LocalFakeTelegramClientProvider
 import app.tgcloud.drive.integration.telegram.TelegramClientProvider
 import app.tgcloud.feature.filedetail.FileDetailRepository
+import app.tgcloud.feature.transfers.TransferRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -42,6 +44,10 @@ internal object AppModule {
     @Provides
     @Singleton
     fun provideFileDetailRepository(): FileDetailRepository = LocalDemoFileDetailRepository
+
+    @Provides
+    @Singleton
+    fun provideTransferRepository(): TransferRepository = LocalDemoTransferRepository
 
     @Provides
     @Singleton
