@@ -5,7 +5,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 ## Posisi
 
 - B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
-- Branch sesi telah menggabungkan `origin/main` `88c4942` (PR C #6 merged). HEAD `a2b8713` telah tersinkron ke `origin/arena/2a27d055-kot-tel`; PR #10 masih OPEN. Issue #11 untuk common WorkManager/Hilt pins telah ditutup setelah B beralih ke alias bersama. PR A #9 masih OPEN, jadi kontrak A v0 tetap belum ada di main. `gradlew.bat` hanya punya perubahan line-ending lokal dan sengaja tidak disertakan.
+- Branch sesi telah menggabungkan `origin/main` `88c4942` (PR C #6 merged). HEAD `4ae3c54` telah tersinkron ke `origin/arena/2a27d055-kot-tel`; PR #10 masih OPEN. Issue #11 untuk common WorkManager/Hilt pins telah ditutup setelah B beralih ke alias bersama. PR A #9 masih OPEN, jadi kontrak A v0 tetap belum ada di main. `gradlew.bat` hanya punya perubahan line-ending lokal dan sengaja tidak disertakan.
 - Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
 - Draf kontrak A v0 dan fake ada di PR #9, masih OPEN dan belum merge. B sebelumnya meninjau signature pada head `915ef6e`; PR kini berada di head `e482191`. CI PR #9 `49533098703` lulus debug build/tests/lint dan ABI checks; API tetap belum ada di `origin/main`, jadi B memakai port lokal dan gateway/range masih placeholder.
 - Tooling sementara: JDK 21 + Kotlin 2.4.10 + ktlint 2.0.0 di `/tmp`; bukan bagian repo.
@@ -15,7 +15,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 - Harness JVM murni (`tests/integration/agen-b/AlgorithmChecks.kt`) dikompilasi dan dijalankan; output: `AGENT-B-ALGORITHM-CHECKS-PASS: transfer, range, cache, backup, fetch, torrent; exhaustive small part ranges`.
 - ktlint 2.0.0 memeriksa keenam tree `src/**/*.kt` serta `tests/integration/agen-b/AlgorithmChecks.kt`; exit 0. Repo `.editorconfig` masih memuat nilai `ktlint_code_style=official` yang diperingatkan ktlint; lint tetap memakai default resmi.
 - `:core:transfer` menyediakan Hilt `@HiltWorker` + scheduler WorkManager dengan constraint jaringan dan exponential retry. PR C #6 memasang `HiltWorkerFactory`, tetapi app belum bergantung pada modul transfer/backup untuk aggregate bindings; follow-up diminta di issue #8.
-- Run CI lama pada head PR #10 sebelumnya berhenti di Detekt sebelum kompilasi; itu bukan lagi status workflow aktif karena PR C #6 kini merged dan CI melaporkan artifact Checkstyle. Run PR #10 terkini pada HEAD `a2b8713` mencapai kompilasi Kotlin transfer tetapi gagal pada `testDebugUnitTest`; rinciannya tidak dapat diambil karena download log Actions EOF.
+- Run CI lama pada head PR #10 sebelumnya berhenti di Detekt sebelum kompilasi; PR C #6 kini merged dan workflow memiliki langkah upload Checkstyle, tetapi run terbaru memberi warning karena berkas `checkstyle.xml` tidak ditemukan. Run PR #10 pada code HEAD `a2b8713` (`49533615732`) dan commit docs-only terkini `4ae3c54` (`49534691824`) sama-sama mencapai kompilasi Kotlin transfer tetapi gagal pada `:core:transfer:testDebugUnitTest`; rinciannya tidak dapat diambil karena download log Actions EOF. B meminta report JUnit XML/HTML saat gagal melalui issue #8.
 - Pemeriksaan tambahan untuk guard path duplikat: `./scripts/verify-deps.sh` lulus (31 mapped modules), `git diff --check` lulus, dan source-wiring assertions Python lulus. Untuk stream, test suite dan harness kini memiliki kasus Range file kosong, multi-range/overshoot, offset maksimum yang valid, serta overflow stride; source assertions lulus, tetapi Kotlin test/harness belum dijalankan pada sesi ini.
 - Verifikasi TOML/ref alias dan `./scripts/verify-deps.sh` lulus (31 mapped modules); pemeriksaan ini bukan build Android. CI membuktikan kompilasi Kotlin transfer tercapai, tetapi tes unit gagal dan full debug APK belum dibuktikan. Sandbox lokal tidak menyediakan Java/Gradle distribution/Android SDK untuk mengulang task tersebut.
 
@@ -30,7 +30,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 
 ## Langkah berikutnya
 
-1. Selidiki kegagalan `:core:transfer:testDebugUnitTest` pada CI HEAD `a2b8713` (`49533615732`); unduhan log saat ini berakhir EOF, jadi jangan menebak tes mana yang gagal atau mengklaim gerbang hijau. Setelah log tersedia, perbaiki lalu jalankan ulang CI.
+1. Selidiki kegagalan `:core:transfer:testDebugUnitTest` pada CI HEAD `4ae3c54` (`49534691824`), mengulang hasil pada code HEAD `a2b8713` (`49533615732`); unduhan log saat ini berakhir EOF, jadi jangan menebak tes mana yang gagal atau mengklaim gerbang hijau. Setelah log tersedia, perbaiki lalu jalankan ulang CI.
 2. PR A #9 masih OPEN dan memuat draf API; setelah `contract-v0` masuk `main`, implementasikan adaptor di `:core:transfer`/`:core:stream` memakai fakes A dan hapus port placeholder yang digantikan.
 3. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap; semantik lokal source/glob kini ditangani di `BackupTreeScanner` dan `BackupPlanner.missingPaths`.
 4. Jalankan skenario perangkat arm64 pada `tests/integration/agen-b/SCENARIOS.md` ketika build/perangkat tersedia; gerbang B-G2..G5 tetap tertahan sampai bukti ada.
