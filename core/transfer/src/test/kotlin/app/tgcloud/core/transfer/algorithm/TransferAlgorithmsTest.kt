@@ -19,9 +19,11 @@ public class TransferAlgorithmsTest {
                 ScheduledJob("normal", JobPriority.NORMAL, 1L, JobState.QUEUED),
                 ScheduledJob("cooling", JobPriority.USER_INITIATED, 0L, JobState.WAITING_COOLDOWN, 99L),
                 ScheduledJob("wifi", JobPriority.HIGH, 0L, JobState.QUEUED, wifiOnly = true),
+                ScheduledJob("high-old", JobPriority.HIGH, 1L, JobState.QUEUED),
                 ScheduledJob("high", JobPriority.HIGH, 2L, JobState.QUEUED),
             )
-        assertEquals("high", TransferScheduler.next(jobs, SchedulerPolicy(1, 0, false, 100L))?.id)
+        assertEquals("cooling", TransferScheduler.next(jobs, SchedulerPolicy(1, 0, false, 100L))?.id)
+        assertEquals("high-old", TransferScheduler.next(jobs, SchedulerPolicy(1, 0, false, 98L))?.id)
     }
 
     @Test public fun partLedgerRejectsChangedBytes() {
