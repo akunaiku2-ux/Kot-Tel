@@ -69,7 +69,6 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 # === AGEN-A ===
-# Agen A adds its library aliases here; version refs must be declared in its versions section.
 # === /AGEN-A ===
 
 # === AGEN-B ===

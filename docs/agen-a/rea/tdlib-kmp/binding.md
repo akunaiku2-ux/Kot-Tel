@@ -1,0 +1,11 @@
+# tdlib-kmp — typed coroutine layer and packaging
+
+Referensi: `td-kmp/tdlib-kmp@c0d11947f3d1987316d9087f81eb1fbc378dcd43` (2026-12-09), Boost Software License 1.0.
+
+- README says Kotlin 2.5, Java 21/JVM target 21 and Android API 24; pinned version catalog is Kotlin 2.5.0. This conflicts with the current project Kotlin 2.4.10/JDK 17 target unless project toolchain is changed. `README.md:21-24`; `gradle/libs.versions.toml:1-12`; `build-logic/convention/src/main/kotlin/io/xbot/convention/TdlibPlatform.kt:12-13`.
+- Typed `TdLib` abstraction preserves TDLib’s create/send/receive JSON lifecycle. Its docs/code require a single caller to `receive`, and responses use `@extra` while updates include `@client_id`. `tdlib/src/commonMain/kotlin/io/xbot/tdlib/TdLib.kt:5-36`; `tdlib-client/src/commonMain/kotlin/io/xbot/tdlib/client/TdReceiver.kt:30-47,58-96`.
+- `TdReceiver.of(tdLib)` caches one receiver per underlying TdLib; a single loop dispatches answers by extra and updates by client ID. On receive failure it fails pending callbacks and closes registered clients. `tdlib-client/src/commonMain/kotlin/io/xbot/tdlib/client/TdReceiver.kt:30-36,64-96,106-112`.
+- Source tests exercise 50 concurrent requests, multi-client/update isolation and receive failures; they are code evidence only, not tests run by Agent A. `tdlib-client/src/commonTest/kotlin/io/xbot/tdlib/client/TdClientTest.kt:82-89`; `tdlib-client/src/commonTest/kotlin/io/xbot/tdlib/client/TdClientFailureTest.kt:12-41`; other selected receiver/scope tests.
+- Android native pipeline downloads/extracts versioned `.tdpack` archives and collects JNI libs for `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`; this conflicts with the project’s single arm64 APK target unless dependency artifact can be filtered. `build-logic/convention/src/main/kotlin/io/xbot/convention/TdlibPlatform.kt:52-54`; `build-logic/convention/src/main/kotlin/io/xbot/convention/Android.kt:35-45`; `build-logic/convention/src/main/kotlin/io/xbot/convention/ExtractTdlibArchive.kt:27-51`; `build-logic/convention/src/main/kotlin/io/xbot/convention/CollectTdlibAndroidJniLibs.kt:28-43`.
+
+Promising technical candidate, but no runtime or artifact-size/ABI alignment measurement. Not adopted.

@@ -1,0 +1,13 @@
+# CloudGallery — Room queue, upload workers and security notes
+
+Referensi: `AKS-Labs/CloudGallery@9a55b2f5f253420cbd09f581263020f88bd1e24c` (GPL-3.0, with a separate Whitehole Apache-2.0 source notice; no code copied).
+
+- Room v10 stores `photos`, `remote_photos`, `deleted_photos`, `upload_queue`, `sync_metadata`; schema export is disabled and destructive fallback is configured. `app/src/main/java/com/akslabs/cloudgallery/data/localdb/WhDatabase.kt:25-62`.
+- `UploadQueue` stores file-level `PENDING/IN_PROGRESS/DONE/FAILED/CANCELLED`, source URI/hash/device, WorkManager id, retries and timestamps; it has no per-part checkpoint fields. `app/src/main/java/com/akslabs/cloudgallery/data/localdb/entities/UploadQueue.kt:8-30`; `app/src/main/java/com/akslabs/cloudgallery/data/localdb/dao/UploadQueueDao.kt:14-39`.
+- Remote mapping uses Telegram `fileId` as primary `remoteId`, with optional Telegram message ID, hash, source local ID, device, topic and preview ids. `app/src/main/java/com/akslabs/cloudgallery/data/localdb/entities/RemotePhoto.kt:15-42`.
+- SHA-256 is streamed from a content URI through an 8 KiB buffer; errors return null. `app/src/main/java/com/akslabs/cloudgallery/utils/ContentHasher.kt:14-32`.
+- `PeriodicPhotoBackupWorker` groups its file list into batches with `parallelism = 3` in the reviewed path (drops to 1 when optional preview upload is enabled) and sleeps 1.5 s between batches; constants `MAX_RETRIES=3`. These are code policies. `app/src/main/java/com/akslabs/cloudgallery/workers/PeriodicPhotoBackupWorker.kt:102-142,357-362`.
+- Bot token/channel ID are read through AndroidX EncryptedSharedPreferences with AES-256-SIV key encryption and AES-256-GCM value encryption; preferences migrate values. This is a source-level security design, not an audit of Android Keystore behavior. `app/src/main/java/com/akslabs/cloudgallery/data/localdb/Preferences.kt:69-90,168-180`.
+- PR #28 is **closed, not merged**, and its description claims 3-way upload, 1.5-second delays and Samsung S24 Ultra tests; treat those as author assertions, not independently reproduced measurements. PR #26 is merged and describes hash/queue/multi-device changes. [#28](https://github.com/AKS-Labs/CloudGallery/pull/28), [#26](https://github.com/AKS-Labs/CloudGallery/pull/26).
+
+No `file_parts`, caption manifest, arbitrary range, or demonstrated large-file resume appears in the selected path review. Absence means “not found in examined scope,” not proof of absence from every path.
