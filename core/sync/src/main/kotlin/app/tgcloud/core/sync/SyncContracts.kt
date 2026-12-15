@@ -52,8 +52,5 @@ public data class SyncResult(
 
 /** Orchestrates synchronization for one index scope. */
 public interface SyncCoordinator {
-    public suspend fun synchronize(
-        scope: IndexScope,
-        cancellation: CancellationSignal,
-    ): SyncResult
+    public suspend fun synchronize(scope: IndexScope, cancellation: CancellationSignal): SyncResult
 }
