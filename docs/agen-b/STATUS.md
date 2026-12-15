@@ -5,7 +5,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 ## Posisi
 
 - B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
-- PR #10 masih OPEN. Branch B disinkronkan lokal dengan `origin/main` `58200914` (hasil merge PR A #9) lewat rebase; commit B kini ditulis ulang di atas base itu. `gradlew.bat` dinormalisasi oleh commit C pada main; perubahan lokal hanya disimpan di stash, tidak di-stage/di-commit oleh B. Rebase dan tes fetch dipush; hardening tambahan di commit `8b49db0` juga dipush. Run CI terakhir yang tersedia untuk head sebelumnya `b4f4990` gagal A-owned di `core/testing`; tidak ada run/check baru yang dilaporkan untuk `8b49db0` saat terakhir dicek. Blocker dilaporkan di issue #2.
+- PR #10 masih OPEN. Branch B disinkronkan lokal dengan `origin/main` `58200914` (hasil merge PR A #9) lewat rebase; commit B kini ditulis ulang di atas base itu. `gradlew.bat` dinormalisasi oleh commit C pada main; perubahan lokal hanya disimpan di stash, tidak di-stage/di-commit oleh B. Rebase dan tes fetch dipush; hardening tambahan di commit `8b49db0` juga dipush. Run CI terbaru `49607491560` untuk head `e11e8db` gagal A-owned di `core/testing` (`InMemoryUploadPartLedger.kt:179:25`) sebelum tes B; issue #2 diperbarui lagi. Run untuk `8b49db0` dibatalkan saat run head yang lebih baru antre. PR C #13 tetap OPEN.
 - PR A #9 sudah merged ke `main` pada `58200914`; API/fakes A tersedia di base. Tag `contract-v0` belum ada dan kontrak A masih dilabel draft, jadi B mempertahankan ports lokal sampai tag/stabilitas v0 dikonfirmasi. Issue #7 telah diberi update; PR C #13 head `a98a820` membawa fix compile `core/testing` dan CI `49602488160` lulus, tetapi PR masih OPEN.
 - Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
 - PR #9 telah merge; B sudah meninjau draf pada head `e482191`, dan source API/fakes kini ada di main. Belum ada tag `contract-v0` atau status stabil final dari A. Adaptor B masih menunggu penanda tersebut; gateway/range lokal masih placeholder.
@@ -33,7 +33,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 
 ## Langkah berikutnya
 
-1. Commit/push fetch cleanup hardening dan status terbaru; setelah C #13 merge, fetch/rebase main, lalu pastikan CI PR #10 mencapai `:core:fetch:testDebugUnitTest`. Head `b4f4990` gagal hanya pada compile A-owned `core/testing`; tes B belum berjalan.
+1. Commit/push fetch cleanup hardening dan status terbaru; setelah C #13 merge, fetch/rebase main, lalu pastikan CI PR #10 mencapai `:core:fetch:testDebugUnitTest`. Head `e11e8db` gagal hanya pada compile A-owned `core/testing`; tes B belum berjalan.
 2. Setelah A menerbitkan/mengesahkan `contract-v0`, integrasikan A fakes dan adaptor range/ledger di `:core:transfer`/`:core:stream`; pertahankan ports sampai API stabil.
 3. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap.
 4. Jalankan skenario perangkat arm64 dari `tests/integration/agen-b/SCENARIOS.md` hanya bila build/perangkat tersedia; gerbang B-G2..G5 tetap belum terbukti.
