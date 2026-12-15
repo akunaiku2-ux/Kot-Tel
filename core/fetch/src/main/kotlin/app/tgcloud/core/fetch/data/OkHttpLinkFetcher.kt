@@ -56,8 +56,8 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         }
     }
 
-    private fun execute(url: HttpUrl): Response =
-        client
+    private fun execute(url: HttpUrl): Response {
+        return client
             .newCall(
                 Request
                     .Builder()
@@ -65,6 +65,7 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
                     .header("Accept-Encoding", "identity")
                     .build(),
             ).execute()
+    }
 
     private suspend fun consumeResponse(
         request: LinkRequest,
@@ -72,10 +73,9 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         url: HttpUrl,
         response: Response,
     ): FetchResult {
-        if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
-        if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
+        validateResponse(url, response)
         val declared = response.body.contentLength().takeIf { it >= 0L }
-        if (declared != null && declared > request.maxBytes) throw IOException("Remote file exceeds configured size limit")
+        validateDeclaredLength(declared, request.maxBytes)
         val fileName = responseFileName(request, url, response)
         val contentType = response.body.contentType()?.toString()
         val supportsRanges = response.header("Accept-Ranges")?.equals("bytes", ignoreCase = true) == true
@@ -86,11 +86,23 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         return result
     }
 
-    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String =
-        safeFileName(
+    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String {
+        return safeFileName(
             request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
             url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
         )
+    }
+
+    private fun validateResponse(url: HttpUrl, response: Response) {
+        if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
+        if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
+    }
+
+    private fun validateDeclaredLength(declared: Long?, maxBytes: Long) {
+        if (declared != null && declared > maxBytes) {
+            throw IOException("Remote file exceeds configured size limit")
+        }
+    }
 
     private suspend fun copyResponseBody(request: LinkRequest, sink: FetchSink, response: Response): Long {
         val buffer = ByteArray(BUFFER_BYTES)
