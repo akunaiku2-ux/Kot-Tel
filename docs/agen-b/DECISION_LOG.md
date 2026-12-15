@@ -34,7 +34,7 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 | JUnit | 4.13.2 | [DARI-DOKUMENTASI] rilis stabil junit-team/junit4 |
 | Coil | 3.7.0 (2026-12-08) | [DARI-DOKUMENTASI] TIDAK dipakai: thumbnail memakai `android.media.ThumbnailUtils` platform untuk menghindari dependensi UI |
 
-- **Koordinasi version catalog:** PR C #6 menyelaraskan common WorkManager 2.12.0 + AndroidX Hilt Work 1.4.0; head PR yang lulus CI `49496791865` belum merge. Alias B tetap bernamespace `agen-b-` dan nilainya sama untuk menghindari konflik TOML dengan basis saat ini; setelah pin C masuk `main`, B akan mengonsumsi alias common tanpa mengubah bagian C.
+- **Koordinasi version catalog:** PR C #6 telah merged ke `main` (`88c4942`) dengan common WorkManager 2.12.0 + AndroidX Hilt Work 1.4.0. Modul B kini memakai alias common WorkManager/Hilt dan JUnit; versi yang dimiliki B tetap di dalam penanda B. Issue #11 ditutup setelah TOML/ref dan rujukan modul diverifikasi.
 
 ## 5. FGS `dataSync` + WorkManager sebagai pelanjut
 - **Data:** [DARI-DOKUMENTASI] developer.android.com/develop/background-work/services/fgs/timeout: Android 15+ membatasi `dataSync` **6 jam per 24 jam**, memanggil `Service.onTimeout(int,int)`, dan melempar `ForegroundServiceStartNotAllowedException` bila kuota habis. BOOT_COMPLETED tidak boleh memulai FGS `dataSync`. Android 16 memberi kuota pada job yang dimulai dari FGS. [DARI-DOKUMENTASI] Android 14 mewajibkan `android:foregroundServiceType` + `FOREGROUND_SERVICE_DATA_SYNC`.
@@ -47,7 +47,7 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Membalikkan:** tambahkan dependensi `jlibtorrent` + `jlibtorrent-android-arm64` di blok katalog B, implementasikan `JlibtorrentEngine`, uji ABI dengan `scripts/verify-apk.sh`, ukur `.so`.
 
 ## 7. Kontrak A: port lokal sampai draf v0 masuk main
-- **Data:** `origin/main` (`4a9b432`) belum memuat API A. Draf PR #9 ditinjau B pada HEAD `915ef6e`; PR kini maju ke `6bf81b7` dan belum merge (CI `49528575259` lulus debug build/test/lint; release artifact dilewati) sudah mengusulkan seluruh kebutuhan issue #7: range read, `ChunkReader`/`RandomAccessByteSource`, manifest plaintext/stored, upload ledger, cooldown `resumeAt`, cache cleanup, dan `TimeSource`.
+- **Data:** `origin/main` (`88c4942`) belum memuat API A. Draf PR #9 ditinjau B pada HEAD `915ef6e`; PR kini berada di `e482191` dan masih OPEN (CI `49533098703` sukses). Draf tersebut mengusulkan kebutuhan issue #7: range read, `ChunkReader`/`RandomAccessByteSource`, manifest plaintext/stored, upload ledger, cooldown `resumeAt`, cache cleanup, dan `TimeSource`.
 - **Keputusan:** definisikan *ports* B (`TransferGateway`, `PartRangeSource`, `DrivePort`, waktu lokal) + fake agar modul tetap teruji tanpa mengikat ke API PR A yang belum stabil. B tidak mengubah kontrak A atau menyalin modul A ke branch sendiri. Setelah `contract-v0` masuk main, tinjau signature dan implementasikan adaptor tipis.
 - **Membalikkan:** jika API hasil merge berbeda dari draf, buka `contract-change` sebelum mengubah adaptor publik B; lalu hapus fake lokal yang telah digantikan.
 
