@@ -33,8 +33,15 @@ public object SimpleGlobMatcher : GlobMatcher {
                         '*' -> {
                             val double = index + 1 < normalizedPattern.length && normalizedPattern[index + 1] == '*'
                             if (double) {
-                                append(".*")
-                                index++
+                                val followedBySlash =
+                                    index + 2 < normalizedPattern.length && normalizedPattern[index + 2] == '/'
+                                if (followedBySlash) {
+                                    append("(?:.*/)?")
+                                    index += 2
+                                } else {
+                                    append(".*")
+                                    index++
+                                }
                             } else {
                                 append("[^/]*")
                             }

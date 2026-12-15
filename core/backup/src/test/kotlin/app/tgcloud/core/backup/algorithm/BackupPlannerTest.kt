@@ -8,6 +8,8 @@ import org.junit.Test
 public class BackupPlannerTest {
     @Test public fun globPatternsAndExclusionsAreDeterministic() {
         assertTrue(SimpleGlobMatcher.matches("camera/2026/a.jpg", "camera/**/*.jpg"))
+        assertTrue(SimpleGlobMatcher.matches("camera/a.jpg", "camera/**/*.jpg"))
+        assertTrue(SimpleGlobMatcher.matches("a/b.txt", "**/*.txt"))
         assertFalse(SimpleGlobMatcher.matches("camera/a.png", "camera/*.jpg"))
         assertFalse(BackupPlanner.isIncluded("private/a.jpg", listOf("**/*.jpg"), listOf("private/**")))
     }

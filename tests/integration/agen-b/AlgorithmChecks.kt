@@ -58,6 +58,8 @@ fun main() {
     val lru = LruIndex(listOf(CacheEntry("a", 10, 1), CacheEntry("active", 10, 2, 1), CacheEntry("b", 10, 3)))
     check(lru.planEviction(10).removedKeys == listOf("a", "b"))
     check(BackupPlanner.isIncluded("photos/2026/a.jpg", listOf("photos/**/*.jpg"), emptyList()))
+    check(BackupPlanner.isIncluded("photos/a.jpg", listOf("photos/**/*.jpg"), emptyList()))
+    check(BackupPlanner.isIncluded("a.txt", listOf("**/*.txt"), emptyList()))
     check(!BackupPlanner.isIncluded("private/a.jpg", listOf("**/*.jpg"), listOf("private/**")))
     check(BackupPlanner.classify(FileFingerprint(1, 2, "x"), FileFingerprint(1, 2, "x")) == ChangeKind.UNCHANGED)
     check(RetentionPlanner.expired(listOf(VersionRecord("a", 1), VersionRecord("b", 2), VersionRecord("c", 3)), 1) == listOf("b", "a"))
