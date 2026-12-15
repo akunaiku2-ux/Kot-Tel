@@ -70,19 +70,27 @@ public class RoomPrototypeDatabaseTest {
             )
             SqliteFileCatalog(context).use { catalog -> runImmediate { catalog.upsert(legacy) } }
             val file = RoomPrototypeFile(7L, "separate document", false)
-            Room.databaseBuilder(context, RoomPrototypeDatabase::class.java, roomName)
-                .allowMainThreadQueries().build().use { it.files().upsert(file) }
-            Room.databaseBuilder(context, RoomPrototypeDatabase::class.java, roomName)
-                .allowMainThreadQueries().build().use { reopened ->
-                    assertEquals(file, reopened.files().find(file.id))
-                    assertEquals(listOf(file.id), reopened.files().search("document"))
-                }
+            withDiskDatabase(context, roomName) { it.files().upsert(file) }
+            withDiskDatabase(context, roomName) { reopened ->
+                assertEquals(file, reopened.files().find(file.id))
+                assertEquals(listOf(file.id), reopened.files().search("document"))
+            }
             SqliteFileCatalog(context).use { catalog ->
                 assertEquals(legacy, runImmediate { catalog.get(legacy.id) })
             }
         } finally {
             context.deleteDatabase(roomName)
             context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
+        }
+    }
+
+    private fun withDiskDatabase(context: Context, name: String, block: (RoomPrototypeDatabase) -> Unit) {
+        val instance = Room.databaseBuilder(context, RoomPrototypeDatabase::class.java, name)
+            .allowMainThreadQueries().build()
+        try {
+            block(instance)
+        } finally {
+            instance.close()
         }
     }
 
