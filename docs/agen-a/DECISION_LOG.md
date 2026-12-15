@@ -47,5 +47,5 @@
 - **Tanggal:** 2026-12-15 UTC.
 - **Konteks:** `scripts/ci-verify.sh` menjalankan app build/test/lint dan global `ktlintCheck`/`detekt`; belum ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit.
 - **Keputusan:** catat keterbatasan; minta Agent C memperluas CI coverage bersama request issue #8. Tidak mengedit workflow/scripts milik C tanpa prosedur cross-fix.
-- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. CI run `49490330661` dan rerun `49491013921` gagal di `:core:botpool:detekt` dengan lima issue; log detail tidak tersedia. KDoc member publik botpool telah diperluas setelah rerun.
+- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. CI runs `49490330661` dan `49491013921` gagal di `:core:botpool:detekt` dengan lima issue; `49491821126` gagal dengan tiga. Log detail tidak tersedia; finalizer diagnostik sementara ditambahkan pada build script module botpool untuk mencetak laporan pada rerun berikutnya.
 - **Cara membalikkan:** setelah CI memanggil task A yang relevan dan run lulus, perbarui status dengan run URL/commit serta task tepat yang diuji.
