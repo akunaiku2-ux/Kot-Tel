@@ -37,13 +37,13 @@ internal class BackupTreeScanner(
         require(DocumentsContract.isTreeUri(treeUri)) { "Backup source must be a SAF tree URI" }
         val rootId = DocumentsContract.getTreeDocumentId(treeUri)
         val queue = ArrayDeque<Pair<String, String>>()
-        val visited = HashSet<String>()
+        val visited = BackupTreeVisitGuard()
         val result = ArrayList<ScannedBackupFile>()
         val presentPaths = ArrayList<String>()
         queue.add(rootId to "")
         while (queue.isNotEmpty()) {
             val (parentId, parentPath) = queue.removeFirst()
-            if (!visited.add(parentId)) continue
+            visited.requireNewDirectory(parentId)
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId)
             val cursor =
                 context.contentResolver.query(children, PROJECTION, null, null, null)
