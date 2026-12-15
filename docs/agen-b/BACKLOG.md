@@ -11,7 +11,7 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
-| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | Alias dependency B kini memakai common WorkManager/Hilt/JUnit. CI PR #10 pada docs HEAD `4ae3c54` (`49534691824`) mengulang kegagalan di code HEAD `a2b8713` (`49533615732`): kompilasi Kotlin `:core:transfer` tercapai, lalu `:core:transfer:testDebugUnitTest` gagal; detail tes belum tersedia karena download log EOF. Belum ada CI hijau pada HEAD ini atau bukti APK penuh. |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | Alias dependency B kini memakai common WorkManager/Hilt/JUnit. CI PR #10 pada docs HEAD `00a80c2` (`49535441812`) mengulang kegagalan pada docs HEAD `4ae3c54` (`49534691824`) dan code HEAD `a2b8713` (`49533615732`): kompilasi Kotlin `:core:transfer` tercapai, lalu `:core:transfer:testDebugUnitTest` gagal; detail tes belum tersedia karena download log EOF. Belum ada CI hijau pada HEAD ini atau bukti APK penuh. |
 | 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + tes boundary Range (file kosong, multi-range/overshoot, offset `Long.MAX_VALUE` dan stride overflow); tests/harness diperluas, tetapi run Kotlin belum tersedia; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
@@ -30,7 +30,7 @@ Belum berbukti: CI hijau/full debug APK enam modul, integrasi kontrak A, fake ga
 
 ## LANGKAH BERIKUTNYA
 
-1. Selidiki kegagalan unit test transfer CI untuk HEAD `4ae3c54` (`49534691824`), mengulang hasil pada code HEAD `a2b8713` (`49533615732`); saat terakhir dicek anotasi hanya menyebut `testDebugUnitTest`, sementara unduhan log gagal EOF. Setelah penyebab diketahui, perbaiki dan pastikan CI terbaru hijau sebelum mengklaim gerbang compile/test.
+1. Selidiki kegagalan unit test transfer CI untuk HEAD `00a80c2` (`49535441812`), mengulang hasil pada code HEAD `a2b8713` (`49533615732`); saat terakhir dicek anotasi hanya menyebut `testDebugUnitTest`, sementara unduhan log gagal EOF. Setelah penyebab diketahui, perbaiki dan pastikan CI terbaru hijau sebelum mengklaim gerbang compile/test.
 2. PR C #6 sudah merged; workflow memiliki langkah upload report Detekt, tetapi run terakhir memperingatkan `checkstyle.xml` tidak ditemukan. Tinjau report setelah artifact benar-benar tersedia dan tangani finding yang terbukti.
 3. Sinkron issue #7 dengan PR A #9; setelah `contract-v0` masuk `main`, buat adaptor B di `core/transfer` dan `core/stream` terhadap `BotPool`, `ChunkReader`, `UploadPartLedger`, `TimeSource` dan fake A; uji pembatalan/range/idempotensi.
 4. Lanjutkan konsistensi backup di `BackupScanWorker`: jangan commit fingerprint sebagai sukses sebelum transfer selesai; rancang relasi job/remote ID yang retry-safe sebelum restore/retensi remote diklaim. Riwayat run saat gagal kini mempertahankan kategori hitungan yang sudah terantre.
