@@ -15,17 +15,14 @@ public interface LinkFetchController {
     public suspend fun enqueue(request: LinkRequest): String
 }
 
-public class LinkFetchControllerImpl(
-    private val transfers: TransferController,
-) : LinkFetchController {
-    override suspend fun enqueue(request: LinkRequest): String =
-        transfers.enqueueFetch(
-            TransferFetchRequest(
-                request.url,
-                request.destFolderId,
-                request.displayName,
-                request.wifiOnly,
-                request.maxBytes,
-            ),
-        )
+public class LinkFetchControllerImpl(private val transfers: TransferController) : LinkFetchController {
+    override suspend fun enqueue(request: LinkRequest): String = transfers.enqueueFetch(
+        TransferFetchRequest(
+            request.url,
+            request.destFolderId,
+            request.displayName,
+            request.wifiOnly,
+            request.maxBytes,
+        ),
+    )
 }

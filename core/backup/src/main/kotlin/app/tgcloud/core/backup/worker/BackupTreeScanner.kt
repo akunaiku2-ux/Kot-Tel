@@ -57,12 +57,7 @@ internal class BackupTreeScanner(private val context: Context) {
         return BackupTreeScanResult(state.files, state.presentPaths)
     }
 
-    private suspend fun readDirectory(
-        treeUri: Uri,
-        parentId: String,
-        parentPath: String,
-        state: BackupTreeScanState,
-    ) {
+    private suspend fun readDirectory(treeUri: Uri, parentId: String, parentPath: String, state: BackupTreeScanState) {
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId)
         val cursor =
             context.contentResolver.query(children, PROJECTION, null, null, null)
@@ -75,12 +70,7 @@ internal class BackupTreeScanner(private val context: Context) {
         }
     }
 
-    private suspend fun processRow(
-        cursor: Cursor,
-        treeUri: Uri,
-        parentPath: String,
-        state: BackupTreeScanState,
-    ) {
+    private suspend fun processRow(cursor: Cursor, treeUri: Uri, parentPath: String, state: BackupTreeScanState) {
         val id = cursor.string(DocumentsContract.Document.COLUMN_DOCUMENT_ID) ?: error("SAF document has no identifier")
         val name =
             cursor.string(DocumentsContract.Document.COLUMN_DISPLAY_NAME)?.takeIf(String::isNotBlank)

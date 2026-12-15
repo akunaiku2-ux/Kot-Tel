@@ -176,9 +176,9 @@ public class CacheStore @Inject constructor(
     }
 
     private fun stableKey(key: String, kind: CacheKind): String = MessageDigest
-            .getInstance("SHA-256")
-            .digest("${kind.name}:$key".toByteArray())
-            .joinToString("") { "%02x".format(it) }
+        .getInstance("SHA-256")
+        .digest("${kind.name}:$key".toByteArray())
+        .joinToString("") { "%02x".format(it) }
 
     private companion object {
         const val DEFAULT_LIMIT: Long =
