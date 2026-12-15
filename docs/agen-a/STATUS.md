@@ -8,7 +8,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
 - PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI run `49490330661` pada commit A3 pertama **gagal** di `:core:botpool:detekt` dengan lima issue; log detail tidak dapat diambil dari sandbox. KDoc untuk tipe publik ditambahkan sebagai follow-up, tetapi belum ada hasil rerun.
+- CI run `49490330661` **gagal** di `:core:botpool:detekt` dengan lima issue. Rerun `49491013921` pada commit `53595f5` gagal di task yang sama dengan hitungan lima issue; log detail tidak dapat diambil dari sandbox. KDoc untuk member publik botpool ditambahkan, menunggu rerun berikutnya.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.
