@@ -1,0 +1,32 @@
+buildscript {
+    dependencies {
+        // APIs needed by detekt's AGP 9 and Kotlin built-in integrations; never apply legacy Kotlin Android.
+        classpath("com.android.tools.build:gradle:9.5.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.10")
+    }
+}
+
+plugins {
+    alias(libs.plugins.detekt) apply false
+}
+
+val detektKtlintWrapper = libs.detekt.ktlint.wrapper
+
+subprojects {
+    apply(plugin = "dev.detekt")
+    dependencies.add("detektPlugins", detektKtlintWrapper)
+    extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+        buildUponDefaultConfig.set(true)
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    }
+}
+
+tasks.register("ktlintCheck") {
+    group = "verification"
+    description = "Runs detekt with the ktlint wrapper rule set across Android modules."
+    dependsOn(subprojects.map { it.tasks.named("detekt") })
+}
+
+tasks.register("detekt") {
+    dependsOn(subprojects.map { it.tasks.named("detekt") })
+}

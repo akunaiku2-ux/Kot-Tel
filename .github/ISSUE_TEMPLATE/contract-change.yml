@@ -1,0 +1,23 @@
+name: Contract change
+description: Rencanakan perubahan kontrak API antar agen dengan kompatibilitas SemVer.
+title: '[contract-change] '
+labels: [contract-change]
+body:
+  - type: textarea
+    id: owner
+    attributes:
+      label: Pemilik kontrak dan agen terdampak
+    validations:
+      required: true
+  - type: textarea
+    id: old-new
+    attributes:
+      label: Kontrak lama dan usulan baru
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Strategi kompatibilitas/deprecation dan migrasi
+    validations:
+      required: true

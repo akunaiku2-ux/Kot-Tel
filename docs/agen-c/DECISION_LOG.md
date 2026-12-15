@@ -1,0 +1,31 @@
+# Log keputusan Agen C
+
+## 2026-12-15 — Gradle di root repo
+- **Konteks:** prompt mengizinkan Gradle di `/android` atau root; belum ada build files.
+- **Opsi:** subfolder `android/` vs root.
+- **Data:** CI sederhana dan semua modul berada langsung pada repo.
+- **Keputusan:** root repository (`settings.gradle.kts` di root).
+- **Membalikkan:** hanya jika struktur multi-platform tumbuh dan migrasi path/CI diuji.
+
+## 2026-12-15 — Baseline Android build
+- **Konteks:** perlu versi stabil sesuai tanggal sistem dan AGP 9.
+- **Data awal:** Reply/JetNews Compose Samples memakai AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Gradle 9.6.0. Kotlin 2.5.0/AGP 9.5.3 belum berhasil dijalankan di sandbox.
+- **[HASIL-EKSPERIMEN] CI:** Compose BOM 2026.12.00 (Compose 1.13.1) menolak compileSdk 37.0 dan meminta minimal 37.1. AGP 9 DSL mengatur `compileSdk { version = release(37) { minorApiLevel = 1 } }`; compile dan target SDK dipisah, target tetap 37.
+- **[HASIL-EKSPERIMEN] CI:** Hilt 2.61 annotation processor gagal membaca Kotlin metadata 2.5.0 (batas metadata 2.4.0). Versi Kotlin compiler/Compose diturunkan ke 2.4.10, yang masih memenuhi minimum AGP built-in Kotlin dan rentang KSP 2.3.15.
+- **Keputusan:** pin baseline tersebut; jangan terapkan `org.jetbrains.kotlin.android`, gunakan built-in Kotlin AGP. Ambil kompatibilitas nyata dari CI, bukan diasumsikan.
+- **Membalikkan:** turunkan/ubah versi hanya jika CI membuktikan incompatibility, dengan tabel toolchain diperbarui.
+
+## 2026-12-15 — Detekt
+- **Konteks:** detekt stabil 1.23.8 lebih lama dari toolchain; detekt 2.0.0-alpha.8 mendukung Gradle modern dan memiliki rekomendasi compiler/AGP sesuai.
+- **Keputusan:** pilih 2.0.0-alpha.8 dengan plugin ID `dev.detekt`; Gradle 9.6 wrapper memenuhi minimum yang didokumentasikan meski bukan tuple rekomendasi penuh. Pakai ktlint wrapper resmi `dev.detekt:detekt-rules-ktlint-wrapper` sebagai ruleset ktlint dalam detekt.
+- **Bukti eksperimen:** ktlint-gradle 15.0.1 gagal pada AGP 9 built-in Kotlin karena plugin mencoba memuat `org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet`; menambah KGP classpath lalu memicu konflik kelas `BaseVariant` saat AGP 9 diaktifkan. Hindari KGP klasik.
+- **Membalikkan:** pindah ke detekt stable/ktlint-gradle baru hanya jika kombinasi kompatibel dibuktikan CI.
+
+## 2026-12-15 — Artefak rilis & ABI
+- **Konteks:** distribusi sideload satu ABI dan tak boleh mengirim signing material ke Git.
+- **Keputusan:** satu APK `arm64-v8a`, R8/shrinkResources untuk release, signing dilakukan lewat secret/env dan APK hanya sebagai artifact; `dist/*.apk` di-ignore.
+- **Membalikkan:** perubahan distribusi harus mempertahankan hanya arm64 dan pemulihan kunci.
+
+## 2026-12-15 — Branch dan workflow
+- **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
+- **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.
