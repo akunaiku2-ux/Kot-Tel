@@ -30,8 +30,9 @@ Belum berbukti: Android compile/CI enam modul, integrasi kontrak A, fake gateway
 
 ## LANGKAH BERIKUTNYA
 
-1. Cek status PR #6/CI; setelah workflow C masuk `main`, jalankan `git fetch origin`, baca summary/Checkstyle artifact run B, dan bereskan `:core:backup:detekt` sebelum memperlakukan assemble sebagai bukti.
-2. Sinkron issue #7 dengan PR A #9; setelah `contract-v0` masuk `main`, buat adaptor B di `core/transfer` dan `core/stream` terhadap `BotPool`, `ChunkReader`, `UploadPartLedger`, `TimeSource` dan fake A; uji pembatalan/range/idempotensi.
-3. Lanjutkan konsistensi backup di `BackupScanWorker`: jangan commit fingerprint sebagai sukses sebelum transfer selesai; rancang relasi job/remote ID yang retry-safe sebelum restore/retensi remote diklaim. Riwayat run saat gagal kini mempertahankan kategori hitungan yang sudah terantre.
-4. Lakukan `./gradlew :core:backup:testDebugUnitTest` dan `:core:backup:assembleDebug` saat Gradle wrapper/Android SDK bisa diakses. Percobaan lokal terbaru `:core:backup:detekt` gagal mengunduh distribusi `services.gradle.org` karena SSL EOF; jangan mengulang perintah itu tanpa akses jaringan/cache berubah.
-5. Setelah compile CI tersedia, jalankan skenario perangkat arm64 dari `tests/integration/agen-b/SCENARIOS.md`; sampai ada perangkat, tandai sebagai dilewati dan jangan mengklaim G2–G5.
+1. Sinkronkan commit lokal ke remote branch saat konektivitas GitHub pulih; terakhir diverifikasi local HEAD `83c8ea1`, remote `8511534`. Push gagal dua kali pada TLS handshake GnuTLS, bukan autentikasi.
+2. Cek status PR #6/CI; setelah workflow C masuk `main`, jalankan `git fetch origin`, baca summary/Checkstyle artifact run B, dan bereskan `:core:backup:detekt` sebelum memperlakukan assemble sebagai bukti.
+3. Sinkron issue #7 dengan PR A #9; setelah `contract-v0` masuk `main`, buat adaptor B di `core/transfer` dan `core/stream` terhadap `BotPool`, `ChunkReader`, `UploadPartLedger`, `TimeSource` dan fake A; uji pembatalan/range/idempotensi.
+4. Lanjutkan konsistensi backup di `BackupScanWorker`: jangan commit fingerprint sebagai sukses sebelum transfer selesai; rancang relasi job/remote ID yang retry-safe sebelum restore/retensi remote diklaim. Riwayat run saat gagal kini mempertahankan kategori hitungan yang sudah terantre.
+5. Lakukan `./gradlew :core:backup:testDebugUnitTest` dan `:core:backup:assembleDebug` saat Gradle wrapper/Android SDK bisa diakses. Percobaan lokal terbaru `:core:backup:detekt` gagal mengunduh distribusi `services.gradle.org` karena SSL EOF; jangan mengulang perintah itu tanpa akses jaringan/cache berubah.
+6. Setelah compile CI tersedia, jalankan skenario perangkat arm64 dari `tests/integration/agen-b/SCENARIOS.md`; sampai ada perangkat, tandai sebagai dilewati dan jangan mengklaim G2–G5.
