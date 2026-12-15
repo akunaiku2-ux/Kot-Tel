@@ -37,8 +37,10 @@ public class BackupScanWorker
             val rule = dao.rule(ruleId) ?: return Result.success()
             val started = clock.nowMillis()
             val id = UUID.randomUUID().toString()
-            var queued = 0
+            var added = 0
+            var changed = 0
             var unchanged = 0
+            var deleted = 0
             var totalBytes = 0L
             return try {
                 val scanResult =
@@ -51,9 +53,6 @@ public class BackupScanWorker
                     }
                 val scanned = scanResult.files
                 val priorEntries = dao.entries(ruleId).associateBy { it.relativePath }
-                var changed = 0
-                var added = 0
-                var deleted = 0
                 for (file in scanned) {
                     coroutineContext.ensureActive()
                     val previous = priorEntries[file.relativePath]
@@ -80,7 +79,6 @@ public class BackupScanWorker
                                         wifiOnly = rule.wifiOnly,
                                     ),
                                 )
-                            queued++
                             if (previous == null) added++ else changed++
                             totalBytes = Math.addExact(totalBytes, file.sizeBytes)
                         }
@@ -130,10 +128,10 @@ public class BackupScanWorker
                             ruleId,
                             started,
                             clock.nowMillis(),
-                            queued,
-                            0,
+                            added,
+                            changed,
                             unchanged,
-                            0,
+                            deleted,
                             totalBytes,
                             "backup_scan_failed",
                         ),
