@@ -18,6 +18,8 @@ subprojects {
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    }
+    tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
         reports.checkstyle.required.set(true)
     }
 }
