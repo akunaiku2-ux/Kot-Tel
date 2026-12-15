@@ -1,6 +1,6 @@
 package app.tgcloud.core.designsystem.component
 
-import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -25,7 +25,7 @@ internal class TgCloudComponentsUiTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("Uploading, 42%").assertExists()
+        composeRule.onNodeWithContentDescription("Uploading, 42%").assertIsDisplayed()
     }
 
     @Test
@@ -36,7 +36,7 @@ internal class TgCloudComponentsUiTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("Connecting").assertExists()
+        composeRule.onNodeWithContentDescription("Connecting").assertIsDisplayed()
     }
 
     @Test
@@ -50,8 +50,8 @@ internal class TgCloudComponentsUiTest {
             }
         }
 
-        composeRule.onNodeWithText("No files yet").assertExists()
-        composeRule.onNodeWithText("Choose a folder to start.").assertExists()
+        composeRule.onNodeWithText("No files yet").assertIsDisplayed()
+        composeRule.onNodeWithText("Choose a folder to start.").assertIsDisplayed()
     }
 
     @Test
@@ -66,7 +66,7 @@ internal class TgCloudComponentsUiTest {
             }
         }
 
-        composeRule.onNodeWithText("Backup paused").assertExists()
-        composeRule.onNodeWithText("Connect to Wi-Fi to continue.").assertExists()
+        composeRule.onNodeWithText("Backup paused").assertIsDisplayed()
+        composeRule.onNodeWithText("Connect to Wi-Fi to continue.").assertIsDisplayed()
     }
 }

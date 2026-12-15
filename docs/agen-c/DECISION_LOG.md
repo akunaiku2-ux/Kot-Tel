@@ -69,5 +69,5 @@
 ## 2026-12-15 — Compose semantics/UI tests JVM
 - **Konteks:** backlog C2 meminta pengujian semantics aktual untuk progress, empty state, dan status banner; unit test label saja tidak mengeksekusi Compose.
 - **Keputusan:** gunakan Compose UI test rule dengan Robolectric 4.18.1 agar tests berjalan pada `testDebugUnitTest` tanpa menambah emulator CI. Empat test memeriksa content descriptions dan teks yang tampil.
-- **Validasi:** CI run `49494832236` gagal saat `compileDebugUnitTestKotlin`; penyebab rinci belum diketahui karena annotation belum mengekspos baris kompiler. Reporter kini juga menampilkan pesan kompiler Kotlin dan run ulang diperlukan.
+- **Validasi:** run `49494832236` gagal saat `compileDebugUnitTestKotlin`; setelah reporter menambahkan diagnostics, run `49495377522` menemukan import `assertExists` unresolved. Diganti ke API `assertIsDisplayed`; rerun diperlukan.
 - **Membalikkan:** jika test rule tidak kompatibel dengan Compose BOM aktual atau butuh banyak workaround, gunakan instrumentation tests hanya jika CI emulator memang tersedia; jangan hapus semantik coverage.
