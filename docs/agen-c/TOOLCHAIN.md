@@ -12,7 +12,7 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Dagger Hilt | 2.61 | [DARI-DOKUMENTASI] latest GitHub release google/dagger `dagger-2.61` saat diperiksa. Hilt plugin + KSP compiler dipasang lewat convention; app memakai `@HiltAndroidApp`. |
 | AndroidX Hilt Work | 1.4.0 | [REQUEST-AGEN-B] pin stabil yang diminta berdasar riset dokumentasi B; app memakai HiltWorkerFactory. CI PR #6 run `49494133102` memvalidasi resolusi/kompilasi; modul B masih memakai alias namespaced dengan nilai sama. |
 | WorkManager | 2.12.0 | [REQUEST-AGEN-B] pin stabil yang diminta berdasar riset dokumentasi B; app memakai `work-runtime-ktx` dan `Configuration.Provider`. CI PR #6 run `49494133102` memvalidasi resolusi/kompilasi. |
-| Robolectric | 4.18.1 | [TERVERIFIKASI-KODE] latest release tag `robolectric-4.18.1` diperiksa via GitHub API; dipakai hanya untuk Compose semantics/UI tests JVM di `:core:designsystem`. CI akan memvalidasi kompatibilitas dengan Compose BOM 2026.12.00. |
+| Robolectric | 4.18.1 | [TERVERIFIKASI-KODE] latest release tag `robolectric-4.18.1` diperiksa via GitHub API; dipakai hanya untuk Compose semantics/UI tests JVM di `:core:designsystem`. CI run `49496028509` memvalidasi kompatibilitas dengan Compose BOM 2026.12.00. |
 | Compose BOM | 2026.12.00 | [TERVERIFIKASI-KODE] Compose Samples menggunakan versi ini. Meliputi Compose 1.13.1 / Material 3 1.5.0 menurut catatan rilis yang ditinjau. |
 | Compile / target SDK | 37.1 / 37 | [HASIL-EKSPERIMEN] PR CI pertama menemukan Compose 1.13.1 AAR memerlukan compileSdk 37.1. AGP DSL memakai `release(37) { minorApiLevel = 1 }`; targetSdk tetap 37. |
 | minSdk | 26 | Kebutuhan proyek. |
