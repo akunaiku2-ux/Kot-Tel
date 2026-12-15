@@ -1,6 +1,6 @@
 # Agent A — Contract v0 (A3 draft)
 
-Status: 2026-12-15 UTC. This is the A3 public API draft on the active Agent A branch; it is **not yet merged to `main` and does not create the `contract-v0` tag**. Source-of-truth signatures are the public Kotlin declarations under `core/{model,common,telegram,botpool,chunk,database,security,index,sync}`. `:core:testing` supplies test fakes. A separate A4 draft implementation has started on this branch with `SqliteFileCatalog`, `SqliteTelegramAccountStore`, and `SqliteAccountCooldownStore`; it is not part of the A3 contract guarantee and has not been compile/test validated. No production Telegram, index, encryption, or sync implementation is included.
+Status: 2026-12-15 UTC. This is the A3 public API draft, merged to `main` through PR #9 (`5820091`) without a GitHub review decision; it does not create the `contract-v0` tag. Source-of-truth signatures are the public Kotlin declarations under `core/{model,common,telegram,botpool,chunk,database,security,index,sync}`. `:core:testing` supplies test fakes. A separate A4 draft implementation has started on this branch with `SqliteFileCatalog`, `SqliteTelegramAccountStore`, and `SqliteAccountCooldownStore`; it is not part of the A3 contract guarantee and has not been compile/test validated. No production Telegram, index, encryption, or sync implementation is included.
 
 ## Scope and guardrails
 
@@ -97,4 +97,4 @@ The request references `docs/agen-b/CONTRACTS.md §8`, but that file and an Agen
 
 ## Next gate
 
-A3 remains a draft-only contract/fake phase. B has commented that the draft at head `3ad8ed3` covers the six requested items, but PR #9 still has no formal GitHub review. Implementation may proceed on the active branch from this draft per the user's instruction; this does not imply API approval. The SQLite file/account/cooldown stores plus v1→v2 migration are the current A4 slice and remain unverified. Cross-agent API review, merge to `main`, and any `contract-v0` tag remain separate gates. This draft does **not** authorize a live Telegram experiment or select a binding/crypto scheme.
+A3 remains a draft-only contract/fake phase. B has commented that the draft at head `3ad8ed3` covers the six requested items, and PR #9 has merged without a GitHub review decision. Implementation may proceed on the active branch from this draft per the user's instruction; this does not imply API approval. The SQLite file/account/cooldown stores plus v1→v2 migration are the current A4 slice and remain unverified. Cross-agent API review and any `contract-v0` tag remain separate gates. This draft does **not** authorize a live Telegram experiment or select a binding/crypto scheme.
