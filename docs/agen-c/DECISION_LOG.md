@@ -71,3 +71,15 @@
 - **Keputusan:** gunakan Compose UI test rule dengan Robolectric 4.18.1 agar tests berjalan pada `testDebugUnitTest` tanpa menambah emulator CI. Empat test memeriksa content descriptions dan teks yang tampil.
 - **Validasi:** run `49494832236` gagal saat `compileDebugUnitTestKotlin`; reporter diperluas untuk memperlihatkan compiler diagnostics. Run `49495377522` menemukan import `assertExists` unresolved; diganti ke API `assertIsDisplayed`. CI run `49496028509` lulus dalam 3m51s termasuk UI tests baru.
 - **Membalikkan:** jika test rule tidak kompatibel dengan Compose BOM aktual atau butuh banyak workaround, gunakan instrumentation tests hanya jika CI emulator memang tersedia; jangan hapus semantik coverage.
+
+## 2026-12-15 — Perbaikan R8 resource shrinking (`nonFinalResIds`)
+- **Konteks:** seluruh push ke `main` gagal di job `Main release artifact` → `Assemble unsigned release` → `:app:minifyReleaseWithR8`.
+- **Bukti:** log job `152499231360` (run `49531475292`): `Optimized resource shrinking requires non-final IDs. Suggestion: opt back in ... android.nonFinalResIds=true`. Pesan yang sama menjadi penyebab kegagalan run `49480559973`, `49482085344`, `49483595404`.
+- **Keputusan:** ubah `gradle.properties` menjadi `android.nonFinalResIds=true` (R8 optimized resource shrinking AGP 9 mensyaratkan ID non-final). Tidak menonaktifkan optimized resource shrinking dan tidak mematikan R8.
+- **Membalikkan:** hanya jika AGP mengubah syarat R8; saat itu perbarui TOOLCHAIN/DECISION_LOG dan uji assembly release di CI.
+
+## 2026-12-15 — `:core:testing` di CI (issue #8)
+- **Konteks:** Agen A meminta task kompilasi/tes modul A dijalankan; PR #6 baru menjalankan task `:app`, `:core:designsystem`, dan enam modul B.
+- **Keputusan:** tambahkan `:core:testing:testDebugUnitTest` di `scripts/ci-verify.sh`. Modul `:core:testing` memakai `api(project(...))` untuk sembilan modul A lain sehingga task ini mengompilasi seluruh sumber A dan menjalankan JUnit fake A.
+- **Validasi:** akan dibuktikan CI run PR sesi ini (sebelum merge `main` hanya berisi placeholder `:core:testing`; setelah PR #9 masuk, task ini berlaku untuk kode A nyata).
+- **Membalikkan:** tetap dipertahankan; bila test A kosong, `failOnNoDiscoveredTests` harus dimatikan hanya jika Gradle melaporkan no-discovered-tests (pantau CI setelah PR #9 digabung).

@@ -6,9 +6,10 @@ module_tasks=()
 for module in transfer stream torrent fetch backup cache; do
   module_tasks+=(":core:$module:assembleDebug" ":core:$module:testDebugUnitTest")
 done
+# :core:testing exposes the Agen A contract fakes; compiling/testing it also compiles all Agen A core modules.
 ./gradlew --no-daemon --parallel --stacktrace --console=plain -PciDetektReport=true \
   :app:assembleDebug :app:testDebugUnitTest :core:designsystem:testDebugUnitTest \
-  :app:lintDebug "${module_tasks[@]}" ktlintCheck detekt >"$log_file" 2>&1
+  :core:testing:testDebugUnitTest :app:lintDebug "${module_tasks[@]}" ktlintCheck detekt >"$log_file" 2>&1
 status=$?
 cat "$log_file"
 

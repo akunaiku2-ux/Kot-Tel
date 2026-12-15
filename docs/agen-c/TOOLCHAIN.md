@@ -16,6 +16,7 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Compose BOM | 2026.12.00 | [TERVERIFIKASI-KODE] Compose Samples menggunakan versi ini. Meliputi Compose 1.13.1 / Material 3 1.5.0 menurut catatan rilis yang ditinjau. |
 | Compile / target SDK | 37.1 / 37 | [HASIL-EKSPERIMEN] PR CI pertama menemukan Compose 1.13.1 AAR memerlukan compileSdk 37.1. AGP DSL memakai `release(37) { minorApiLevel = 1 }`; targetSdk tetap 37. |
 | minSdk | 26 | Kebutuhan proyek. |
+| Resource IDs | `android.nonFinalResIds=true` | [TERVERIFIKASI-LOG CI] `:app:minifyReleaseWithR8` di `main` gagal `Optimized resource shrinking requires non-final IDs` bila `false` (run `49531475292`, job `152499231360`). AGP 9 + R8 optimized resource shrinking mensyaratkan ID non-final. |
 | ktlint rules | detekt ktlint wrapper 2.0.0-alpha.8 | [DARI-DOKUMENTASI] detekt menyediakan ruleset wrapper `dev.detekt:detekt-rules-ktlint-wrapper`; plugin tidak dipakai langsung karena AGP 9 built-in Kotlin tidak mengekspos KGP KotlinSourceSet API yang diminta ktlint-gradle. |
 | detekt | 2.0.0-alpha.8 (`dev.detekt`) | [DARI-DOKUMENTASI] minimum Gradle 8.14.3; rekomendasi toolchain dokumen detekt adalah Gradle 9.9.4/Kotlin 2.5.0/AGP 9.5.3. C5 CI memverifikasi Gradle 9.9.4 + Kotlin 2.4.10 (diturunkan karena kompatibilitas metadata Hilt 2.61) + AGP 9.5.3. |
 | Actions | checkout 7.0.1; setup-java 6.3.0; setup-gradle 6.5.0; upload-artifact 7.0.2 | [DARI-DOKUMENTASI] tag/release terbaru diperiksa melalui GitHub API pada tanggal tersebut dan dipin dengan SHA di workflow. |
