@@ -28,10 +28,7 @@ public data class TransferQueueItem(
 )
 
 @Immutable
-public data class TransferQueueSnapshot(
-    val items: List<TransferQueueItem>,
-    val isLocalPreview: Boolean,
-)
+public data class TransferQueueSnapshot(val items: List<TransferQueueItem>, val isLocalPreview: Boolean)
 
 public fun interface TransferRepository {
     public suspend fun getQueue(): TransferQueueSnapshot
