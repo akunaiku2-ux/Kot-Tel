@@ -14,7 +14,8 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 - Toolchain riset di `TOOLCHAIN.md`; sampel Compose resmi menunjukkan bentuk wrapper/catalog.
 - [HASIL-EKSPERIMEN] `python tomllib` + cek version refs, PyYAML untuk workflow/forms, `bash -n scripts/*.sh`, `scripts/verify-deps.sh` (31 modul), `git diff --cached --check` lulus.
-- [HASIL-EKSPERIMEN] `./gradlew help` gagal sebelum evaluasi build karena `JAVA_HOME`/`java` tidak tersedia; Gradle/Android SDK/adb juga tidak tersedia. CI perlu jadi bukti build pertama.
+- [HASIL-EKSPERIMEN] CI sedang dipakai sebagai verifikasi build: perbaikan detekt sudah diperlukan (AGP/KGP API classpath), dan log selanjutnya menemukan Compose BOM 2026.12.00 mewajibkan compileSdk 37.1. Update DSL sudah dibuat; run terbaru perlu diperiksa.
+- Sandbox lokal tetap tanpa Java/JDK/SDK/adb; `./gradlew help` gagal sebelum build karena `JAVA_HOME` kosong.
 - Belum ada dokumen Agen A/B atau implementasi business logic; layar memakai placeholder sampai kontrak masuk.
 - Belum ada issue/PR/tag bootstrap; perlu dibuat setelah validasi file, commit, dan push.
 

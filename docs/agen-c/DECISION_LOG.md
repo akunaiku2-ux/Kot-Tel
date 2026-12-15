@@ -9,7 +9,8 @@
 
 ## 2026-12-15 — Baseline Android build
 - **Konteks:** perlu versi stabil sesuai tanggal sistem dan AGP 9.
-- **Data:** Reply/JetNews Compose Samples memakai AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Gradle 9.6.0. Kotlin 2.5.0/AGP 9.5.3 belum berhasil dijalankan di sandbox.
+- **Data awal:** Reply/JetNews Compose Samples memakai AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Gradle 9.6.0. Kotlin 2.5.0/AGP 9.5.3 belum berhasil dijalankan di sandbox.
+- **[HASIL-EKSPERIMEN] CI:** Compose BOM 2026.12.00 (Compose 1.13.1) menolak compileSdk 37.0 dan meminta minimal 37.1. AGP 9 DSL mengatur `compileSdk { version = release(37) { minorApiLevel = 1 } }`; compile dan target SDK dipisah, target tetap 37.
 - **Keputusan:** pin baseline tersebut; jangan terapkan `org.jetbrains.kotlin.android`, gunakan built-in Kotlin AGP. Ambil kompatibilitas nyata dari CI, bukan diasumsikan.
 - **Membalikkan:** turunkan/ubah versi hanya jika CI membuktikan incompatibility, dengan tabel toolchain diperbarui.
 

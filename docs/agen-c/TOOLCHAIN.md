@@ -12,7 +12,7 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Dagger Hilt | 2.61 | [DARI-DOKUMENTASI] latest GitHub release google/dagger `dagger-2.61` saat diperiksa. Hilt plugin + KSP compiler dipasang lewat convention; app memakai `@HiltAndroidApp`. |
 | AndroidX Hilt | 1.4.0 | [DARI-DOKUMENTASI] rilis stabil AndroidX Hilt yang diriset sebelumnya; belum dipakai di bootstrap. |
 | Compose BOM | 2026.12.00 | [TERVERIFIKASI-KODE] Compose Samples menggunakan versi ini. Meliputi Compose 1.13.1 / Material 3 1.5.0 menurut catatan rilis yang ditinjau. |
-| Compile / target SDK | 37 / 37 | [TERVERIFIKASI-KODE] baseline sampel Android terbaru yang ditinjau. Sesuaikan jika API platform belum tersedia pada runner, tanpa menurunkan minSdk 26. |
+| Compile / target SDK | 37.1 / 37 | [HASIL-EKSPERIMEN] PR CI pertama menemukan Compose 1.13.1 AAR memerlukan compileSdk 37.1. AGP DSL memakai `release(37) { minorApiLevel = 1 }`; targetSdk tetap 37. |
 | minSdk | 26 | Kebutuhan proyek. |
 | ktlint rules | detekt ktlint wrapper 2.0.0-alpha.8 | [DARI-DOKUMENTASI] detekt menyediakan ruleset wrapper `dev.detekt:detekt-rules-ktlint-wrapper`; plugin tidak dipakai langsung karena AGP 9 built-in Kotlin tidak mengekspos KGP KotlinSourceSet API yang diminta ktlint-gradle. |
 | detekt | 2.0.0-alpha.8 (`dev.detekt`) | [DARI-DOKUMENTASI] minimum Gradle 8.14.3; rekomendasi toolchain dokumen detekt adalah Gradle 9.9.4/Kotlin 2.5.0/AGP 9.5.3. Wrapper 9.6.0 dipilih dari Compose Samples dan memenuhi minimum AGP, tetapi bukan tuple rekomendasi penuh detekt; CI harus memverifikasi. |

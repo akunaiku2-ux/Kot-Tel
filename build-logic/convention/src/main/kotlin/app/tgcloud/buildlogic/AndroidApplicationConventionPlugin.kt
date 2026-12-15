@@ -13,7 +13,11 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             configureHiltAndKsp()
             extensions.configure<ApplicationExtension> {
                 namespace = "app.tgcloud.drive"
-                compileSdk = 37
+                compileSdk {
+                    version = release(37) {
+                        minorApiLevel = 1
+                    }
+                }
                 defaultConfig {
                     applicationId = "app.tgcloud.drive"
                     minSdk = 26

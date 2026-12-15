@@ -13,7 +13,11 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             configureHiltAndKsp()
             extensions.configure<LibraryExtension> {
                 namespace = "app.tgcloud." + target.path.removePrefix(":").replace(':', '.')
-                compileSdk = 37
+                compileSdk {
+                    version = release(37) {
+                        minorApiLevel = 1
+                    }
+                }
                 defaultConfig {
                     minSdk = 26
                     ndk.abiFilters += "arm64-v8a"
