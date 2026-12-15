@@ -61,10 +61,7 @@ public value class PartClaimToken(public val value: String) {
 }
 
 /** Half-open byte interval `[offsetBytes, offsetBytes + lengthBytes)`. */
-public data class ByteRange(
-    public val offsetBytes: Long,
-    public val lengthBytes: Long,
-) {
+public data class ByteRange(public val offsetBytes: Long, public val lengthBytes: Long) {
     init {
         require(offsetBytes >= 0L) { "ByteRange offset must not be negative." }
         require(lengthBytes >= 0L) { "ByteRange length must not be negative." }
@@ -76,11 +73,7 @@ public data class ByteRange(
 }
 
 /** Durable remote message locator; unlike a TDLib file id, it survives client cache changes. */
-public data class TelegramMessageRef(
-    public val accountId: TelegramAccountId,
-    public val chatId: TelegramChatId,
-    public val messageId: TelegramMessageId,
-)
+public data class TelegramMessageRef(public val accountId: TelegramAccountId, public val chatId: TelegramChatId, public val messageId: TelegramMessageId)
 
 /** Uniquely identifies one logical part within a file. */
 public data class PartKey(
@@ -198,12 +191,16 @@ public data class UploadPartRecord(
 public sealed interface UploadPartClaimResult {
     /** A fresh pre-send claim was acquired. */
     public data class Claimed(public val claim: UploadPartClaim) : UploadPartClaimResult
+
     /** The same identity was already confirmed remotely. */
     public data class AlreadyUploaded(public val remoteMessage: TelegramMessageRef) : UploadPartClaimResult
+
     /** A still-live pre-send claim is held by another worker. */
     public data object InProgress : UploadPartClaimResult
+
     /** A prior send may have reached Telegram; reconcile before retrying. */
     public data class NeedsReconciliation(public val claim: UploadPartClaim) : UploadPartClaimResult
+
     /** The part key was already bound to different content metadata. */
     public data object IdentityConflict : UploadPartClaimResult
 }
