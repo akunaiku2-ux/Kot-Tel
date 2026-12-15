@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import app.tgcloud.drive.data.settings.AppSettings
 import app.tgcloud.drive.data.settings.ThemeMode
@@ -44,7 +45,7 @@ internal class AppScreensUiTest {
 
         composeRule.onNodeWithText("Prototype security notice").assertIsDisplayed()
         composeRule.onNodeWithText("API ID").assertIsDisplayed()
-        composeRule.onNodeWithText("Continue to app demo").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Continue to app demo").performScrollTo().assertIsDisplayed().performClick()
         composeRule.runOnIdle { assertTrue(continued) }
     }
 
