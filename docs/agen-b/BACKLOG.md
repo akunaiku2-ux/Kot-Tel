@@ -30,7 +30,7 @@ Belum berbukti: CI hijau/full debug APK enam modul, integrasi kontrak A, fake ga
 
 ## LANGKAH BERIKUTNYA
 
-1. Siklus ini: `origin/main` tetap `58200914`; jangan stage `gradlew.bat`. PR #10 run `49628082021` pada head B `85b62a9` gagal compile A-owned `core/testing` (`toRecord` member+extension, line 179) sebelum B tests. PR C #13 kini head `6ec07c4`; run `49629391982` masih berlangsung saat pemeriksaan terakhir. PR A #14 belum dicek ulang pada siklus ini.
+1. Siklus ini: `origin/main` tetap `58200914`; jangan stage `gradlew.bat`. PR #10 run `49629651338` pada merge head `f2e2bee` gagal di Android lint worker; annotation tidak mengungkap root cause dan tidak membuktikan tes B lulus. PR C #13 head `6ec07c4`, run `49629391982` lulus, tetapi PR masih OPEN. PR A #14 belum dicek ulang pada siklus ini.
 2. Fetch kini punya 16 tes sumber (7 MockWebServer, 3 response-chain, 5 parser Content-Disposition, 1 HttpRangePlan); belum dijalankan karena tidak ada Java/JDK lokal. Setelah blocker clear, pastikan `:core:fetch:testDebugUnitTest` berjalan dan perbaiki hanya temuan B.
 3. Pantau issue #7 dan `docs/agen-a/STATUS.md` untuk konfirmasi A bahwa API stabil/tag `contract-v0`; sampai saat itu, pertahankan local ports.
 4. Lanjutkan backup remote consistency dan retry-safe fingerprint tanpa klaim restore/backup lengkap: scanner saat ini menjadwalkan upload lalu langsung menyimpan fingerprint lokal, sementara entry belum merekam upload-job ID atau remote file ID. Desain perubahan DB/worker beserta failure/retry tests sebelum implementasi.
