@@ -4,8 +4,10 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Fase: bootstrap C-F1, C5 optimasi CI, C3 riset desain selesai. PR #6 (C2/G2 fondasi, CI enam modul B + WorkManager, laporan Detekt) sudah DI-MERGE squash ke `main` pada 2026-12-15: `88c494243f31dca06aecf05508454b61f0b4b2f6`. Berikutnya: perbaikan release R8 (`nonFinalResIds`) + task `:core:testing` di CI, lalu C4 app shell.
+- Fase: bootstrap C-F1, C5 optimasi CI, C3 riset desain, C2/G2 fondasi (PR #6, `88c4942`), perbaikan release R8 + CI `:core:testing` + renormalisasi `gradlew.bat` (PR #12, `56d8d4b`) SELESAI dan di `main`.
+- [HASIL-EKSPERIMEN] Run push `main` `49535489112` pada `56d8d4b`: `Debug build, tests, lint` HIJAU dan `Main release artifact` HIJAU UNTUK PERTAMA KALI sejak bootstrap. Artifact `tg-cloud-release-arm64-56d8d4b…` 741.460 byte tersedia; `Assemble unsigned release` + `Align and sign` + `verify-apk` lulus (unsigned karena secrets signing belum ada).
 - Branch aktif sesi: `arena/39a0d7b2-kot-tel` (branch sesi Arena; jangan ganti nama/berpindah).
+- Berikutnya: C4 app shell (Navigation Compose type-safe + Hilt + layar di atas fake lokal) karena kontrak A (PR #9) dan B (PR #10) belum masuk `main`.
 - Bootstrap PR #1 merged squash ke `main` pada 2026-12-15: `63f70d0da027c762eb62c249cb63d3747ff929a4`; tag `bootstrap-ready` mengarah ke commit itu.
 - C5 PR #4 merged squash ke `main`: `eb0797e3e4bc1d632bf3afb850a9788362be87d3`.
 - Koordinasi agen A/B dimulai lewat issue #2/#3; kontrak business API belum ditambahkan ke checkout ketika status ini dicatat.

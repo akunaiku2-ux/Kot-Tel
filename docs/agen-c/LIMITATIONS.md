@@ -13,6 +13,6 @@ Keterbatasan diperbarui dengan bukti aktual setelah setiap CI run/release; tidak
 
 ## Perbaikan release & CI modul A (2026-12-15, lanjutan)
 
-- **[TERVERIFIKASI-LOG CI] Release main selalu gagal sejak bootstrap** karena `android.nonFinalResIds=false` → R8 optimized resource shrinking menolak. Sudah diperbaiki menjadi `true`; verifikasi menunggu run push `main` setelah PR sesi ini di-merge. Belum ada APK release bertanda tangan sampai secrets signing diisi manusia.
+- **[TERVERIFIKASI-LOG CI] Release main dulu selalu gagal sejak bootstrap** karena `android.nonFinalResIds=false` → R8 optimized resource shrinking menolak. Diperbaiki menjadi `true` di PR #12; run push `main` `49535489112` (`56d8d4b`) membuktikan `Main release artifact` HIJAU (APK release unsigned 741.460 byte + SHA256SUMS sebagai artifact). **Belum ada APK release bertanda tangan** sampai secrets signing diisi manusia (lihat NEED-FROM-USER).
 - **`:core:testing:testDebugUnitTest`** ditambahkan ke CI atas permintaan A (issue #8); sandbox tidak dapat menjalankannya lokal. Validasi hanya lewat CI.
 - **Kontrak A (`contract-v0`) dan B belum ada di `main`** (PR #9 dan #10 masih terbuka); semua layar C4 dibangun di atas fake lokal sampai keduanya di-merge.
