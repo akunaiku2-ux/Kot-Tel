@@ -1,21 +1,11 @@
 package app.tgcloud.core.cache.algorithm
 
-public data class CacheEntry(
-    val key: String,
-    val sizeBytes: Long,
-    val lastAccessMillis: Long,
-    val activeReaders: Int = 0,
-)
+public data class CacheEntry(val key: String, val sizeBytes: Long, val lastAccessMillis: Long, val activeReaders: Int = 0)
 
-public data class EvictionPlan(
-    val removedKeys: List<String>,
-    val remainingBytes: Long,
-)
+public data class EvictionPlan(val removedKeys: List<String>, val remainingBytes: Long)
 
 /** Pure LRU bookkeeping. Active readers are never eligible for eviction. */
-public class LruIndex(
-    initial: Collection<CacheEntry> = emptyList(),
-) {
+public class LruIndex(initial: Collection<CacheEntry> = emptyList()) {
     private val entries: LinkedHashMap<String, CacheEntry> = LinkedHashMap()
 
     init {
@@ -27,15 +17,11 @@ public class LruIndex(
 
     public fun snapshot(): List<CacheEntry> = entries.values.toList()
 
-    public fun totalBytes(): Long =
-        entries.values.fold(0L) { total, entry ->
-            if (Long.MAX_VALUE - total < entry.sizeBytes) Long.MAX_VALUE else total + entry.sizeBytes
-        }
+    public fun totalBytes(): Long = entries.values.fold(0L) { total, entry ->
+        if (Long.MAX_VALUE - total < entry.sizeBytes) Long.MAX_VALUE else total + entry.sizeBytes
+    }
 
-    public fun access(
-        key: String,
-        nowMillis: Long,
-    ): CacheEntry? {
+    public fun access(key: String, nowMillis: Long): CacheEntry? {
         val entry = entries.remove(key) ?: return null
         val touched = entry.copy(lastAccessMillis = nowMillis)
         entries[key] = touched
@@ -69,12 +55,12 @@ public class LruIndex(
         var total = totalBytes()
         val removed = ArrayList<String>()
         if (total <= safeLimit) return EvictionPlan(removed, total)
-        for ((key, entry) in entries.toMap()) {
-            if (total <= safeLimit) break
-            if (entry.activeReaders > 0) continue
-            entries.remove(key)
-            removed += key
-            total = if (entry.sizeBytes > total) 0L else total - entry.sizeBytes
+        entries.toMap().forEach { (key, entry) ->
+            if (total > safeLimit && entry.activeReaders == 0) {
+                entries.remove(key)
+                removed += key
+                total = if (entry.sizeBytes > total) 0L else total - entry.sizeBytes
+            }
         }
         return EvictionPlan(removed, total)
     }
