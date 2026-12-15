@@ -43,6 +43,9 @@ fun main() {
 
     check(RangeSpec.parse("bytes=-4", 10) == RangeResult.Valid(6, 9))
     check(RangeSpec.parse("bytes=10-", 10) == RangeResult.Unsatisfiable)
+    check(RangeSpec.parse("bytes=8-99", 10) == RangeResult.Valid(8, 9))
+    check(RangeSpec.parse("bytes=0-1,4-5", 10) == RangeResult.Ignore)
+    check(RangeSpec.parse("bytes=-1", 0) == RangeResult.Unsatisfiable)
     val sizes = listOf(4L, 0L, 5L, 3L)
     for (start in 0L until sizes.sum()) {
         for (end in start until sizes.sum()) {
@@ -60,6 +63,11 @@ fun main() {
     val encryptedRange = ChunkRangeMapper.map(3, 9, 10, 4, 16, 8) as ChunkMappingResult.Mapped
     check(encryptedRange.chunks.map { it.cipherOffset } == listOf(8L, 28L, 48L))
     check(encryptedRange.chunks.sumOf { it.requestedPlainLength } == 7L)
+    val finalByte = Long.MAX_VALUE - 1L
+    val maximumRange =
+        ChunkRangeMapper.map(finalByte, finalByte, Long.MAX_VALUE, Long.MAX_VALUE, 0L) as ChunkMappingResult.Mapped
+    check(maximumRange.chunks.single().requestedPlainLength == 1L)
+    check(ChunkRangeMapper.map(0L, 0L, 2L, Long.MAX_VALUE, 1L) == ChunkMappingResult.InvalidLayout)
 
     val lru = LruIndex(listOf(CacheEntry("a", 10, 1), CacheEntry("active", 10, 2, 1), CacheEntry("b", 10, 3)))
     check(lru.planEviction(10).removedKeys == listOf("a", "b"))

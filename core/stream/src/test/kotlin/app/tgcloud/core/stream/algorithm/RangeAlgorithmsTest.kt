@@ -12,6 +12,18 @@ public class RangeAlgorithmsTest {
         assertEquals(RangeResult.Unsatisfiable, RangeSpec.parse("bytes=10-", 10L))
     }
 
+    @Test public fun rangeParserClampsEndAndIgnoresMultiRanges() {
+        assertEquals(RangeResult.Valid(8L, 9L), RangeSpec.parse("bytes=8-99", 10L))
+        assertEquals(RangeResult.Ignore, RangeSpec.parse("bytes=0-1,4-5", 10L))
+        assertEquals(RangeResult.Ignore, RangeSpec.parse("items=0-1", 10L))
+    }
+
+    @Test public fun emptyFileHasNoSatisfiableByteRange() {
+        assertEquals(RangeResult.Ignore, RangeSpec.parse(null, 0L))
+        assertEquals(RangeResult.Unsatisfiable, RangeSpec.parse("bytes=0-", 0L))
+        assertEquals(RangeResult.Unsatisfiable, RangeSpec.parse("bytes=-1", 0L))
+    }
+
     @Test public fun mapsAcrossEmptyAndNonEmptyPartsWithoutGaps() {
         val result = PartRangeMapper.map(listOf(4L, 0L, 5L, 3L), 2L, 10L) as MappingResult.Mapped
         assertEquals(listOf(2, 2, 3), result.slices.map { it.partIndex })

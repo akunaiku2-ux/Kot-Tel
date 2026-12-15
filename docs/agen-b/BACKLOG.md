@@ -12,7 +12,7 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
 | 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI B untuk perubahan kode `49528397528` (HEAD `b0b076e`), docs-only `49528947118` (HEAD `f3ae44a`), dan HEAD sesi `1f17e42` (`49529500577`) merah di `:core:backup:detekt` (244 issues) sebelum assemble; annotation hanya memberi jumlah, dan workflow report C belum ada di base PR #10; C PR #6 head `d1f51b7` lulus run `49496791865` tetapi belum merge ke basis |
-| 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
+| 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + tes boundary Range (file kosong, multi-range/overshoot, offset `Long.MAX_VALUE` dan stride overflow); tests/harness diperluas, tetapi run Kotlin belum tersedia; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
 | 12 | `:core:backup` SAF scan + scheduling/restore | jalan | scan menerapkan glob sebelum hashing, mempertahankan entri yang ada namun dikecualikan, menggagalkan query tidak lengkap, ID direktori berulang, atau path relatif ambigu, dan hanya merekonsiliasi setelah query tree lengkap; remote versioning dan konfirmasi transfer belum tuntas |
