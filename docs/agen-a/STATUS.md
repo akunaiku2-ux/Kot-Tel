@@ -8,8 +8,9 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
 - PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI annotations memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, Sync, Telegram, dan testing. Run `49520734293` menampilkan 94 findings; rerun `49521788691` menyisakan dua `Wrapping`, lalu `49522329864` satu `Indentation`; semuanya sudah dikoreksi. Android CI `49522831152` lulus pada commit `e395968`. Diagnostic helpers sudah dihapus; menunggu rerun atas cleanup head. CI belum menguji task A-specific `:core:testing:testDebugUnitTest`/compile.
+- CI annotations memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, Sync, Telegram, dan testing. Run `49520734293` menampilkan 94 findings; `49521788691` menyisakan dua `Wrapping`, `49522329864` satu `Indentation`; semuanya sudah dikoreksi. Android CI lulus pada cleanup head `d58ac5e` (run `49523476188`). CI belum menguji task A-specific `:core:testing:testDebugUnitTest`/compile.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
+- Permintaan cakupan compile/test A disampaikan kepada C di issue #8 (comment `7732511752`); tidak ada workflow/script C yang diubah.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.
 - Pertahankan perubahan pre-existing `M gradlew.bat` (line-ending-only), tetap unstaged/tidak dikomit. `.refs/` tetap ignored dan tidak disentuh oleh perubahan A3.
@@ -32,7 +33,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - `scripts/verify-deps.sh`: lulus, 31 modul terpetakan; arah dependensi tetap sesuai ownership.
 - Version catalog TOML dan version references: parse sukses, tidak ada reference yang hilang. Semua Kotlin source mematuhi batas 120 kolom saat pemeriksaan statis.
 - `./gradlew --no-daemon :core:testing:testDebugUnitTest` tidak dapat dijalankan: sandbox tidak menyediakan `java`/`JAVA_HOME`; hasil compile/test belum diketahui.
-- CI menjalankan task build/test/lint `:app` dan global `ktlintCheck`/`detekt`; tidak ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Run pertama sudah gagal di `:core:botpool:detekt`. Issue #8 adalah permintaan C untuk memperluas CI ke modul B; koordinasikan penambahan task A di sana tanpa mengedit wilayah C.
+- CI menjalankan task build/test/lint `:app` dan global `ktlintCheck`/`detekt`; run `49523476188` lulus pada cleanup head `d58ac5e`, termasuk verifikasi ABI/zip APK dan upload. Workflow tetap tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit, sehingga compile/JUnit A3 belum terbukti. Issue #8 adalah koordinasi dengan C untuk coverage modul; minta task A tanpa mengedit wilayah C.
 - Tidak ada kredensial, device/native build, Telegram runtime, upload/download, benchmark, atau pengukuran APK/RAM dilakukan.
 
 ## Langkah berikutnya
