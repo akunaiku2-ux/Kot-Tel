@@ -8,7 +8,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
 - PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI runs `49493143809`, `49494144254`, `49497395355`, dan `49498388362` mengidentifikasi serta memperbaiki findings di BotPool, Chunk, Common, dan Database. Run `49499027363` melewati empat modul tersebut lalu gagal di `:core:index:detekt` dengan tujuh issue; helper diagnostik sementara ditambahkan ke build script index untuk mengambil detail pada rerun.
+- CI runs `49493143809`, `49494144254`, `49497395355`, dan `49498388362` membantu memperbaiki BotPool, Chunk, Common, dan Database. Run `49499027363` melewati empat modul tersebut tetapi gagal di Index Detekt dengan tujuh issue; annotations `49499588958` menunjukkan dua `ClassSignature` whitespace findings dan satu KDoc spacing issue di `DriveIndex.kt`. Constructor sudah satu baris, blank line ditambahkan, helper sementara dihapus; rerun pending.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.

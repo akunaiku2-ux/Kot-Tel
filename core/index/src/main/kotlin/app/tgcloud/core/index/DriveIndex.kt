@@ -9,10 +9,7 @@ import app.tgcloud.core.model.TelegramChatId
 import app.tgcloud.core.model.TelegramMessageRef
 
 /** Account and Telegram chat namespace for one remote drive index. */
-public data class IndexScope(
-    public val accountId: TelegramAccountId,
-    public val chatId: TelegramChatId,
-)
+public data class IndexScope(public val accountId: TelegramAccountId, public val chatId: TelegramChatId)
 
 /** Remote message reference and byte identity for one stored file part. */
 public data class IndexedPart(
@@ -26,10 +23,7 @@ public data class IndexedPart(
 }
 
 /** Live file entry with contiguous remote-part metadata. */
-public data class DriveIndexEntry(
-    public val file: DriveFile,
-    public val parts: List<IndexedPart>,
-) {
+public data class DriveIndexEntry(public val file: DriveFile, public val parts: List<IndexedPart>) {
     init {
         require(file.deletedAt == null) { "Deleted files belong in tombstones, not live index entries." }
         var expectedOffset = 0L
@@ -75,6 +69,7 @@ public data class DriveIndexSnapshot(
 public sealed interface IndexWriteResult {
     /** The replacement was committed. */
     public data class Applied(public val snapshot: DriveIndexSnapshot) : IndexWriteResult
+
     /** The expected revision was stale; [current] is the latest snapshot. */
     public data class Conflict(public val current: DriveIndexSnapshot) : IndexWriteResult
 }
