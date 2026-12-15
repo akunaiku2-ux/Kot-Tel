@@ -1,0 +1,11 @@
+# Telegram-Drive — MTProto identity and local account boundary
+
+Referensi: `caamer20/Telegram-Drive@e73f676f09a9e8ad6c406050ecdedb6377057d5` (GPL-3.0). Do not copy code.
+
+- README describes an independent local-first app that talks directly to Telegram using user-provided API ID/hash; Saved Messages and channels are storage peers. README says Android 4.1.3 and docs claim a 2,000,000,000-byte regular object policy; these are project docs, not independent proof of Telegram limits. `README.md:7-28,73-96`.
+- Telegram stack is Grammers `grammers-client`, `grammers-session`, `grammers-mtsender`, and TL types pinned to Git revision `d07f96f`; optional `native-e2e` feature adds `grammers-mtproto`. This is Rust/MTProto rather than TDLib or Bot API. `app/src-tauri/Cargo.toml:26-38,118-143`.
+- Phone-code login accepts per-profile API ID/hash, obtains `auth.sendCode`, handles one 303 DC migration and one selected transient auth restart, then completes raw authorization and caches peer identity. QR and password paths exist in the same auth module. `app/src-tauri/src/commands/auth.rs:807-851,853-930,1001-1055`.
+- Desktop account profile data keeps profile-specific session, DB and vault paths; source comments and code constrain profiles to at most five. Session state is SQLite-backed through Grammers `SqliteSession`, and desktop keeps a registry of live sessions to serialize ownership/lifecycle. Android-specific profile behavior is not asserted from desktop-only code. `app/src-tauri/src/profiles.rs:11-62,109-121,192-213`; `app/src-tauri/src/workspace/account.rs:39-104,133-165`.
+- Readme and checked auth API show user-account credentials; no bot-token login or multi-bot transfer pool was found in the examined path. This is “not found in examined scope,” not a claim that no Bot API is used in unrelated features.
+
+No session, credential or Telegram network call was performed by Agent A. Issue #253 is a user report that a phone verification code was delayed/not received on Android; maintainer says it appeared Telegram-side and closes the issue, without independent measurement: [#253](https://github.com/caamer20/Telegram-Drive/issues/253).
