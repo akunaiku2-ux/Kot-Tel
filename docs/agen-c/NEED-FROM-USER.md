@@ -1,6 +1,6 @@
 # Butuh dari Pengguna
 
-Tidak ada permintaan yang harus ditindaklanjuti untuk bootstrap. Saya tidak akan meminta pengguna menjalankan build, membuat PR, atau memperbaiki CI.
+Tidak ada tindakan pengguna yang memblokir pekerjaan C saat ini. Saya tidak akan meminta pengguna menjalankan build, membuat PR, atau memperbaiki CI; verifikasi build Android dilakukan melalui CI.
 
 Item fisik/otoritas yang mungkin diperlukan pada fase rilis (belum memblokir pekerjaan saat ini):
 

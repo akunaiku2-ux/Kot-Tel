@@ -1,6 +1,6 @@
 # Audit dan optimasi CI/CD (C5)
 
-Tanggal audit: 2026-12-15 UTC. Branch PR Agen C mengikuti `arena/e69cb84d-kot-tel`.
+Tanggal audit: 2026-12-15 UTC. Branch sesi Agen C: `arena/39a0d7b2-kot-tel`.
 
 ## Audit baseline
 
@@ -26,3 +26,10 @@ Tanggal audit: 2026-12-15 UTC. Branch PR Agen C mengikuti `arena/e69cb84d-kot-te
 - `paths-ignore` docs-only mengikuti konfigurasi GitHub; belum dilakukan uji commit docs-only terpisah agar tidak membuat PR kosong/required-check ambigu. Keputusan: review ulang ketika PR dokumentasi saja berikutnya, dan jangan jadikan status Android sebagai mandatory check untuk path yang sengaja di-ignore tanpa kebijakan repo.
 
 Kecepatan relatif dinilai dari elapsed job; bila run berulang kelak menunjukkan regresi atau contention, lepaskan flag `--parallel` dan catat hasil.
+
+## Follow-up Metaspace / full-coverage CI (issue #8, 2026-12-15)
+
+- **Bukti awal:** Agen A melaporkan run `49614617150` gagal dengan `java.lang.OutOfMemoryError: Metaspace` pada `:core:backup:kspDebugKotlin` dan lint analysis. Run `49615491012` gagal lagi; anotasi yang tersedia menunjukkan stack Android lint, tetapi tidak membawa root cause lengkap. Unduhan Actions job log dari sandbox berakhir EOF. Run A terbaru yang dicek (`49616676753`) gagal di `:core:database:compileDebugUnitTestKotlin`, dengan diagnostics type-inference/unresolved-reference di `RoomPrototypeDatabaseTest.kt:74,76`; itu kegagalan compile di kode A, bukan bukti OOM.
+- **Mitigasi yang disiapkan di branch C:** `scripts/ci-verify.sh` memberi invocation CI `MaxMetaspaceSize=1280m` melalui `org.gradle.jvmargs`, tanpa mengubah default developer di `gradle.properties`. Fase pertama mempertahankan seluruh task debug assemble, seluruh unit/UI test yang ada, `:core:testing:testDebugUnitTest`, enam modul transfer/media (`transfer`, `stream`, `torrent`, `fetch`, `backup`, `cache`), `ktlintCheck`, dan `detekt`, dengan satu worker (tanpa `--parallel`). `:app:lintDebug` tetap dijalankan di invocation Gradle kedua, dibatasi satu worker, dan dijalankan juga ketika fase pertama gagal agar coverage tidak bergantung pada hasil fase pertama.
+- **Diagnostik:** `scripts/report-detekt.py` mengekstrak failed task, bagian `* What went wrong:`, serta error/Metaspace cause agar annotation dan step summary berguna ketika hosted job log tidak dapat diambil. Regression tests memeriksa KSP/Metaspace, lint task/cause, dan output sukses.
+- **Status validasi:** tiga reporter tests, `bash -n scripts/ci-verify.sh`, `git diff --check`, `scripts/verify-deps.sh` (31 mapped modules), dan Python AST parse lulus lokal. Sandbox tidak memiliki JDK/Android SDK, sehingga tidak ada klaim Gradle build berhasil. Patch ini belum tervalidasi GitHub Actions; tunggu run PR #13 setelah perubahan dikirim. Jangan menghapus atau mempersempit task coverage untuk mengatasi OOM.
