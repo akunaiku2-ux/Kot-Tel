@@ -106,9 +106,9 @@ public object RetentionPlanner {
     public fun expired(
         records: List<VersionRecord>,
         keep: Int,
-    ): List<String> =
-        records
-            .sortedWith(compareByDescending<VersionRecord> { it.createdAtMillis }.thenBy { it.id })
-            .drop(keep.coerceAtLeast(0))
-            .map { it.id }
+    ): List<String> {
+        val sortedOldestFirst = records.sortedWith(compareBy<VersionRecord> { it.createdAtMillis }.thenBy { it.id })
+        val expiredCount = (records.size - keep.coerceAtLeast(0)).coerceAtLeast(0)
+        return sortedOldestFirst.take(expiredCount).map { it.id }
+    }
 }
