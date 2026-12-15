@@ -5,7 +5,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 ## Posisi
 
 - B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
-- PR #10 masih OPEN. Branch B disinkronkan lokal dengan `origin/main` `58200914` (hasil merge PR A #9) lewat rebase; commit B kini ditulis ulang di atas base itu. `gradlew.bat` dinormalisasi oleh commit C pada main; perubahan lokal hanya disimpan di stash, tidak di-stage/di-commit oleh B. Rebase dipush setelah review diff dan tambahan tes fetch.
+- PR #10 masih OPEN. Branch B disinkronkan lokal dengan `origin/main` `58200914` (hasil merge PR A #9) lewat rebase; commit B kini ditulis ulang di atas base itu. `gradlew.bat` dinormalisasi oleh commit C pada main; perubahan lokal hanya disimpan di stash, tidak di-stage/di-commit oleh B. Rebase dan commit tes fetch (`9656129`) dipush aman dengan `--force-with-lease`; PR #10 tetap OPEN di head `9656129`. Saat verifikasi, belum ada check run dilaporkan untuk head baru.
 - PR A #9 sudah merged ke `main` pada `58200914`; API/fakes A tersedia di base. Tag `contract-v0` belum ada dan kontrak A masih dilabel draft, jadi B mempertahankan ports lokal sampai tag/stabilitas v0 dikonfirmasi. Issue #7 telah diberi update; PR C #13 saat ini membawa fix compile `core/testing` dan CI head `a98a820` lulus, tetapi PR belum merged.
 - Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
 - PR #9 telah merge; B sudah meninjau draf pada head `e482191`, dan source API/fakes kini ada di main. Belum ada tag `contract-v0` atau status stabil final dari A. Adaptor B masih menunggu penanda tersebut; gateway/range lokal masih placeholder.
@@ -33,7 +33,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 
 ## Langkah berikutnya
 
-1. Perubahan hasil rebase dan tes fetch sudah dipush ke branch ini dengan `--force-with-lease`; tunggu CI PR #10 dan tangani temuan B. Base `main` masih belum memiliki fix `core/testing` dari PR #13.
+1. Setelah status diperbarui, commit dan push perubahan dokumentasi ini; pantau CI PR #10 di head `9656129` (belum ada check run pada pemeriksaan terakhir), lalu tangani temuan B. Base `main` masih belum memiliki fix `core/testing` dari PR #13.
 2. Setelah A menerbitkan tag `contract-v0`, integrasikan A `:core:testing` fakes dan adaptor range/ledger di `:core:transfer`/`:core:stream`; jaga local port hanya sebagai adaptor sementara dan tambahkan tes cancellation/idempotensi.
 3. Lanjutkan hardening B yang tidak bergantung pada tag: tes MockWebServer untuk HTTP fetch, batas ukuran/redirect/error cleanup; sinkronkan setiap finding B dari CI setelah PR #13 merge.
 4. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap; semantik lokal source/glob kini ditangani di `BackupTreeScanner` dan `BackupPlanner.missingPaths`.
