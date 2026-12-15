@@ -1,0 +1,156 @@
+package app.tgcloud.core.fetch.data
+
+import app.tgcloud.core.fetch.api.LinkRequest
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okio.Buffer
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+public class OkHttpLinkFetcherTest {
+    @Test
+    public fun streamsResponseMetadataAndBytesToSink() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(
+            MockResponse()
+                .setHeader("Content-Disposition", "attachment; filename=clip.mp4")
+                .setHeader("Accept-Ranges", "bytes")
+                .setHeader("Content-Type", "video/mp4")
+                .setBody("abcdefgh"),
+        )
+        server.start()
+        try {
+            val sink = RecordingSink()
+            val result = OkHttpLinkFetcher(OkHttpClient()).fetch(
+                LinkRequest(server.url("/video").toString(), "folder"),
+                sink,
+            )
+
+            assertEquals(FetchResult("clip.mp4", "video/mp4", 8L, true), result)
+            assertEquals("clip.mp4", sink.fileName)
+            assertEquals(8L, sink.declaredLength)
+            assertEquals("abcdefgh", sink.bytes.clone().readUtf8())
+            assertEquals(listOf(0L), sink.offsets)
+            assertEquals(result, sink.completedResult)
+            assertFalse(sink.discarded)
+            assertEquals("identity", server.takeRequest().getHeader("Accept-Encoding"))
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    public fun rejectsDeclaredOversizeBeforeBeginningSink() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setBody("12345"))
+        server.start()
+        try {
+            val sink = RecordingSink()
+            val failure = captureIoFailure {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/large").toString(), "folder", maxBytes = 4L),
+                    sink,
+                )
+            }
+
+            assertTrue(failure.message.orEmpty().contains("size limit"))
+            assertNull(sink.fileName)
+            assertTrue(sink.discarded)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    public fun enforcesLimitWhenChunkedLengthIsUnknown() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setChunkedBody(Buffer().writeUtf8("abcdef"), 2))
+        server.start()
+        try {
+            val sink = RecordingSink()
+            val failure = captureIoFailure {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/chunked").toString(), "folder", maxBytes = 3L),
+                    sink,
+                )
+            }
+
+            assertTrue(failure.message.orEmpty().contains("size limit"))
+            assertNull(sink.declaredLength)
+            assertEquals("ab", sink.bytes.clone().readUtf8())
+            assertTrue(sink.discarded)
+            assertNull(sink.completedResult)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
+    public fun discardsSinkWhenAppendIsCancelled() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setBody("cancel me"))
+        server.start()
+        try {
+            val sink = RecordingSink(cancelOnAppend = true)
+            var cancelled = false
+            try {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/cancel").toString(), "folder"),
+                    sink,
+                )
+            } catch (_: CancellationException) {
+                cancelled = true
+            }
+
+            assertTrue(cancelled)
+            assertTrue(sink.discarded)
+            assertNull(sink.completedResult)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    private suspend fun captureIoFailure(block: suspend () -> Unit): IOException {
+        try {
+            block()
+        } catch (error: IOException) {
+            return error
+        }
+        throw AssertionError("Expected IOException")
+    }
+
+    private class RecordingSink(private val cancelOnAppend: Boolean = false) : FetchSink {
+        var fileName: String? = null
+        var declaredLength: Long? = null
+        var completedResult: FetchResult? = null
+        var discarded: Boolean = false
+        val bytes = Buffer()
+        val offsets = mutableListOf<Long>()
+
+        override suspend fun begin(fileName: String, contentType: String?, declaredLength: Long?) {
+            this.fileName = fileName
+            this.declaredLength = declaredLength
+        }
+
+        override suspend fun append(offset: Long, bytes: ByteArray, length: Int) {
+            if (cancelOnAppend) throw CancellationException("test cancellation")
+            offsets.add(offset)
+            this.bytes.write(bytes, 0, length)
+        }
+
+        override suspend fun complete(result: FetchResult) {
+            completedResult = result
+        }
+
+        override suspend fun discard() {
+            discarded = true
+        }
+    }
+}
