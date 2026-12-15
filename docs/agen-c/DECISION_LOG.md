@@ -48,3 +48,9 @@
 - **Keputusan:** jalankan `assembleDebug` dan `testDebugUnitTest` untuk transfer, stream, torrent, fetch, backup, dan cache. CI melaporkan source test hadir tetapi tidak menemukan test case pada placeholder; izinkan no-discovered-tests hanya pada test tasks modul ini. Jika Agen B menambahkan tes, Gradle tetap menjalankannya. App menginjeksi `HiltWorkerFactory` melalui `Configuration.Provider` dan menghapus hanya metadata `WorkManagerInitializer` dari Startup provider.
 - **Bukti:** PR #6 CI run `49490858227` lulus dalam 3m21s, termasuk build, semua task test yang diminta, lint/Detekt, verifikasi APK, dan artifact.
 - **Membalikkan:** hapus pengecualian no-discovered-tests per modul saat semua modul memiliki test suite yang terdeteksi; jangan mengubah ownership implementasi B.
+
+## 2026-12-15 — Diagnostik Detekt lintas PR
+- **Konteks:** komentar lanjutan issue #8 menyebut PR Agen B #10 gagal dengan banyak finding Detekt dan log artifact tidak dapat diakses dari sandbox.
+- **Keputusan:** parse seluruh Checkstyle XML menjadi tabel job summary; pertahankan annotation singkat yang actionable dan upload semua Checkstyle report sebagai artifact meskipun langkah verifikasi gagal (`if: always()`). Kegagalan build tetap mempertahankan exit status Gradle.
+- **Validasi lokal:** shell syntax, kompilasi Python, dan tes sintetik report clean/failing lulus; CI GitHub masih harus membuktikan path artifact, summary, dan annotation.
+- **Membalikkan:** hapus artifact/summary hanya jika output menyebabkan batas ukuran/retensi bermasalah; jangan menonaktifkan Detekt findings atau menggagalkan kegagalan validasi Gradle.

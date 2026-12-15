@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Turn Detekt Checkstyle XML into a concise Actions annotation and full job summary."""
+
+import html
+import os
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def escape_command(value: str) -> str:
+    return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def markdown_cell(value: str) -> str:
+    safe_value = html.escape(value, quote=False).replace("`", "&#96;")
+    return safe_value.replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
+def main() -> int:
+    log_path = Path(sys.argv[1])
+    build_status = int(sys.argv[2])
+    reports = sorted(
+        report
+        for report in Path(".").glob("**/build/reports/detekt/checkstyle.xml")
+        if ".gradle" not in report.parts
+    )
+    log_lines = log_path.read_text(errors="replace").splitlines()
+    findings: list[tuple[str, str, str]] = []
+    malformed: list[Path] = []
+
+    for report in reports:
+        try:
+            root = ET.parse(report).getroot()
+        except (ET.ParseError, OSError):
+            malformed.append(report)
+            continue
+        for file_entry in root.iter():
+            if local_name(file_entry.tag) != "file":
+                continue
+            source_file = file_entry.attrib.get("name", str(report))
+            for item in file_entry:
+                if local_name(item.tag) not in {"error", "issue"}:
+                    continue
+                line = item.attrib.get("line", "?")
+                rule = item.attrib.get("source", item.attrib.get("id", "Detekt"))
+                detail = item.attrib.get("message", "").strip()
+                findings.append((f"{source_file}:{line}", rule, detail))
+
+    lines: list[str] = []
+    if findings:
+        annotation_lines = [f"{path}: {rule}: {detail}" for path, rule, detail in findings]
+        full_annotation = f"Detekt findings ({len(findings)}):\n" + "\n".join(annotation_lines)
+        if len(full_annotation) > 5_200:
+            full_annotation = full_annotation[:5_200] + (
+                "\nMore findings are available in the Detekt reports artifact and job summary."
+            )
+        print(f"::error title=Detekt findings::{escape_command(full_annotation)}")
+
+        lines.extend(
+            [
+                "## Detekt findings",
+                f"Found **{len(findings)} finding(s)** across **{len(reports)} Checkstyle report(s)**.",
+                "Full XML reports are attached as the `detekt-reports` workflow artifact.",
+                "",
+                "| Location | Rule | Finding |",
+                "| --- | --- | --- |",
+            ]
+        )
+        summary_limit = 500
+        for path, rule, detail in findings[:summary_limit]:
+            lines.append(
+                f"| `{markdown_cell(path)}` | `{markdown_cell(rule)}` | {markdown_cell(detail)} |"
+            )
+        if len(findings) > summary_limit:
+            lines.extend(["", f"_Showing {summary_limit} of {len(findings)} findings; see the artifact for the complete report._"])
+    elif reports and not malformed:
+        lines.extend(["## Detekt findings", f"No findings in {len(reports)} Checkstyle report(s)."])
+    elif build_status == 0:
+        reason = "No Detekt Checkstyle reports were generated." if not reports else "Some Detekt reports could not be parsed."
+        lines.extend(["## Detekt report error", reason])
+        print(f"::error title=Detekt report unavailable::{escape_command(reason)}")
+    else:
+        lines.extend(["## Gradle verification failed", "No complete Detekt report was available; inspect the Gradle output above."])
+
+    if build_status != 0:
+        failure_start = next(
+            (index for index, line in enumerate(log_lines) if "FAILURE: Build failed" in line),
+            max(0, len(log_lines) - 40),
+        )
+        failure_excerpt = "\n".join(log_lines[failure_start : failure_start + 40])
+        if len(failure_excerpt) > 3_500:
+            failure_excerpt = failure_excerpt[:3_500] + "\n(Gradle output truncated; see job log.)"
+        print(f"::error title=Gradle verification failed::{escape_command(failure_excerpt)}")
+        lines.extend(["", "### Gradle failure excerpt", "```text", failure_excerpt, "```"])
+
+    if malformed:
+        lines.extend(["", "Unparseable report(s): " + ", ".join(f"`{path}`" for path in malformed)])
+        print(
+            "::warning title=Detekt report parse warning::"
+            + escape_command(f"Could not parse {len(malformed)} Checkstyle report(s).")
+        )
+
+    # GitHub sets this variable in Actions; local invocations remain independent of it.
+    summary_value = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_value:
+        with Path(summary_value).open("a", encoding="utf-8") as summary:
+            summary.write("\n".join(lines) + "\n\n")
+
+    if findings:
+        return 1
+    if build_status == 0 and (not reports or malformed):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
