@@ -9,7 +9,7 @@ import app.tgcloud.core.backup.algorithm.BackupPlanner
 import app.tgcloud.core.backup.algorithm.ChangeKind
 import app.tgcloud.core.backup.algorithm.FileFingerprint
 import app.tgcloud.core.backup.api.BackupClock
-import app.tgcloud.core.backup.api.BackupRule
+import app.tgcloud.core.backup.data.BackupRuleEntity
 import app.tgcloud.core.backup.data.BackupDao
 import app.tgcloud.core.backup.data.BackupEntryEntity
 import app.tgcloud.core.backup.data.BackupRunEntity
@@ -50,7 +50,7 @@ public class BackupScanWorker @AssistedInject constructor(
         }
     }
 
-    private suspend fun scanAndReconcile(ruleId: String, rule: BackupRule, stats: BackupScanStats) {
+    private suspend fun scanAndReconcile(ruleId: String, rule: BackupRuleEntity, stats: BackupScanStats) {
         val scanResult =
             withContext(Dispatchers.IO) {
                 BackupTreeScanner(applicationContext).scan(
@@ -69,7 +69,7 @@ public class BackupScanWorker @AssistedInject constructor(
 
     private suspend fun scanFile(
         ruleId: String,
-        rule: BackupRule,
+        rule: BackupRuleEntity,
         file: ScannedBackupFile,
         previous: BackupEntryEntity?,
         stats: BackupScanStats,
