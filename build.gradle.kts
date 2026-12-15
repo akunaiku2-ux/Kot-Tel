@@ -11,8 +11,7 @@ plugins {
 
 subprojects {
     apply(plugin = "dev.detekt")
-    val catalog = extensions.getByType<org.gradle.api.artifacts.VersionCatalogsExtension>().named("libs")
-    dependencies.add("detektPlugins", catalog.findLibrary("detekt-ktlint-wrapper").get())
+    dependencies.add("detektPlugins", libs.detekt.ktlint.wrapper)
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
