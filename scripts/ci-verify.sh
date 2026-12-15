@@ -15,9 +15,11 @@ lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
 start = next((i for i, line in enumerate(lines) if "FAILURE: Build failed" in line), max(0, len(lines) - 80))
 message = "\n".join(lines[start:start + 80])
 findings = []
-for report in Path(".").glob("**/build/reports/detekt/*.xml"):
-    if ".gradle" in report.parts:
-        continue
+reports = [
+    report for report in Path(".").glob("**/build/reports/detekt/*.xml")
+    if ".gradle" not in report.parts
+]
+for report in reports:
     try:
         root = ET.parse(report).getroot()
     except (ET.ParseError, OSError):
@@ -34,11 +36,9 @@ for report in Path(".").glob("**/build/reports/detekt/*.xml"):
             detail = item.attrib.get("message", "")
             findings.append(f"{source_file}:{line}: {source}: {detail}")
 if not findings:
-    source_findings = [
-        line for line in lines
-        if "core/designsystem/src/" in line and ".kt:" in line
-    ]
-    findings.extend(source_findings)
+    findings.extend(line for line in lines if ".kt:" in line)
+if not findings and reports:
+    findings.extend(f"Report generated: {report} ({report.stat().st_size} bytes)" for report in reports)
 if findings:
     message += "\n\nStatic-analysis findings:\n" + "\n".join(findings)
 message = message[:6500]
