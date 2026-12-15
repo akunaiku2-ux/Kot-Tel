@@ -37,4 +37,6 @@ Diperbarui: 2026-12-15 UTC. A2 REA/A-G1 selesai; draft A3 Contract v0 + Fake mas
 
 ## Tindak lanjut CI main
 
+- PR draft #14: run `49601707520` gagal compile SQLite; diperbaiki `514ed5d`. Run `49602042284` gagal enam Detekt chunk; diperbaiki `75c899c`. Run `49602391892` gagal `:core:testing:testDebugUnitTest`; test dan assertion spesifik belum diketahui karena check annotation generik dan log tidak dapat diunduh. Issue #8 comment `7743780762` meminta C mengekspos detail dan menambahkan tes chunk/database. Jangan menyebut tes lulus.
+
 - Run `49577737070` gagal `:core:testing:compileDebugKotlin`: callable reference member-extension di `InMemoryUploadPartLedger.kt:179`. Sudah diubah menjadi lambda; perbaikan belum diverifikasi CI. Main sekarang menjalankan task A setelah PR C #12.

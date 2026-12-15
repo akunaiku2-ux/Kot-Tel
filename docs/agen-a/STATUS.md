@@ -4,6 +4,9 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
+- Pembaruan CI: PR draft [#14](https://github.com/akunaiku2-ux/Kot-Tel/pull/14) memakai main `5820091` dan hanya mengubah wilayah A. Run `49601707520` menemukan empat kesalahan compile SQLite; `514ed5d` memperbaikinya. Run `49602042284` menemukan enam temuan Detekt chunk; `75c899c` memperbaikinya. Run `49602391892` melewati kedua hambatan tersebut tetapi gagal pada `:core:testing:testDebugUnitTest`; nama tes dan assertion belum tersedia di check annotations, sedangkan unduhan log lengkap gagal EOF. Komentar issue #8 `7743780762` meminta C menampilkan rincian kegagalan dan menambahkan task test database/chunk. Jangan mengklaim CI atau JUnit lulus.
+- Worktree: demi mempertahankan isi file lokal saat sinkronisasi `main`, file C yang masih berisi versi checkout lama terlihat modified dibanding HEAD terkini; tidak distage atau diubah oleh A. `gradlew.bat` tidak di-stage/commit dan isinya tidak diubah. Jangan meng-commit perubahan lokal C tersebut.
+
 - Siklus A2 REA / A-G1 **selesai**; draft A3 Contract v0 + Fake **masuk main lewat PR #9**, tetapi belum memiliki review decision atau tag. A4 kini berjalan di atas draft tersebut: `SqliteFileCatalog`, `SqliteTelegramAccountStore`, `SqliteAccountCooldownStore`, dan Robolectric tests untuk schema/migrasi ditambahkan sebagai slice terbatas, belum tervalidasi oleh compile/JUnit/CI.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
