@@ -7,10 +7,7 @@ import app.tgcloud.core.model.PartIdentity
 import app.tgcloud.core.model.PartIndex
 
 /** Maps a logical part to its offset in the original plaintext file. */
-public data class ChunkLayout(
-    public val identity: PartIdentity,
-    public val plaintextOffsetBytes: Long,
-) {
+public data class ChunkLayout(public val identity: PartIdentity, public val plaintextOffsetBytes: Long) {
     init {
         require(plaintextOffsetBytes >= 0L) { "Plaintext offset must not be negative." }
     }
@@ -57,8 +54,5 @@ public interface ChunkReader {
     public val manifest: ChunkManifest
 
     /** Returns exactly [range.lengthBytes] bytes; callers should request bounded ranges. */
-    public suspend fun readPlaintext(
-        range: ByteRange,
-        cancellation: CancellationSignal,
-    ): ByteArray
+    public suspend fun readPlaintext(range: ByteRange, cancellation: CancellationSignal): ByteArray
 }
