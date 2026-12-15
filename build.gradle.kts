@@ -1,6 +1,7 @@
 buildscript {
     dependencies {
-        // API-only for detekt's Android Kotlin integration; do not apply the legacy Kotlin Android plugin.
+        // APIs needed by detekt's AGP 9 and Kotlin built-in integrations; never apply legacy Kotlin Android.
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.5.0")
     }
 }
