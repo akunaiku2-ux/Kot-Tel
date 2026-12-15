@@ -30,7 +30,7 @@ Belum berbukti: CI hijau/full debug APK enam modul, integrasi kontrak A, fake ga
 
 ## LANGKAH BERIKUTNYA
 
-1. Siklus ini: `origin/main` tetap `58200914`; jangan stage `gradlew.bat`. Run PR #10 terbaru `49630056075` pada source head B `9e344ce` gagal compile A-owned `core/testing` di `InMemoryUploadPartLedger.kt:179:25` (`toRecord` member+extension), sebelum hasil tes B terkonfirmasi. Run sebelumnya `49629651338` gagal di Android lint worker tanpa root cause dari annotation. PR C #13 head `6ec07c4`, run `49629391982` lulus, tetapi PR masih OPEN. PR A #14 belum dicek ulang pada siklus ini.
+1. Siklus ini: `origin/main` tetap `58200914`; tag remote `contract-v0` belum ada; jangan stage `gradlew.bat`. PR #10 run terbaru `49633367668` pada HEAD B `27bd826` gagal compile A-owned `core/testing` di `InMemoryUploadPartLedger.kt:179:25` (`toRecord` member+extension) sebelum task B terkonfirmasi. PR C #13 head `3042a9d`, run `49631718022` lulus, tetapi PR masih OPEN; fix belum masuk main. PR A #14 belum dicek ulang pada siklus ini.
 2. Fetch kini punya 16 tes sumber (7 MockWebServer, 3 response-chain, 5 parser Content-Disposition, 1 HttpRangePlan); belum dijalankan karena tidak ada Java/JDK lokal. Setelah blocker clear, pastikan `:core:fetch:testDebugUnitTest` berjalan dan perbaiki hanya temuan B.
 3. Pantau issue #7 dan `docs/agen-a/STATUS.md` untuk konfirmasi A bahwa API stabil/tag `contract-v0`; sampai saat itu, pertahankan local ports.
 4. Lanjutkan backup remote consistency dan retry-safe fingerprint tanpa klaim restore/backup lengkap: scanner saat ini menjadwalkan upload lalu langsung menyimpan fingerprint lokal, sementara entry belum merekam upload-job ID atau remote file ID. Desain perubahan DB/worker beserta failure/retry tests sebelum implementasi.
