@@ -1,7 +1,6 @@
 package app.tgcloud.core.transfer.api
 
 import android.content.Intent
-import kotlinx.coroutines.flow.Flow
 
 public data class RequirementSnapshot(
     val notifications: Boolean,
@@ -21,6 +20,4 @@ public interface SystemRequirements {
     public fun batteryOptimizationIntent(): Intent
 
     public fun notificationSettingsIntent(): Intent
-
-    public fun observe(): Flow<RequirementSnapshot>
 }

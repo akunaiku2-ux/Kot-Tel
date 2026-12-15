@@ -11,13 +11,13 @@ Deklarasi ada di `core/transfer/src/main/AndroidManifest.xml`, `core/stream/src/
 | `FOREGROUND_SERVICE_DATA_SYNC` | transfer, torrent | tipe `dataSync` | `SecurityException` saat `startForeground` di SDK 34+ |
 | `WAKE_LOCK` | WorkManager | izin transitif dari library WorkManager; modul tidak meminta manual wake lock | WorkManager mengelola wake lock untuk worker aktif |
 | `RECEIVE_BOOT_COMPLETED` | WorkManager | receiver internal WorkManager memulihkan pekerjaan terjadwal | pekerjaan persisten yang tersimpan di WorkManager dipulihkan; tidak ada receiver FGS buatan B |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | transfer | deep link ke pengaturan | Doze dapat menunda transfer panjang; WorkManager jadi pelanjut |
+| Exact alarm access (SDK 31+, tidak diminta) | transfer | `canScheduleExactWork` melaporkan status sistem; B menjadwalkan lewat WorkManager inexact | jadwal bisa tertunda oleh sistem, durable queue tetap diproses oleh WorkManager |\n| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | transfer | deep link ke pengaturan | Doze dapat menunda transfer panjang; WorkManager jadi pelanjut |
 | `MANAGE_EXTERNAL_STORAGE` (SDK 30+) | transfer | restore ke path bebas / semua berkas | fallback: SAF `ACTION_OPEN_DOCUMENT_TREE` atau MediaStore |
 | `READ/WRITE_EXTERNAL_STORAGE` (`maxSdkVersion=28`/`32`) | transfer | SDK lama | tidak berlaku di SDK baru |
 
 ## API untuk C
 
-`SystemRequirements.snapshot()` mengembalikan status boolean + `missingKeys` berisi kunci string resource (`tgcloud_perm_*`) untuk ditampilkan UI. `allFilesAccessIntent()` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `Uri.fromParts("package", …)`; `batteryOptimizationIntent()` memakai `Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`. [TERVERIFIKASI-KODE] pola ini di `Mahmud0808/TeleDrive` `core/permissions/AllFilesAccess.kt:9-20` dan `BatteryOptimization.kt:9-19`.
+`SystemRequirements.snapshot()` adalah query satu kali; UI sebaiknya memanggil ulang saat kembali dari Settings/onResume. Snapshot mengembalikan status boolean + `missingKeys` berisi kunci string resource (`tgcloud_perm_*`) untuk ditampilkan UI. `allFilesAccessIntent()` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `Uri.fromParts("package", …)`; `batteryOptimizationIntent()` memakai `Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`. [TERVERIFIKASI-KODE] pola ini di `Mahmud0808/TeleDrive` `core/permissions/AllFilesAccess.kt:9-20` dan `BatteryOptimization.kt:9-19`.
 
 ## Verifikasi platform
 

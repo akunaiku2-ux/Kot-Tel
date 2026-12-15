@@ -1,6 +1,7 @@
 package app.tgcloud.core.transfer.data
 
 import android.Manifest
+import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,8 +13,6 @@ import android.provider.Settings
 import app.tgcloud.core.transfer.api.RequirementSnapshot
 import app.tgcloud.core.transfer.api.SystemRequirements
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,12 +20,15 @@ import javax.inject.Singleton
 public class AndroidSystemRequirements
     @Inject
     constructor(
-        @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context,
+        @ApplicationContext private val context: Context,
     ) : SystemRequirements {
         override fun snapshot(): RequirementSnapshot {
             val notifications = Build.VERSION.SDK_INT < 33 || granted(Manifest.permission.POST_NOTIFICATIONS)
             val allFiles = Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()
             val legacy = Build.VERSION.SDK_INT >= 29 || granted(Manifest.permission.READ_EXTERNAL_STORAGE)
+            val exactWork =
+                Build.VERSION.SDK_INT < 31 ||
+                    context.getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
             val power = context.getSystemService(PowerManager::class.java)
             val ignored =
                 Build.VERSION.SDK_INT < 23 || power?.isIgnoringBatteryOptimizations(context.packageName) == true
@@ -35,8 +37,9 @@ public class AndroidSystemRequirements
                     if (!notifications) add("tgcloud_perm_notifications_consequence")
                     if (!allFiles) add("tgcloud_perm_all_files_consequence")
                     if (!ignored) add("tgcloud_perm_battery_consequence")
+                    if (!exactWork) add("tgcloud_perm_exact_work_consequence")
                 }
-            return RequirementSnapshot(notifications, allFiles, legacy, ignored, true, true, missing)
+            return RequirementSnapshot(notifications, allFiles, legacy, ignored, true, exactWork, missing)
         }
 
         override fun allFilesAccessIntent(): Intent =
@@ -65,8 +68,6 @@ public class AndroidSystemRequirements
         override fun notificationSettingsIntent(): Intent =
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-
-        override fun observe(): Flow<RequirementSnapshot> = flow { emit(snapshot()) }
 
         private fun granted(permission: String): Boolean =
             context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
