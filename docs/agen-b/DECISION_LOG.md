@@ -46,10 +46,10 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Keputusan:** rilis modul `:core:torrent` dengan antarmuka `TorrentEngine` + pipeline "file selesai → transfer engine → hapus sementara", kebijakan batas ruang/kecepatan/Wi-Fi, dan `TorrentService`; **belum** menyertakan `.so` native. Status jujur: torrent belum bisa mengunduh dari jaringan BitTorrent sampai binding diverifikasi di perangkat arm64. Tidak memalsukan dukungan.
 - **Membalikkan:** tambahkan dependensi `jlibtorrent` + `jlibtorrent-android-arm64` di blok katalog B, implementasikan `JlibtorrentEngine`, uji ABI dengan `scripts/verify-apk.sh`, ukur `.so`.
 
-## 7. Kontrak A belum ada: port + fake lokal
-- **Data:** `docs/agen-a/CONTRACTS.md`, tag `contract-v0`, dan kelas di `:core:model` belum ada pada `origin/main` (`4a9b432`); hanya `ModuleMarker.kt`.
-- **Keputusan:** definisikan *ports* di tiap modul B (`TransferGateway`, `PartRangeSource`, `DrivePort`, `TimeSource` lokal) dan fake di `internal/fake`, sesuai U3. Kirim `contract-request` ke A untuk `downloadRange`, `PartSource`, `rangeToParts`, ledger idempotensi, status cooling, pembersihan cache TDLib.
-- **Membalikkan:** setelah v0 A masuk main, tulis adaptor tipis, hapus fake, jalankan ulang tes.
+## 7. Kontrak A: port lokal sampai draf v0 masuk main
+- **Data:** `origin/main` (`4a9b432`) belum memuat API A. Draf PR #9 (HEAD `3ad8ed3`, belum merge; CI terakhir gagal) sudah mengusulkan seluruh kebutuhan issue #7: range read, `ChunkReader`/`RandomAccessByteSource`, manifest plaintext/stored, upload ledger, cooldown `resumeAt`, cache cleanup, dan `TimeSource`.
+- **Keputusan:** definisikan *ports* B (`TransferGateway`, `PartRangeSource`, `DrivePort`, waktu lokal) + fake agar modul tetap teruji tanpa mengikat ke API PR A yang belum stabil. B tidak mengubah kontrak A atau menyalin modul A ke branch sendiri. Setelah `contract-v0` masuk main, tinjau signature dan implementasikan adaptor tipis.
+- **Membalikkan:** jika API hasil merge berbeda dari draf, buka `contract-change` sebelum mengubah adaptor publik B; lalu hapus fake lokal yang telah digantikan.
 
 ## 8. Rekonsiliasi backup menghitung semua path sumber terpisah dari glob
 - **Konteks:** scanner backup semula mengembalikan hanya file yang lolos include/exclude, lalu worker memakai daftar itu untuk menghapus entri lama yang tidak terlihat. File yang dikecualikan tetapi masih ada dapat keliru dianggap hilang; source kosong juga tidak pernah menghapus entry karena worker melewati daftar kosong. Query SAF null yang diperlakukan seperti folder kosong berisiko menghapus indeks dari scan parsial.
