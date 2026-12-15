@@ -74,14 +74,14 @@ public class CacheStore
                 CacheHandle(stable, kind, file.absolutePath, file.length())
             }
 
-        override suspend fun release(handle: CacheHandle) =
+        override suspend fun release(handle: CacheHandle): Unit =
             mutex.withLock {
                 val count = active[handle.key] ?: return@withLock
                 if (count <= 1) active.remove(handle.key) else active[handle.key] = count - 1
                 enforceLimitLocked()
             }
 
-        override suspend fun enforceLimit() = mutex.withLock { enforceLimitLocked() }
+        override suspend fun enforceLimit(): Unit = mutex.withLock { enforceLimitLocked() }
 
         private suspend fun enforceLimitLocked() {
             val entries = dao.all()
