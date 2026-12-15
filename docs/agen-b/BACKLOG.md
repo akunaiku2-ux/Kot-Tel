@@ -6,12 +6,12 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 |---:|---|---|---|
 | 1 | B-F0 orientasi, clone lima referensi, STATUS/BACKLOG | selesai | `.refs/` (di-ignore), `rea/COVERAGE.md` |
 | 2 | B-F1 REA bagian B + COVERAGE + SYNTHESIS-B + FOR-C | selesai (B-G1) | `rea/`; lisensi copyleft/tidak jelas → clean-room |
-| 3 | Riset pustaka & platform (Media3, Ktor, Room, WorkManager, FGS, OkHttp, jlibtorrent) | selesai | `DECISION_LOG.md`; versi diteliti 2026-12-15 |
+| 3 | Riset pustaka & platform (Media3, Ktor, Room, WorkManager, FGS, OkHttp, jlibtorrent) | selesai | `DECISION_LOG.md`; issue #11 mengoordinasikan pins WorkManager/Hilt shared catalog dengan C |
 | 4 | Draf kontrak B untuk C + permintaan kontrak A | selesai | `CONTRACTS.md`; issue #7/#8 |
 | 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
-| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI #10 merah di `:core:backup:detekt` (233 issues, report diminta ke C di issue #8); gateway placeholder |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI #10 merah di `:core:backup:detekt` (233 issues; report diminta di #8); PR C #6 menambah task build/test dan Hilt app wiring, masih terbuka |
 | 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |

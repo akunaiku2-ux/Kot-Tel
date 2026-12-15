@@ -9,8 +9,8 @@ Deklarasi ada di `core/transfer/src/main/AndroidManifest.xml`, `core/stream/src/
 | `POST_NOTIFICATIONS` (SDK 33+) | transfer, torrent | progres FGS | FGS tetap jalan, notifikasi tidak terlihat; C harus menjelaskan |
 | `FOREGROUND_SERVICE` | transfer, torrent | FGS Android 14+ | tidak bisa menjalankan layanan latar |
 | `FOREGROUND_SERVICE_DATA_SYNC` | transfer, torrent | tipe `dataSync` | `SecurityException` saat `startForeground` di SDK 34+ |
-| `WAKE_LOCK` | transfer | deklarasi untuk kerja latar transfer; penggunaan aktual menunggu adapter/worker terverifikasi | sistem boleh menunda kerja; checkpoint menjaga progres |
-| `RECEIVE_BOOT_COMPLETED` | transfer | pemulihan setelah reboot | progres tetap tersimpan, lanjut saat aplikasi dibuka; receiver HANYA menjadwalkan WorkManager (Android 15 melarang FGS dataSync dari BOOT_COMPLETED) |
+| `WAKE_LOCK` | WorkManager | izin transitif dari library WorkManager; modul tidak meminta manual wake lock | WorkManager mengelola wake lock untuk worker aktif |
+| `RECEIVE_BOOT_COMPLETED` | WorkManager | receiver internal WorkManager memulihkan pekerjaan terjadwal | pekerjaan persisten yang tersimpan di WorkManager dipulihkan; tidak ada receiver FGS buatan B |
 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | transfer | deep link ke pengaturan | Doze dapat menunda transfer panjang; WorkManager jadi pelanjut |
 | `MANAGE_EXTERNAL_STORAGE` (SDK 30+) | transfer | restore ke path bebas / semua berkas | fallback: SAF `ACTION_OPEN_DOCUMENT_TREE` atau MediaStore |
 | `READ/WRITE_EXTERNAL_STORAGE` (`maxSdkVersion=28`/`32`) | transfer | SDK lama | tidak berlaku di SDK baru |

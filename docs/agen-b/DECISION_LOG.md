@@ -34,9 +34,11 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 | JUnit | 4.13.2 | [DARI-DOKUMENTASI] rilis stabil junit-team/junit4 |
 | Coil | 3.7.0 (2026-12-08) | [DARI-DOKUMENTASI] TIDAK dipakai: thumbnail memakai `android.media.ThumbnailUtils` platform untuk menghindari dependensi UI |
 
+- **Koordinasi version catalog:** PR C #6 menambahkan shared WorkManager 2.10.5 + AndroidX Hilt Work 1.2.0; B memakai 2.12.0 + 1.4.0 dari riset versi terbaru. Issue #11 meminta C menyelaraskan versi shared; alias B diprefix `agen-b-` agar tidak bertabrakan saat cherry-pick/merge katalog.
+
 ## 5. FGS `dataSync` + WorkManager sebagai pelanjut
 - **Data:** [DARI-DOKUMENTASI] developer.android.com/develop/background-work/services/fgs/timeout: Android 15+ membatasi `dataSync` **6 jam per 24 jam**, memanggil `Service.onTimeout(int,int)`, dan melempar `ForegroundServiceStartNotAllowedException` bila kuota habis. BOOT_COMPLETED tidak boleh memulai FGS `dataSync`. Android 16 memberi kuota pada job yang dimulai dari FGS. [DARI-DOKUMENTASI] Android 14 mewajibkan `android:foregroundServiceType` + `FOREGROUND_SERVICE_DATA_SYNC`.
-- **Keputusan:** `TransferService` (dataSync) hanya untuk kerja yang dimulai pengguna, checkpoint ke Room tiap ≤5 detik, `onTimeout` → `stopSelf()` + jadwalkan `TransferResumeWorker` (WorkManager) sebagai pelanjut. `TorrentService` memakai tipe `dataSync` dengan batas yang sama. Tidak ada FGS dari BOOT_COMPLETED; pemulihan reboot lewat WorkManager.
+- **Keputusan:** drain transfer dijalankan sebagai `CoroutineWorker` foreground dengan checkpoint callback ke Room dan retry/backoff WorkManager; ini memberi eksekutor persisten ketika proses/FGS dihentikan. `TransferService`/`TorrentService` hanyalah shell yang tidak menjadi jalur eksekusi aktif saat ini; tidak ada receiver FGS dari BOOT_COMPLETED. Perlu integrasi controller ke service/notification actions sebelum mengklaim aksi notifikasi atau resume paksa saat timeout.
 - **Membalikkan:** pindah ke user-initiated data transfer job bila API tersedia luas dan diuji.
 
 ## 6. Torrent: pipeline tanpa binding native untuk sementara

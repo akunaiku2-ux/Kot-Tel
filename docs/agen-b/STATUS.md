@@ -5,7 +5,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 ## Posisi
 
 - B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
-- Branch sesi berbasis `origin/main` `4a9b432`. Issue koordinasi #7 (kontrak A) dan #8 (cakupan CI C) telah diperbarui dengan permintaan yang jelas.
+- Branch sesi berbasis `origin/main` `4a9b432`. Issue #7 (kontrak A), #8 (cakupan CI/report Detekt C), dan #11 (penyelarasan versi WorkManager/Hilt) terbuka sebagai permintaan koordinasi.
 - Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
 - Kontrak Agen A v0 belum tersedia saat implementasi ini dibuat. B memakai port lokal; transfer gateway dan sumber byte/range masih adapter placeholder.
 - Tooling sementara: JDK 21 + Kotlin 2.4.10 + ktlint 2.0.0 di `/tmp`; bukan bagian repo.
@@ -15,14 +15,15 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 - Harness JVM murni (`tests/integration/agen-b/AlgorithmChecks.kt`) dikompilasi dan dijalankan; output: `AGENT-B-ALGORITHM-CHECKS-PASS: transfer, range, cache, backup, fetch, torrent; exhaustive small part ranges`.
 - ktlint 2.0.0 memeriksa keenam tree `src/**/*.kt`; exit 0. Repo `.editorconfig` masih memuat nilai `ktlint_code_style=official` yang diperingatkan ktlint; lint tetap memakai default resmi.
 - `:core:transfer` menyediakan Hilt `@HiltWorker` + scheduler WorkManager dengan constraint jaringan dan exponential retry. Aplikasi belum memasang `HiltWorkerFactory` lewat `Configuration.Provider`; ini diminta ke C melalui issue #8 karena `:app` berada di wilayah C.
-- CI PR #10 sudah berjalan tetapi **gagal** pada `:core:backup:detekt` dengan `Analysis failed with 233 issues`; task assemble berhenti sebelum kode Android terkompilasi. Detail log berada di host penyimpanan Actions yang tak dapat diakses dari sandbox. Issue #8 telah diberi komentar meminta report Detekt/SARIF agar temuan spesifik bisa diperbaiki.
+- CI PR #10 yang memakai workflow `main` lama **gagal** pada `:core:backup:detekt` dengan `Analysis failed with 233 issues`; task assemble berhenti sebelum kode Android terkompilasi. Detail log berada di host penyimpanan Actions yang tak dapat diakses dari sandbox. Issue #8 telah diberi komentar meminta report Detekt/SARIF. C menanggapi dengan PR #6 yang menambah build/test enam modul dan Hilt WorkManager app wiring; PR #6 masih terbuka, jadi belum masuk ke basis PR #10.
 - Ini **bukan** bukti compile/test Android. Gradle/Android SDK tidak tersedia lokal dan CI belum mencapai compile keenam modul B.
 
 ## Status integrasi/kejujuran
 
 - Transfer persisten, kebijakan network/cooldown/retry, HTTP fetcher, loopback/Media3 bridge, cache, SAF scanner/backup scheduling, dan torrent policy tersedia sebagai implementasi awal.
-- Transfer gateway gagal eksplisit sampai kontrak A v0 tersedia. `PartRangeSource` juga placeholder, sehingga stream belum dapat membaca file sungguhan.
+- Transfer gateway gagal eksplisit sampai kontrak A v0 tersedia. `PartRangeSource` juga placeholder, sehingga stream belum dapat membaca file sungguhan. OkHttp fetcher belum tersambung ke gateway, jadi jalur `FETCH` queue belum bekerja end-to-end.
 - Backup belum memiliki sinkronisasi remote/versioning yang tuntas; fingerprint dicatat oleh scan worker setelah enqueue, bukan setelah transfer sukses. Pemulihan/retensi remote belum dapat diklaim end-to-end.
+- Foreground worker transfer membuat notification channel, tetapi service shells transfer/torrent belum diluncurkan oleh controller atau memiliki actions/progress terintegrasi.
 - Torrent dengan sengaja mengembalikan `UNSUPPORTED_ENGINE`; tidak ada native jlibtorrent di APK.
 - Belum ada Android unit/instrumentation/device test, build APK, tes kredensial nyata, atau pengukuran performa perangkat. Skenario usulan ada di `tests/integration/agen-b/SCENARIOS.md`.
 

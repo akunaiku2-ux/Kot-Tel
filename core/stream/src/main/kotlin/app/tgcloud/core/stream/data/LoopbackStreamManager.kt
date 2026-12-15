@@ -42,6 +42,7 @@ import java.security.SecureRandom
 import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -63,33 +64,46 @@ public class LoopbackStreamManager
         override suspend fun open(file: PlayableFile): PlaybackSource {
             require(file.fileId.isNotBlank() && file.sizeBytes >= 0L && file.mimeType.isNotBlank())
             startServer()
-            val sessionId = UUID.randomUUID().toString()
-            val token = newToken()
+            val now = System.currentTimeMillis()
             val session =
-                Session(
-                    sessionId,
-                    token,
-                    file,
-                    System.currentTimeMillis() + SESSION_TTL_MS,
-                    AtomicLong(0L),
-                    AtomicLong(0L),
-                )
-            sessions[token] = session
+                synchronized(this) {
+                    sessions.entries.removeIf { (_, current) ->
+                        if (current.expiresAtMillis <= now && current.clients.get() == 0L) {
+                            current.closed.set(true)
+                            true
+                        } else {
+                            false
+                        }
+                    }
+                    check(sessions.size < MAX_SESSIONS) { "Too many active stream sessions" }
+                    val sessionId = UUID.randomUUID().toString()
+                    val token = newToken()
+                    Session(
+                        sessionId,
+                        token,
+                        file,
+                        now + SESSION_TTL_MS,
+                        AtomicLong(0L),
+                        AtomicLong(0L),
+                        AtomicBoolean(false),
+                    ).also { sessions[token] = it }
+                }
             publish()
             val safeName = Uri.encode(file.displayName.ifBlank { "media" })
             return PlaybackSource(
-                sessionId,
-                "http://127.0.0.1:$boundPort/stream/$token/$safeName",
+                session.id,
+                "http://127.0.0.1:$boundPort/stream/${session.token}/$safeName",
                 file.mimeType,
                 file.sizeBytes,
-                token,
-                System.currentTimeMillis() + SESSION_TTL_MS,
+                session.token,
+                session.expiresAtMillis,
             )
         }
 
         override suspend fun close(sessionId: String) {
             val entry = sessions.entries.firstOrNull { it.value.id == sessionId } ?: return
-            sessions.remove(entry.key)
+            entry.value.closed.set(true)
+            sessions.remove(entry.key, entry.value)
             publish()
         }
 
@@ -107,15 +121,28 @@ public class LoopbackStreamManager
         @UnstableApi
         override fun mediaDataSourceFactory(): DataSource.Factory =
             DataSource.Factory {
-                DirectMediaDataSource(source) { uri -> resolveFileId(uri) }
+                DirectMediaDataSource(
+                    source,
+                    resolveFileId = { uri -> resolveFileId(uri) },
+                    isSessionActive = { uri -> isSessionActive(uri) },
+                )
             }
 
-        private fun resolveFileId(uri: Uri): String {
+        private fun sessionFor(uri: Uri): Session? {
             val segments = uri.pathSegments
             val streamIndex = segments.indexOf("stream")
             val token = segments.getOrNull(streamIndex + 1)
-            return token?.let(sessions::get)?.file?.fileId ?: throw IOException("Unknown stream session")
+            return token?.let(sessions::get)
         }
+
+        private fun resolveFileId(uri: Uri): String =
+            sessionFor(uri)?.takeIf { isSessionActive(uri) }?.file?.fileId
+                ?: throw IOException("Unknown stream session")
+
+        private fun isSessionActive(uri: Uri): Boolean =
+            sessionFor(uri)?.let { session ->
+                !session.closed.get() && System.currentTimeMillis() < session.expiresAtMillis
+            } == true
 
         private suspend fun startServer() {
             if (server != null) return
@@ -142,8 +169,9 @@ public class LoopbackStreamManager
             val token = call.parameters["token"] ?: return call.respond(HttpStatusCode.NotFound)
             val session = sessions[token] ?: return call.respond(HttpStatusCode.NotFound)
             if (!constantTimeEquals(token, session.token)) return call.respond(HttpStatusCode.NotFound)
-            if (System.currentTimeMillis() >= session.expiresAtMillis) {
-                sessions.remove(token)
+            if (session.closed.get() || System.currentTimeMillis() >= session.expiresAtMillis) {
+                session.closed.set(true)
+                sessions.remove(token, session)
                 publish()
                 return call.respond(HttpStatusCode.NotFound)
             }
@@ -170,6 +198,10 @@ public class LoopbackStreamManager
                         call.respondOutputStream(ContentType.parse(session.file.mimeType), status, length) {
                             var position = start
                             while (position <= end) {
+                                if (session.closed.get() || System.currentTimeMillis() >= session.expiresAtMillis) {
+                                    session.closed.set(true)
+                                    throw IOException("Stream session closed")
+                                }
                                 val amount = minOf(READ_CHUNK.toLong(), end - position + 1L).toInt()
                                 val bytes = source.readAt(session.file.fileId, position, amount)
                                 if (bytes.isEmpty()) break
@@ -217,12 +249,14 @@ public class LoopbackStreamManager
             val expiresAtMillis: Long,
             val bytesSent: AtomicLong,
             val clients: AtomicLong,
+            val closed: AtomicBoolean,
         )
 
         private companion object {
             const val LOOPBACK = "127.0.0.1"
             const val READ_CHUNK = 256 * 1024
             const val MAX_CONCURRENT_CLIENTS = 4
+            const val MAX_SESSIONS = 32
             const val SESSION_TTL_MS = 30L * 60L * 1000L
         }
     }
@@ -231,6 +265,7 @@ public class LoopbackStreamManager
 private class DirectMediaDataSource(
     private val source: PartRangeSource,
     private val resolveFileId: (Uri) -> String,
+    private val isSessionActive: (Uri) -> Boolean,
 ) : BaseDataSource(true) {
     private var uri: Uri? = null
     private var fileId: String = ""
@@ -242,6 +277,7 @@ private class DirectMediaDataSource(
         transferInitializing(dataSpec)
         uri = dataSpec.uri
         check(Looper.myLooper() != Looper.getMainLooper()) { "Media3 DataSource must run off the main thread" }
+        if (!isSessionActive(dataSpec.uri)) throw IOException("Stream session is closed")
         fileId = resolveFileId(dataSpec.uri)
         position = dataSpec.position
         val total = runBlocking(Dispatchers.IO) { source.size(fileId) }
@@ -258,6 +294,7 @@ private class DirectMediaDataSource(
         length: Int,
     ): Int {
         check(Looper.myLooper() != Looper.getMainLooper()) { "Media3 DataSource must run off the main thread" }
+        if (uri?.let(isSessionActive) != true) throw IOException("Stream session is closed")
         if (length == 0) return 0
         if (remaining == 0L) return C.RESULT_END_OF_INPUT
         val count = minOf(length.toLong(), remaining).toInt()

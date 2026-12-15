@@ -1,5 +1,7 @@
 package app.tgcloud.core.transfer.worker
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -35,6 +37,15 @@ public class TransferDrainWorker
         override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo()
 
         private fun foregroundInfo(): ForegroundInfo {
+            applicationContext
+                .getSystemService(NotificationManager::class.java)
+                .createNotificationChannel(
+                    NotificationChannel(
+                        TransferService.CHANNEL_ID,
+                        applicationContext.getString(R.string.transfer_notification_channel),
+                        NotificationManager.IMPORTANCE_LOW,
+                    ),
+                )
             val notification =
                 androidx.core.app.NotificationCompat
                     .Builder(applicationContext, TransferService.CHANNEL_ID)
