@@ -3,10 +3,7 @@ package app.tgcloud.feature.backup
 import androidx.compose.runtime.Immutable
 
 @Immutable
-public data class BackupSnapshot(
-    public val lastBackupDescription: String?,
-    public val isLocalPreview: Boolean,
-)
+public data class BackupSnapshot(public val lastBackupDescription: String?, public val isLocalPreview: Boolean)
 
 public fun interface BackupRepository {
     public suspend fun getSnapshot(): BackupSnapshot

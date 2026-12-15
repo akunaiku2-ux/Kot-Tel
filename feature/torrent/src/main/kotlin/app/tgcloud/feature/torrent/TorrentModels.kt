@@ -11,10 +11,7 @@ public data class TorrentTaskSummary(
 )
 
 @Immutable
-public data class TorrentSnapshot(
-    public val tasks: List<TorrentTaskSummary>,
-    public val isLocalPreview: Boolean,
-)
+public data class TorrentSnapshot(public val tasks: List<TorrentTaskSummary>, public val isLocalPreview: Boolean)
 
 public fun interface TorrentRepository {
     public suspend fun getSnapshot(): TorrentSnapshot
