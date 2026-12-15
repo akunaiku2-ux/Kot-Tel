@@ -70,6 +70,28 @@ public class OkHttpLinkFetcherTest {
     }
 
     @Test
+    public fun discardsSinkWhenBeginFails() = runBlocking {
+        val server = MockWebServer()
+        server.enqueue(MockResponse().setBody("payload"))
+        server.start()
+        try {
+            val sink = RecordingSink(beginFailure = IOException("sink initialization failed"))
+            val failure = captureIoFailure {
+                OkHttpLinkFetcher(OkHttpClient()).fetch(
+                    LinkRequest(server.url("/begin").toString(), "folder"),
+                    sink,
+                )
+            }
+
+            assertEquals("sink initialization failed", failure.message)
+            assertEquals("begin", sink.fileName)
+            assertTrue(sink.discarded)
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test
     public fun enforcesLimitWhenChunkedLengthIsUnknown() = runBlocking {
         val server = MockWebServer()
         server.enqueue(MockResponse().setChunkedBody(Buffer().writeUtf8("abcdef"), 2))
@@ -177,6 +199,7 @@ public class OkHttpLinkFetcherTest {
 
     private class RecordingSink(
         private val cancelOnAppend: Boolean = false,
+        private val beginFailure: IOException? = null,
         private val completionFailure: IOException? = null,
         private val discardFailure: IOException? = null,
     ) : FetchSink {
@@ -190,6 +213,7 @@ public class OkHttpLinkFetcherTest {
         override suspend fun begin(fileName: String, contentType: String?, declaredLength: Long?) {
             this.fileName = fileName
             this.declaredLength = declaredLength
+            beginFailure?.let { throw it }
         }
 
         override suspend fun append(offset: Long, bytes: ByteArray, length: Int) {
