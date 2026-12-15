@@ -41,7 +41,10 @@ public class BackupScanWorker
             var unchanged = 0
             var totalBytes = 0L
             return try {
-                val scanned = withContext(Dispatchers.IO) { BackupTreeScanner(applicationContext).scan(rule.sourceUri) }
+                val scanned =
+                    withContext(Dispatchers.IO) {
+                        BackupTreeScanner(applicationContext).scan(rule.sourceUri, rule.includeGlobs, rule.excludeGlobs)
+                    }
                 val priorEntries = dao.entries(ruleId).associateBy { it.relativePath }
                 var changed = 0
                 var added = 0

@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
+import app.tgcloud.core.backup.algorithm.BackupPlanner
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.security.MessageDigest
@@ -22,7 +23,11 @@ internal data class ScannedBackupFile(
 internal class BackupTreeScanner(
     private val context: Context,
 ) {
-    suspend fun scan(treeUriValue: String): List<ScannedBackupFile> {
+    suspend fun scan(
+        treeUriValue: String,
+        includeGlobs: List<String>,
+        excludeGlobs: List<String>,
+    ): List<ScannedBackupFile> {
         val treeUri = Uri.parse(treeUriValue)
         require(DocumentsContract.isTreeUri(treeUri)) { "Backup source must be a SAF tree URI" }
         val rootId = DocumentsContract.getTreeDocumentId(treeUri)
@@ -48,8 +53,10 @@ internal class BackupTreeScanner(
                         val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, id)
                         val size = cursor.long(DocumentsContract.Document.COLUMN_SIZE).coerceAtLeast(0L)
                         val modified = cursor.long(DocumentsContract.Document.COLUMN_LAST_MODIFIED).coerceAtLeast(0L)
-                        val digest = hash(uri)
-                        result += ScannedBackupFile(path, uri.toString(), mime, size, modified, digest)
+                        if (BackupPlanner.isIncluded(path, includeGlobs, excludeGlobs)) {
+                            val digest = hash(uri)
+                            result += ScannedBackupFile(path, uri.toString(), mime, size, modified, digest)
+                        }
                     }
                 }
             }
