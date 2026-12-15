@@ -7,10 +7,12 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import app.tgcloud.drive.data.drive.DriveRepository
 import app.tgcloud.drive.data.drive.EmptyDriveRepository
+import app.tgcloud.drive.data.filedetail.LocalDemoFileDetailRepository
 import app.tgcloud.drive.data.settings.AppSettingsRepository
 import app.tgcloud.drive.data.settings.DataStoreAppSettingsRepository
 import app.tgcloud.drive.integration.telegram.LocalFakeTelegramClientProvider
 import app.tgcloud.drive.integration.telegram.TelegramClientProvider
+import app.tgcloud.feature.filedetail.FileDetailRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -36,6 +38,10 @@ internal object AppModule {
     @Provides
     @Singleton
     fun provideDriveRepository(): DriveRepository = EmptyDriveRepository()
+
+    @Provides
+    @Singleton
+    fun provideFileDetailRepository(): FileDetailRepository = LocalDemoFileDetailRepository
 
     @Provides
     @Singleton

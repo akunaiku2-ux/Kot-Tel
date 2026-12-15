@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
+import app.tgcloud.drive.data.drive.DriveFileUi
 import app.tgcloud.drive.data.settings.AppSettings
 import app.tgcloud.drive.data.settings.ThemeMode
 import app.tgcloud.drive.features.accounts.AccountsScreen
@@ -16,6 +17,7 @@ import app.tgcloud.drive.features.onboarding.OnboardingScreen
 import app.tgcloud.drive.features.onboarding.OnboardingUiState
 import app.tgcloud.drive.features.settings.SettingsScreen
 import app.tgcloud.drive.integration.telegram.TelegramAuthState
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -58,6 +60,8 @@ internal class AppScreensUiTest {
                     state = DriveUiState(isLoading = false),
                     onQueryChange = {},
                     onOpenAccounts = { openedAccounts = true },
+                    onOpenFile = {},
+                    onOpenExampleFile = {},
                 )
             }
         }
@@ -65,6 +69,47 @@ internal class AppScreensUiTest {
         composeRule.onNodeWithText("No files yet").assertIsDisplayed()
         composeRule.onNodeWithText("Open accounts").assertIsDisplayed().performClick()
         composeRule.runOnIdle { assertTrue(openedAccounts) }
+    }
+
+    @Test
+    fun emptyDriveCanOpenTheClearlyLabeledLocalFilePreview() {
+        var openedExample = false
+        composeRule.setContent {
+            TgCloudTheme {
+                DriveScreen(
+                    state = DriveUiState(isLoading = false),
+                    onQueryChange = {},
+                    onOpenAccounts = {},
+                    onOpenFile = {},
+                    onOpenExampleFile = { openedExample = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Open sample file details").assertIsDisplayed().performClick()
+        composeRule.runOnIdle { assertTrue(openedExample) }
+    }
+
+    @Test
+    fun selectingADriveFileEmitsItsStableId() {
+        var openedFileId = ""
+        composeRule.setContent {
+            TgCloudTheme {
+                DriveScreen(
+                    state = DriveUiState(
+                        isLoading = false,
+                        files = listOf(DriveFileUi(id = "file-123", name = "Notes.txt", detail = "Text file")),
+                    ),
+                    onQueryChange = {},
+                    onOpenAccounts = {},
+                    onOpenFile = { openedFileId = it },
+                    onOpenExampleFile = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Notes.txt").performClick()
+        composeRule.runOnIdle { assertEquals("file-123", openedFileId) }
     }
 
     @Test

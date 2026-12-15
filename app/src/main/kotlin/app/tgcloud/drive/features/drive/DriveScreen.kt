@@ -3,6 +3,7 @@
 package app.tgcloud.drive.features.drive
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,12 +24,14 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.tgcloud.core.designsystem.component.TgCloudEmptyState
 import app.tgcloud.core.designsystem.component.TgCloudMessageTone
@@ -41,7 +44,13 @@ import app.tgcloud.drive.data.drive.DriveFileUi
 import coil3.compose.AsyncImage
 
 @Composable
-internal fun DriveScreen(state: DriveUiState, onQueryChange: (String) -> Unit, onOpenAccounts: () -> Unit) {
+internal fun DriveScreen(
+    state: DriveUiState,
+    onQueryChange: (String) -> Unit,
+    onOpenAccounts: () -> Unit,
+    onOpenFile: (String) -> Unit,
+    onOpenExampleFile: () -> Unit,
+) {
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -79,23 +88,31 @@ internal fun DriveScreen(state: DriveUiState, onQueryChange: (String) -> Unit, o
 
                 state.hasError -> DriveErrorState()
 
-                state.files.isEmpty() -> EmptyDriveState(state.query, onOpenAccounts)
+                state.files.isEmpty() -> EmptyDriveState(state.query, onOpenAccounts, onOpenExampleFile)
 
-                else -> DriveFileList(state.files)
+                else -> DriveFileList(state.files, onOpenFile)
             }
         }
     }
 }
 
 @Composable
-private fun EmptyDriveState(query: String, onOpenAccounts: () -> Unit) {
+private fun EmptyDriveState(query: String, onOpenAccounts: () -> Unit, onOpenExampleFile: () -> Unit) {
     if (query.isBlank()) {
         TgCloudEmptyState(
             title = stringResource(R.string.drive_empty_title),
             description = stringResource(R.string.drive_empty_description),
             action = {
-                Button(onClick = onOpenAccounts) {
-                    Text(text = stringResource(R.string.drive_open_accounts))
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(TgCloudSpacing.xSmall),
+                ) {
+                    Button(onClick = onOpenAccounts) {
+                        Text(text = stringResource(R.string.drive_open_accounts))
+                    }
+                    TextButton(onClick = onOpenExampleFile) {
+                        Text(text = stringResource(R.string.drive_preview_details))
+                    }
                 }
             },
         )
@@ -118,20 +135,23 @@ private fun DriveErrorState() {
 }
 
 @Composable
-private fun DriveFileList(files: List<DriveFileUi>) {
+private fun DriveFileList(files: List<DriveFileUi>, onOpenFile: (String) -> Unit) {
     LazyColumn(
         modifier = Modifier
             .widthIn(max = 760.dp)
             .fillMaxSize(),
         contentPadding = PaddingValues(horizontal = TgCloudSpacing.large),
     ) {
-        items(items = files, key = DriveFileUi::id) { file -> DriveFileRow(file) }
+        items(items = files, key = DriveFileUi::id) { file ->
+            DriveFileRow(file) { onOpenFile(file.id) }
+        }
     }
 }
 
 @Composable
-private fun DriveFileRow(file: DriveFileUi) {
+private fun DriveFileRow(file: DriveFileUi, onClick: () -> Unit) {
     ListItem(
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
         headlineContent = { Text(file.name) },
         supportingContent = { Text(file.detail) },
         leadingContent = { FileThumbnail(file) },

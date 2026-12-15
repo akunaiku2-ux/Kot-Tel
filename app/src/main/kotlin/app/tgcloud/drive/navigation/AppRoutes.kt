@@ -12,4 +12,7 @@ internal data object DriveRoute
 internal data object AccountsRoute
 
 @Serializable
+internal data class FileDetailRoute(val fileId: String)
+
+@Serializable
 internal data object SettingsRoute

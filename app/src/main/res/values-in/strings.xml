@@ -52,6 +52,7 @@
     <string name="drive_empty_title">Belum ada berkas</string>
     <string name="drive_empty_description">Hubungkan akun Telegram untuk menelusuri berkas. Katalog berkas belum terhubung dalam build ini.</string>
     <string name="drive_open_accounts">Buka akun</string>
+    <string name="drive_preview_details">Buka detail berkas contoh</string>
     <string name="drive_no_matches_title">Tidak ada berkas yang cocok</string>
     <string name="drive_no_matches_description">Coba istilah pencarian lain atau hapus teks pencarian.</string>
     <string name="drive_error_title">Drive tidak tersedia</string>

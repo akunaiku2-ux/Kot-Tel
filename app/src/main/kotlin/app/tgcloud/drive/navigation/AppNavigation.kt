@@ -19,6 +19,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -35,7 +36,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import app.tgcloud.drive.R
+import app.tgcloud.drive.data.filedetail.LOCAL_PREVIEW_FILE_ID
 import app.tgcloud.drive.data.settings.AppSettings
 import app.tgcloud.drive.data.settings.ThemeMode
 import app.tgcloud.drive.features.accounts.AccountsScreen
@@ -45,6 +48,9 @@ import app.tgcloud.drive.features.drive.DriveViewModel
 import app.tgcloud.drive.features.onboarding.OnboardingScreen
 import app.tgcloud.drive.features.onboarding.OnboardingViewModel
 import app.tgcloud.drive.features.settings.SettingsScreen
+import app.tgcloud.feature.filedetail.FileDetailActions
+import app.tgcloud.feature.filedetail.FileDetailScreen
+import app.tgcloud.feature.filedetail.FileDetailViewModel
 
 @Composable
 internal fun AppNavigationHost(
@@ -132,6 +138,25 @@ private fun NavGraphBuilder.appDestinations(
             state = state,
             onQueryChange = viewModel::updateQuery,
             onOpenAccounts = { navController.navigateToTopLevel(AccountsRoute) },
+            onOpenFile = { fileId -> navController.navigate(FileDetailRoute(fileId)) },
+            onOpenExampleFile = { navController.navigate(FileDetailRoute(LOCAL_PREVIEW_FILE_ID)) },
+        )
+    }
+    composable<FileDetailRoute> { backStackEntry ->
+        val route = backStackEntry.toRoute<FileDetailRoute>()
+        val viewModel: FileDetailViewModel = hiltViewModel()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+        LaunchedEffect(route.fileId) { viewModel.load(route.fileId) }
+        FileDetailScreen(
+            state = state,
+            actions = FileDetailActions(
+                onBack = { navController.popBackStack() },
+                onRetry = viewModel::retry,
+                onDownload = {},
+                onShare = {},
+                onPlay = {},
+                onDelete = {},
+            ),
         )
     }
     composable<AccountsRoute> {
@@ -190,7 +215,8 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
         route = DriveRoute,
         label = stringResource(R.string.nav_drive),
         icon = Icons.Filled.Home,
-        selected = currentDestination?.hasRoute<DriveRoute>() == true,
+        selected = currentDestination?.hasRoute<DriveRoute>() == true ||
+            currentDestination?.hasRoute<FileDetailRoute>() == true,
     ),
     TopLevelDestination(
         route = AccountsRoute,

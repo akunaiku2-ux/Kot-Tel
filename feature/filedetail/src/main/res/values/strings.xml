@@ -1,0 +1,21 @@
+<resources>
+    <string name="file_detail_title">File details</string>
+    <string name="file_detail_back">Back to Drive</string>
+    <string name="file_detail_loading">Loading file details</string>
+    <string name="file_detail_missing_title">File unavailable</string>
+    <string name="file_detail_missing_description">This item is no longer in the catalog. Return to Drive to browse another file.</string>
+    <string name="file_detail_error_title">Details could not be loaded</string>
+    <string name="file_detail_error_description">The file source could not be read. Try again.</string>
+    <string name="file_detail_retry">Try again</string>
+    <string name="file_detail_type_label">Type</string>
+    <string name="file_detail_size_label">Size</string>
+    <string name="file_detail_modified_label">Modified</string>
+    <string name="file_detail_location_label">Location</string>
+    <string name="file_detail_version_label">Version</string>
+    <string name="file_detail_preview_title">Local preview only</string>
+    <string name="file_detail_preview_message">This is sample data stored in the app. Download, share, playback, and delete actions stay unavailable until their services are connected.</string>
+    <string name="file_detail_download">Download</string>
+    <string name="file_detail_share">Share</string>
+    <string name="file_detail_play">Play</string>
+    <string name="file_detail_delete">Delete</string>
+</resources>

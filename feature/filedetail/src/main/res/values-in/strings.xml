@@ -1,0 +1,21 @@
+<resources>
+    <string name="file_detail_title">Detail berkas</string>
+    <string name="file_detail_back">Kembali ke Drive</string>
+    <string name="file_detail_loading">Memuat detail berkas</string>
+    <string name="file_detail_missing_title">Berkas tidak tersedia</string>
+    <string name="file_detail_missing_description">Item ini tidak lagi ada di katalog. Kembali ke Drive untuk menelusuri berkas lain.</string>
+    <string name="file_detail_error_title">Detail tidak dapat dimuat</string>
+    <string name="file_detail_error_description">Sumber berkas tidak dapat dibaca. Coba lagi.</string>
+    <string name="file_detail_retry">Coba lagi</string>
+    <string name="file_detail_type_label">Jenis</string>
+    <string name="file_detail_size_label">Ukuran</string>
+    <string name="file_detail_modified_label">Diubah</string>
+    <string name="file_detail_location_label">Lokasi</string>
+    <string name="file_detail_version_label">Versi</string>
+    <string name="file_detail_preview_title">Pratinjau lokal saja</string>
+    <string name="file_detail_preview_message">Ini adalah data contoh yang tersimpan di aplikasi. Aksi unduh, berbagi, pemutaran, dan hapus tidak tersedia sampai layanannya terhubung.</string>
+    <string name="file_detail_download">Unduh</string>
+    <string name="file_detail_share">Bagikan</string>
+    <string name="file_detail_play">Putar</string>
+    <string name="file_detail_delete">Hapus</string>
+</resources>
