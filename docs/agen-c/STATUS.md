@@ -9,7 +9,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Bootstrap PR #1 merged squash pada 2026-12-15; merge commit `63f70d0da027c762eb62c249cb63d3747ff929a4`; tag `bootstrap-ready` berhasil didorong ke commit tersebut.
 - Issue koordinasi: Agen A #2, Agen B #3.
 - Progress bootstrap: 17 `:core:*`, 12 `:feature:*`, app/benchmark placeholders; convention build-logic Android/Compose/Hilt/KSP; katalog bertanda A/B; skrip/CI/docs.
-- C5 kini mengubah wrapper ke Gradle 9.9.4, parallel hanya di CI, dan docs-only path ignore dalam PR lanjutan.
+- C5 PR #4: Gradle wrapper 9.9.4, parallel CI worker2, docs-only path ignore. CI run `49480796657` hijau 3m00s vs baseline 3m13s; siap merge setelah update catatan hasil.
 
 ## Bukti / hambatan
 

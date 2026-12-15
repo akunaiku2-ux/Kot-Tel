@@ -29,9 +29,9 @@
 ## 2026-12-15 — C5 CI parallelism dan wrapper
 - **Konteks:** baseline CI penuh sukses 3m13s; workflow Android Kotlin hanya memakai Gradle.
 - **Opsi:** simpan Gradle 9.6 / no parallel vs Gradle 9.9.4 + parallel CI (worker tetap dua).
-- **Data:** detekt alpha.8 merekomendasikan Gradle 9.9.4; setup-gradle menandai 9.6.0 outdated. Runner GitHub 2-core class expected; hasil waktu upgrade diukur dari run C5.
-- **Keputusan:** upgrade wrapper dengan checksum, jalankan `--parallel` hanya CI; tetap serial lokal. Abaikan docs-only workflow dengan paths-ignore; path source/build/workflow tetap menguji.
-- **Membalikkan:** revert wrapper/flag/path filter bila Gradle CI gagal, p95 memperburuk waktu, atau required check tidak terlaksana pada perubahan relevan.
+- **Data:** detekt alpha.8 merekomendasikan Gradle 9.9.4; setup-gradle menandai 9.6.0 outdated. C5 CI run `49480796657` lulus dalam 3m00s, dibanding bootstrap `49480039773` 3m13s (satu observasi per kondisi; belum benchmark statistik).
+- **Keputusan:** upgrade wrapper dengan checksum, jalankan `--parallel` hanya CI; tetap serial lokal. Abaikan docs-only workflow dengan paths-ignore; path source/build/workflow tetap menguji. Pertahankan berdasarkan CI pass dan waktu yang tidak regresi; validasi skip docs-only pada PR dokumentasi mendatang.
+- **Membalikkan:** revert wrapper/flag/path filter bila run berulang menunjukkan regressi waktu/contention, Gradle CI gagal, atau required check tidak terlaksana pada perubahan relevan.
 
 ## 2026-12-15 — Branch dan workflow
 - **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.

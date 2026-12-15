@@ -19,4 +19,10 @@ Tanggal audit: 2026-12-15 UTC. Branch PR Agen C mengikuti `arena/e69cb84d-kot-te
 
 ## Verifikasi optimasi
 
-Hasil terhadap perubahan ini dicatat setelah workflow selesai. Kecepatan relatif dinilai dari `gh run view <id> --json jobs` / elapsed job; satu baseline dan satu run bukan benchmark statistik. Bila `--parallel` memperlambat atau menyebabkan contention, lepaskan flag pada CI dan catat hasil. Pastikan docs-only memang skipped dan perubahan `build.gradle.kts` tetap menjalankan required check.
+- [HASIL-EKSPERIMEN] C5 PR #4 run `49480796657` lulus: Gradle 9.9.4 wrapper, `--parallel`, debug assemble, test/lint, detekt+ktlint wrapper, ABI/zipalign dan APK artifact. Job 3m00s.
+- Perbandingan bootstrap run `49480039773` 3m13s → `49480796657` 3m00s: 13 detik (sekitar 6.7%) lebih cepat. Hanya satu run per kondisi; tidak cukup untuk menganggapnya median/benchmark statistik. Hasil ini tidak menunjukkan regressi, flag `--parallel` dipertahankan dengan max workers 2.
+- Gradle 9.9.4 menghilangkan notice `Gradle 9.6.0 is out of date` yang terlihat di CI baseline.
+- Workflow CI pada PR ini sendiri mengubah `.github/workflows/ci.yml`, sehingga run terpicu dan memastikan perubahan workflow/build tetap dicek.
+- `paths-ignore` docs-only mengikuti konfigurasi GitHub; belum dilakukan uji commit docs-only terpisah agar tidak membuat PR kosong/required-check ambigu. Keputusan: review ulang ketika PR dokumentasi saja berikutnya, dan jangan jadikan status Android sebagai mandatory check untuk path yang sengaja di-ignore tanpa kebijakan repo.
+
+Kecepatan relatif dinilai dari elapsed job; bila run berulang kelak menunjukkan regresi atau contention, lepaskan flag `--parallel` dan catat hasil.
