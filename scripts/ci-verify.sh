@@ -7,6 +7,7 @@ for module in transfer stream torrent fetch backup cache; do
   module_tasks+=(":core:$module:assembleDebug" ":core:$module:testDebugUnitTest")
 done
 python3 scripts/test_report_detekt.py || exit $?
+scripts/test_release_preflight.sh || exit $?
 # CI gets a larger metaspace ceiling; the desktop default remains conservative.
 gradle_jvmargs="${CI_GRADLE_JVMARGS:--Xmx2g -XX:MaxMetaspaceSize=1280m -Dfile.encoding=UTF-8}"
 gradle_common_args=(

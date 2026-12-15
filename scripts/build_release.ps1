@@ -5,7 +5,13 @@ Set-Location $Root
 $Sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { $env:ANDROID_SDK_ROOT }
 if (-not $Sdk) { throw 'Set ANDROID_HOME or ANDROID_SDK_ROOT.' }
 foreach ($Name in @('ANDROID_KEYSTORE_PATH', 'KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD')) {
-    if (-not (Get-Item "Env:$Name" -ErrorAction SilentlyContinue)) { throw "Set $Name in the environment." }
+    if ([string]::IsNullOrEmpty([Environment]::GetEnvironmentVariable($Name))) {
+        throw "Set $Name in the environment."
+    }
+}
+$KeystorePath = [Environment]::GetEnvironmentVariable('ANDROID_KEYSTORE_PATH')
+if (-not (Test-Path -LiteralPath $KeystorePath -PathType Leaf)) {
+    throw "Release keystore not found: $KeystorePath"
 }
 
 & "$Root\gradlew.bat" --no-daemon :app:assembleRelease
@@ -20,7 +26,7 @@ $Aligned = Join-Path $env:TEMP 'tg-cloud-aligned.apk'
 $Output = Join-Path $OutDir 'telegram-cloud-drive-arm64-v8a-release.apk'
 & "$($BuildTools.FullName)\zipalign.exe" -P 16 -f 4 $Source.FullName $Aligned
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed.' }
-& "$($BuildTools.FullName)\apksigner.bat" sign --ks $env:ANDROID_KEYSTORE_PATH `
+& "$($BuildTools.FullName)\apksigner.bat" sign --ks $KeystorePath `
     --ks-pass "env:KEYSTORE_PASSWORD" --ks-key-alias $env:KEY_ALIAS `
     --key-pass "env:KEY_PASSWORD" --out $Output $Aligned
 if ($LASTEXITCODE -ne 0) { throw 'apksigner sign failed.' }
