@@ -27,10 +27,7 @@ public data class ChunkContext(
 }
 
 /** Encoded stored bytes paired with their validated plain/stored layout. */
-public data class EncryptedChunk(
-    public val layout: ChunkLayout,
-    public val storedBytes: RandomAccessByteSource,
-) {
+public data class EncryptedChunk(public val layout: ChunkLayout, public val storedBytes: RandomAccessByteSource) {
     init {
         require(storedBytes.sizeBytes == layout.identity.storedSizeBytes) {
             "Stored source length must match the part's stored size."
@@ -44,7 +41,7 @@ public interface FileKeyStore {
 
     public suspend fun get(fileId: FileId): FileKeyReference?
 
-    public suspend fun delete(fileId: FileId): Unit: Unit
+    public suspend fun delete(fileId: FileId): Unit
 }
 
 /**
