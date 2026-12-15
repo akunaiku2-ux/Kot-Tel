@@ -1,6 +1,11 @@
 package app.tgcloud.core.cache.algorithm
 
-public data class CacheEntry(val key: String, val sizeBytes: Long, val lastAccessMillis: Long, val activeReaders: Int = 0)
+public data class CacheEntry(
+    val key: String,
+    val sizeBytes: Long,
+    val lastAccessMillis: Long,
+    val activeReaders: Int = 0,
+)
 
 public data class EvictionPlan(val removedKeys: List<String>, val remainingBytes: Long)
 

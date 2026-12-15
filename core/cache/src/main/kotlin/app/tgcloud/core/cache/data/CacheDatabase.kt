@@ -26,10 +26,7 @@ public interface CacheDao {
     public suspend fun put(entry: CacheEntity)
 
     @Query("UPDATE cache_entries SET lastAccessMillis = :now WHERE `key` = :key")
-    public suspend fun touch(
-        key: String,
-        now: Long,
-    )
+    public suspend fun touch(key: String, now: Long)
 
     @Query("DELETE FROM cache_entries WHERE `key` = :key")
     public suspend fun delete(key: String): Int
@@ -45,9 +42,7 @@ public abstract class CacheDatabase : RoomDatabase() {
 }
 
 public class CacheConverters {
-    @TypeConverter public fun decode(value: String): app.tgcloud.core.cache.api.CacheKind =
-        app.tgcloud.core.cache.api.CacheKind
-            .valueOf(value)
+    @TypeConverter public fun decode(value: String): CacheKind = CacheKind.valueOf(value)
 
     @TypeConverter public fun encode(value: app.tgcloud.core.cache.api.CacheKind): String = value.name
 }

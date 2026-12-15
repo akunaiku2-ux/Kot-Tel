@@ -42,10 +42,7 @@ public interface BackupController {
 
     public fun observeHistory(): Flow<List<BackupRun>>
 
-    public suspend fun restore(
-        runId: String,
-        targetUri: String?,
-    ): String
+    public suspend fun restore(runId: String, targetUri: String?): String
 }
 
 public interface BackupClock {
