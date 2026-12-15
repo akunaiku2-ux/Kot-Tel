@@ -6,18 +6,18 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 |---:|---|---|---|
 | 1 | B-F0 orientasi, clone lima referensi, STATUS/BACKLOG | selesai | `.refs/` (di-ignore), `rea/COVERAGE.md` |
 | 2 | B-F1 REA bagian B + COVERAGE + SYNTHESIS-B + FOR-C | selesai (B-G1) | `rea/`; lisensi copyleft/tidak jelas → clean-room |
-| 3 | Riset pustaka & platform (Media3, Ktor, Room, WorkManager, FGS, OkHttp, jlibtorrent) | selesai | `DECISION_LOG.md`; issue #11 mengoordinasikan pins WorkManager/Hilt shared catalog dengan C |
+| 3 | Riset pustaka & platform (Media3, Ktor, Room, WorkManager, FGS, OkHttp, jlibtorrent) | selesai | `DECISION_LOG.md`; PR C #6 telah menyelaraskan common pins WorkManager 2.12.0/Hilt Work 1.4.0 dengan CI head sebelumnya lulus; alias B tetap menunggu merge PR C |
 | 4 | Draf kontrak B untuk C + permintaan kontrak A | selesai | `CONTRACTS.md`; issue #7/#8 |
 | 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
 | 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
 | 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
-| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI #10 merah di `:core:backup:detekt` (233 issues); C PR #6 mencakup build/test + Hilt app + report Detekt, run `49492496376` lulus tetapi belum merge |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; CI #10 terakhir (49494284867) merah di `:core:backup:detekt` (240 issues) sebelum assemble; C PR #6 menambah build/test + Hilt app + report Detekt, CI head sebelumnya lulus tetapi PR belum merge |
 | 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
 | 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
-| 12 | `:core:backup` SAF scan + scheduling/restore | jalan | pemindaian lokal; remote versioning dan konfirmasi transfer belum tuntas |
+| 12 | `:core:backup` SAF scan + scheduling/restore | jalan | scan menerapkan glob sebelum hashing, mempertahankan entri yang ada namun dikecualikan, dan hanya merekonsiliasi setelah query tree lengkap; remote versioning dan konfirmasi transfer belum tuntas |
 | 13 | `:core:torrent` pipeline + service tanpa native `.so` | jalan terbatas | mendeklarasikan `UNSUPPORTED_ENGINE`; tidak melakukan BitTorrent |
-| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | menunggu kontrak A dan API range |
+| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A diajukan PR #9 tetapi belum merge dan CI terakhir gagal; API di `main` belum berubah |
 | 15 | Dukungan UI C/API untuk transfer/player/backup/cache | sebagian | kontrak API tersedia; UI tidak diintegrasikan |
 | 16 | Crash/reboot/network/low-memory/device tests | terblokir | butuh CI/perangkat arm64; tidak dieksekusi |
 | 17 | Ukuran APK/RAM/CPU/baterai/LeakCanary | terblokir | butuh release build + perangkat |

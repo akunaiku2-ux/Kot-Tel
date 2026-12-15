@@ -34,7 +34,7 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 | JUnit | 4.13.2 | [DARI-DOKUMENTASI] rilis stabil junit-team/junit4 |
 | Coil | 3.7.0 (2026-12-08) | [DARI-DOKUMENTASI] TIDAK dipakai: thumbnail memakai `android.media.ThumbnailUtils` platform untuk menghindari dependensi UI |
 
-- **Koordinasi version catalog:** PR C #6 menambahkan shared WorkManager 2.10.5 + AndroidX Hilt Work 1.2.0; B memakai 2.12.0 + 1.4.0 dari riset versi terbaru. Issue #11 meminta C menyelaraskan versi shared; alias B diprefix `agen-b-` agar tidak bertabrakan saat cherry-pick/merge katalog.
+- **Koordinasi version catalog:** PR C #6 menyelaraskan common WorkManager 2.12.0 + AndroidX Hilt Work 1.4.0; head PR yang lulus CI `49496791865` belum merge. Alias B tetap bernamespace `agen-b-` dan nilainya sama untuk menghindari konflik TOML dengan basis saat ini; setelah pin C masuk `main`, B akan mengonsumsi alias common tanpa mengubah bagian C.
 
 ## 5. FGS `dataSync` + WorkManager sebagai pelanjut
 - **Data:** [DARI-DOKUMENTASI] developer.android.com/develop/background-work/services/fgs/timeout: Android 15+ membatasi `dataSync` **6 jam per 24 jam**, memanggil `Service.onTimeout(int,int)`, dan melempar `ForegroundServiceStartNotAllowedException` bila kuota habis. BOOT_COMPLETED tidak boleh memulai FGS `dataSync`. Android 16 memberi kuota pada job yang dimulai dari FGS. [DARI-DOKUMENTASI] Android 14 mewajibkan `android:foregroundServiceType` + `FOREGROUND_SERVICE_DATA_SYNC`.
@@ -51,6 +51,13 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Keputusan:** definisikan *ports* di tiap modul B (`TransferGateway`, `PartRangeSource`, `DrivePort`, `TimeSource` lokal) dan fake di `internal/fake`, sesuai U3. Kirim `contract-request` ke A untuk `downloadRange`, `PartSource`, `rangeToParts`, ledger idempotensi, status cooling, pembersihan cache TDLib.
 - **Membalikkan:** setelah v0 A masuk main, tulis adaptor tipis, hapus fake, jalankan ulang tes.
 
-## 8. Izin sistem
+## 8. Rekonsiliasi backup menghitung semua path sumber terpisah dari glob
+- **Konteks:** scanner backup semula mengembalikan hanya file yang lolos include/exclude, lalu worker memakai daftar itu untuk menghapus entri lama yang tidak terlihat. File yang dikecualikan tetapi masih ada dapat keliru dianggap hilang; source kosong juga tidak pernah menghapus entry karena worker melewati daftar kosong. Query SAF null yang diperlakukan seperti folder kosong berisiko menghapus indeks dari scan parsial.
+- **Opsi:** (a) pertahankan daftar filtered dan guard non-empty; (b) catat seluruh path file sumber, hash hanya yang lolos glob, gagalkan scan bila provider tidak memberi cursor/metadata wajib, lalu hapus entry lama per-path setelah seluruh scan dan enqueue berhasil.
+- **Data:** pemeriksaan kode lokal pada `BackupTreeScanner`/`BackupScanWorker` menunjukkan `seen` sebelumnya bersumber dari hasil filtered; `deleteNotSeen` menerima daftar bind variabel SQLite dan tidak aman untuk daftar sangat besar. Harness algoritma dapat memverifikasi beda set path, tetapi belum ada SAF provider/device test.
+- **Keputusan:** (b). `BackupTreeScanResult` membawa `files` terpilih dan `presentPaths` seluruh file; `BackupPlanner.missingPaths` menghasilkan path stale deterministik; DAO menghapus stale entry satu per satu. Ini mencegah limit bind besar dan mempertahankan file yang glob kecualikan namun masih ada.
+- **Membalikkan:** bila desain indeks memakai tombstone/scan ID transaksional, pindahkan rekonsiliasi ke satu operasi Room atomik setelah ada tes migrasi dan provider.
+
+## 9. Izin sistem
 - **Data:** [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive/android/src/main/AndroidManifest.xml:5-22` memakai `POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `MANAGE_EXTERNAL_STORAGE`. [TERVERIFIKASI-KODE] `.../permissions/AllFilesAccess.kt:9-20` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `package:` URI; `BatteryOptimization.kt:9-19` memakai `ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback ke layar pengaturan.
 - **Keputusan:** deklarasikan hanya izin yang dipakai modul B; `READ/WRITE_EXTERNAL_STORAGE` dibatasi `maxSdkVersion=28`/`32`, `MANAGE_EXTERNAL_STORAGE` opsional untuk restore ke path bebas. `SystemRequirements` mengekspos status + Intent + kunci string konsekuensi untuk C. Rincian: `PERMISSIONS.md`.

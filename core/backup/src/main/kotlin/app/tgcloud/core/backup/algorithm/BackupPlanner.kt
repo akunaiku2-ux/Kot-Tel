@@ -86,6 +86,15 @@ public object BackupPlanner {
         val included = includes.isEmpty() || includes.any { SimpleGlobMatcher.matches(path, it) }
         return included && excludes.none { SimpleGlobMatcher.matches(path, it) }
     }
+
+    /** Paths retained in the local backup index after a complete source scan. */
+    public fun missingPaths(
+        previousPaths: Collection<String>,
+        presentPaths: Collection<String>,
+    ): List<String> {
+        val present = presentPaths.toHashSet()
+        return previousPaths.filterNot(present::contains).distinct().sorted()
+    }
 }
 
 public data class VersionRecord(

@@ -19,6 +19,11 @@ internal data class ScannedBackupFile(
     val sha256: String,
 )
 
+internal data class BackupTreeScanResult(
+    val files: List<ScannedBackupFile>,
+    val presentPaths: List<String>,
+)
+
 /** SAF-backed recursive scanner. Hashes in bounded chunks and guards against provider cycles. */
 internal class BackupTreeScanner(
     private val context: Context,
@@ -27,32 +32,40 @@ internal class BackupTreeScanner(
         treeUriValue: String,
         includeGlobs: List<String>,
         excludeGlobs: List<String>,
-    ): List<ScannedBackupFile> {
+    ): BackupTreeScanResult {
         val treeUri = Uri.parse(treeUriValue)
         require(DocumentsContract.isTreeUri(treeUri)) { "Backup source must be a SAF tree URI" }
         val rootId = DocumentsContract.getTreeDocumentId(treeUri)
         val queue = ArrayDeque<Pair<String, String>>()
         val visited = HashSet<String>()
         val result = ArrayList<ScannedBackupFile>()
+        val presentPaths = ArrayList<String>()
         queue.add(rootId to "")
         while (queue.isNotEmpty()) {
             val (parentId, parentPath) = queue.removeFirst()
             if (!visited.add(parentId)) continue
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId)
-            context.contentResolver.query(children, PROJECTION, null, null, null)?.use { cursor ->
-                while (cursor.moveToNext()) {
-                    val id = cursor.string(DocumentsContract.Document.COLUMN_DOCUMENT_ID) ?: continue
+            val cursor =
+                context.contentResolver.query(children, PROJECTION, null, null, null)
+                    ?: error("Cannot query SAF directory")
+            cursor.use {
+                while (it.moveToNext()) {
+                    currentCoroutineContext().ensureActive()
+                    val id =
+                        it.string(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                            ?: error("SAF document has no identifier")
                     val name =
-                        cursor.string(DocumentsContract.Document.COLUMN_DISPLAY_NAME)?.takeIf(String::isNotBlank)
-                            ?: continue
-                    val mime = cursor.string(DocumentsContract.Document.COLUMN_MIME_TYPE) ?: "application/octet-stream"
+                        it.string(DocumentsContract.Document.COLUMN_DISPLAY_NAME)?.takeIf(String::isNotBlank)
+                            ?: error("SAF document has no display name")
+                    val mime = it.string(DocumentsContract.Document.COLUMN_MIME_TYPE) ?: "application/octet-stream"
                     val path = if (parentPath.isEmpty()) name else "$parentPath/$name"
                     if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
                         queue.add(id to path)
                     } else {
+                        presentPaths += path
                         val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, id)
-                        val size = cursor.long(DocumentsContract.Document.COLUMN_SIZE).coerceAtLeast(0L)
-                        val modified = cursor.long(DocumentsContract.Document.COLUMN_LAST_MODIFIED).coerceAtLeast(0L)
+                        val size = it.long(DocumentsContract.Document.COLUMN_SIZE).coerceAtLeast(0L)
+                        val modified = it.long(DocumentsContract.Document.COLUMN_LAST_MODIFIED).coerceAtLeast(0L)
                         if (BackupPlanner.isIncluded(path, includeGlobs, excludeGlobs)) {
                             val digest = hash(uri)
                             result += ScannedBackupFile(path, uri.toString(), mime, size, modified, digest)
@@ -61,7 +74,7 @@ internal class BackupTreeScanner(
                 }
             }
         }
-        return result
+        return BackupTreeScanResult(result, presentPaths)
     }
 
     private suspend fun hash(uri: Uri): String {

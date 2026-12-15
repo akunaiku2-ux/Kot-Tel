@@ -41,23 +41,21 @@ public class BackupScanWorker
             var unchanged = 0
             var totalBytes = 0L
             return try {
-                val scanned =
+                val scanResult =
                     withContext(Dispatchers.IO) {
-                        BackupTreeScanner(applicationContext).scan(rule.sourceUri, rule.includeGlobs, rule.excludeGlobs)
+                        BackupTreeScanner(applicationContext).scan(
+                            rule.sourceUri,
+                            rule.includeGlobs.decode(),
+                            rule.excludeGlobs.decode(),
+                        )
                     }
+                val scanned = scanResult.files
                 val priorEntries = dao.entries(ruleId).associateBy { it.relativePath }
                 var changed = 0
                 var added = 0
                 var deleted = 0
-                val seen = ArrayList<String>(scanned.size)
                 for (file in scanned) {
                     coroutineContext.ensureActive()
-                    seen += file.relativePath
-                    if (!BackupPlanner
-                            .isIncluded(file.relativePath, rule.includeGlobs.decode(), rule.excludeGlobs.decode())
-                    ) {
-                        continue
-                    }
                     val previous = priorEntries[file.relativePath]
                     val current = FileFingerprint(file.sizeBytes, file.modifiedAtMillis, file.sha256)
                     when (
@@ -102,7 +100,10 @@ public class BackupScanWorker
                                 ),
                         )
                 }
-                if (seen.isNotEmpty()) deleted = dao.deleteNotSeen(ruleId, seen)
+                BackupPlanner.missingPaths(priorEntries.keys, scanResult.presentPaths).forEach { missingPath ->
+                    coroutineContext.ensureActive()
+                    deleted += dao.deleteEntry(ruleId, missingPath)
+                }
                 dao
                     .putRun(
                         BackupRunEntity(

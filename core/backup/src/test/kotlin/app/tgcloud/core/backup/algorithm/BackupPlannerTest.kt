@@ -14,6 +14,11 @@ public class BackupPlannerTest {
         assertFalse(BackupPlanner.isIncluded("private/a.jpg", listOf("**/*.jpg"), listOf("private/**")))
     }
 
+    @Test public fun sourceReconciliationPreservesPresentExcludedPathsAndHandlesEmptySources() {
+        assertEquals(listOf("gone"), BackupPlanner.missingPaths(listOf("gone", "excluded"), listOf("excluded")))
+        assertEquals(listOf("excluded", "gone"), BackupPlanner.missingPaths(listOf("excluded", "gone"), emptyList()))
+    }
+
     @Test public fun incrementalAndRetentionPlanning() {
         val old = FileFingerprint(2, 3, "a")
         assertEquals(ChangeKind.UNCHANGED, BackupPlanner.classify(old, old))

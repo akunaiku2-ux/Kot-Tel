@@ -67,6 +67,8 @@ fun main() {
     check(BackupPlanner.isIncluded("photos/a.jpg", listOf("photos/**/*.jpg"), emptyList()))
     check(BackupPlanner.isIncluded("a.txt", listOf("**/*.txt"), emptyList()))
     check(!BackupPlanner.isIncluded("private/a.jpg", listOf("**/*.jpg"), listOf("private/**")))
+    check(BackupPlanner.missingPaths(listOf("gone", "excluded"), listOf("excluded")) == listOf("gone"))
+    check(BackupPlanner.missingPaths(listOf("excluded", "gone"), emptyList()) == listOf("excluded", "gone"))
     check(BackupPlanner.classify(FileFingerprint(1, 2, "x"), FileFingerprint(1, 2, "x")) == ChangeKind.UNCHANGED)
     check(
         RetentionPlanner.expired(listOf(VersionRecord("a", 1), VersionRecord("b", 2), VersionRecord("c", 3)), 1) ==

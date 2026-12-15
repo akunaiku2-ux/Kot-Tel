@@ -87,10 +87,10 @@ public interface BackupDao {
     @Query("SELECT * FROM backup_entries WHERE ruleId = :ruleId")
     public suspend fun entries(ruleId: String): List<BackupEntryEntity>
 
-    @Query("DELETE FROM backup_entries WHERE ruleId = :ruleId AND relativePath NOT IN (:seenPaths)")
-    public suspend fun deleteNotSeen(
+    @Query("DELETE FROM backup_entries WHERE ruleId = :ruleId AND relativePath = :relativePath")
+    public suspend fun deleteEntry(
         ruleId: String,
-        seenPaths: List<String>,
+        relativePath: String,
     ): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
