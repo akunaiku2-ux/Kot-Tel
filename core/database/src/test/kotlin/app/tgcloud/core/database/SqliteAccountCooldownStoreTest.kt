@@ -1,0 +1,78 @@
+package app.tgcloud.core.database
+
+import android.content.Context
+import app.tgcloud.core.model.AccountCooldown
+import app.tgcloud.core.model.AccountCooldownReason
+import app.tgcloud.core.model.TelegramAccountId
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import java.time.Instant
+
+/** Robolectric coverage for the SQLite-backed account cooldown store. */
+@RunWith(RobolectricTestRunner::class)
+public class SqliteAccountCooldownStoreTest {
+    private lateinit var context: Context
+
+    @Before
+    public fun setUp(): Unit {
+        context = RuntimeEnvironment.getApplication()
+        context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
+    }
+
+    @After
+    public fun tearDown(): Unit {
+        context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
+    }
+
+    @Test
+    public fun cooldownsPreserveAbsoluteDeadlinesAndCanBeReplacedAndCleared(): Unit {
+        val cooldownA = AccountCooldown(
+            accountId = TelegramAccountId("account-a"),
+            resumeAt = Instant.parse("2026-12-15T12:00:45.123456789Z"),
+            reason = AccountCooldownReason.FLOOD_WAIT,
+        )
+        val cooldownB = AccountCooldown(
+            accountId = TelegramAccountId("account-b"),
+            resumeAt = Instant.parse("2026-12-15T12:02:00.987654321Z"),
+            reason = AccountCooldownReason.RATE_POLICY,
+        )
+        SqliteAccountCooldownStore(context).use { store ->
+            runImmediate { store.put(cooldownB) }
+            runImmediate { store.put(cooldownA) }
+
+            assertEquals(cooldownA, runImmediate { store.get(cooldownA.accountId) })
+            assertEquals(listOf(cooldownA, cooldownB), runImmediate { store.list() })
+
+            val updated = cooldownA.copy(
+                resumeAt = Instant.parse("2026-12-15T12:01:45.111222333Z"),
+                reason = AccountCooldownReason.TRANSPORT_BACKOFF,
+            )
+            runImmediate { store.put(updated) }
+            assertEquals(updated, runImmediate { store.get(cooldownA.accountId) })
+
+            runImmediate { store.clear(cooldownB.accountId) }
+            assertNull(runImmediate { store.get(cooldownB.accountId) })
+            assertEquals(listOf(updated), runImmediate { store.list() })
+        }
+    }
+
+    @Test
+    public fun cooldownsSurviveClosingAndReopeningTheDatabase(): Unit {
+        val cooldown = AccountCooldown(
+            accountId = TelegramAccountId("account-a"),
+            resumeAt = Instant.parse("2026-12-15T13:00:00.000000001Z"),
+            reason = AccountCooldownReason.MANUAL,
+        )
+        SqliteAccountCooldownStore(context).use { store -> runImmediate { store.put(cooldown) } }
+
+        SqliteAccountCooldownStore(context).use { reopened ->
+            assertEquals(cooldown, runImmediate { reopened.get(cooldown.accountId) })
+        }
+    }
+}
