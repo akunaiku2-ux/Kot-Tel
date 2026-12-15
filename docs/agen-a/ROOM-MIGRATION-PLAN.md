@@ -21,4 +21,4 @@ Pada 2026-12-15 dokumentasi resmi mencantumkan Room 2.8.5 dan Room 3.0.3 sebagai
 
 ## Batas
 
-Tidak ada rilis atau konversi data nyata yang diotorisasi oleh rencana ini. Jalur migrasi belum dirancang rinci atau diuji; schema Room, FTS, ledger dan Hilt bindings belum diimplementasikan. Kontrak A3 tetap draft dan `contract-v0` belum diterbitkan.
+Tidak ada rilis atau konversi data nyata yang diotorisasi oleh rencana ini. Baru ada prototipe Room/FTS in-memory, bukan schema produksi. Jalur migrasi belum dirancang rinci atau diuji; schema JSON hasil build belum dikomit, dan ledger serta Hilt bindings belum diimplementasikan. CI `49614617150` gagal Metaspace OOM; tes Room belum terbukti. Kontrak A3 tetap draft dan `contract-v0` belum diterbitkan.
