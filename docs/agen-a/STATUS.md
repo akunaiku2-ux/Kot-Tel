@@ -4,14 +4,14 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Siklus A2 REA / A-G1 **selesai**; siklus berikutnya A3 Contract v0 + Fake sedang disiapkan sebagai draft pada branch kerja. Belum ada adapter/implementasi produksi A4.
+- Siklus A2 REA / A-G1 **selesai**; draft A3 Contract v0 + Fake **sudah selesai dan diajukan lewat PR #9**, tetapi belum disetujui/di-merge/di-tag. Belum ada adapter/implementasi produksi A4.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
-- PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI annotations memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, Sync, Telegram, dan testing. Run `49520734293` menampilkan 94 findings; `49521788691` menyisakan dua `Wrapping`, `49522329864` satu `Indentation`; semuanya sudah dikoreksi. Android CI lulus pada cleanup head `d58ac5e` (run `49523476188`). CI belum menguji task A-specific `:core:testing:testDebugUnitTest`/compile.
+- PR #9 masih open/mergeable; pada checkpoint ini belum ada formal GitHub review. B menilai draft pada head `3ad8ed3` sudah mencakup enam kebutuhan issue #7 dan tidak meminta contract-change; judul/body PR sudah mencerminkan A2 + draft A3.
+- CI annotations memperbaiki BotPool, Chunk, Common, Database, Index, Model, Security, Sync, Telegram, dan testing. Run `49520734293` menampilkan 94 findings; `49521788691` menyisakan dua `Wrapping`, `49522329864` satu `Indentation`; semuanya sudah dikoreksi. Android CI `49523476188` lulus pada cleanup code head `d58ac5e`; run `49524140160` juga lulus pada PR head `8ac293c` (debug build/test/lint, APK ABI/zip checks, upload; release-artifact job dilewati). Workflow tetap tidak menguji compile task A eksplisit atau `:core:testing:testDebugUnitTest`.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
-- Permintaan cakupan compile/test A disampaikan kepada C di issue #8 (comment `7732511752`); tidak ada workflow/script C yang diubah.
-- Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
+- Permintaan cakupan compile/test A disampaikan kepada C di issue #8 (comments `7732511752` dan `7733130701`). Diff CI PR #6 pada head `d1f51b7` menambahkan enam modul B dan `:core:designsystem:testDebugUnitTest`, tetapi tidak memuat task `:core:testing`; follow-up meminta C memasukkan task A tanpa mengubah wilayah C.
+- Issue #7 `contract-request` dari B dijawab oleh draft `docs/agen-a/CONTRACTS.md`/PR #9; B menyatakan keenam kebutuhan tercakup tanpa meminta perubahan kontrak. Issue tetap open; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.
 - Pertahankan perubahan pre-existing `M gradlew.bat` (line-ending-only), tetap unstaged/tidak dikomit. `.refs/` tetap ignored dan tidak disentuh oleh perubahan A3.
 
@@ -38,7 +38,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Langkah berikutnya
 
-1. Selesaikan review statis source/docs A3, staging path Agent A saja, jalankan pemeriksaan whitespace/dependency/TOML, lalu commit di branch aktif tanpa `gradlew.bat`.
-2. Push hanya `arena/721ff746-kot-tel`; sesuaikan metadata PR #9 agar mencerminkan A2 + draft A3 dan periksa CI yang terpicu. Jangan klaim test modul A atau CI lulus tanpa bukti yang memang menguji modul itu.
-3. Komentari issue #7 dengan lokasi draft serta batas yang belum disetujui; koordinasikan cakupan test modul A melalui issue C #8. Tunggu review B/C sebelum `contract-v0`.
-4. Mulai A4 produksi setelah kontrak v0 direview/merge/tag; jangan membuat binding atau crypto final pada siklus draft ini.
+1. Pantau PR #9 untuk review API/ownership lintas agen; pada checkpoint ini belum ada formal GitHub review. Tanggapi hanya permintaan perubahan yang spesifik.
+2. Pertahankan `contract-v0` belum bertag sampai API direview dan PR #9 di-merge ke `main`; jangan tutup issue #7 sebelum handoff B selesai.
+3. Ikuti issue #8 untuk task compile/test A setelah Agent C merespons atau CI berubah; jangan mengedit workflow/file C tanpa prosedur cross-fix.
+4. Mulai A4 adapter/implementasi produksi hanya setelah kontrak v0 disetujui dan di-merge/tag; jangan pilih binding atau crypto final pada draft ini.
