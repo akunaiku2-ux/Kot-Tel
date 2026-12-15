@@ -60,7 +60,7 @@ public class SqliteAccountCooldownStore(context: Context) : AccountCooldownStore
         )
     }
 
-    override fun close() = helper.close()
+    override fun close(): Unit = helper.close()
 }
 
 private fun AccountCooldown.toContentValues(): ContentValues = ContentValues(4).apply {

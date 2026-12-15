@@ -71,7 +71,7 @@ public class SqliteFileCatalog(context: Context) : FileCatalog, AutoCloseable {
         ) > 0
     }
 
-    override fun close() = helper.close()
+    override fun close(): Unit = helper.close()
 
     internal companion object {
         internal const val DATABASE_NAME: String = SQLITE_CORE_DATABASE_NAME
@@ -87,11 +87,12 @@ private fun DriveFile.toContentValues(): ContentValues = ContentValues(11).apply
     put(COLUMN_ENCRYPTION_VERSION, encryptionVersion)
     putInstant(COLUMN_CREATED_AT_SECONDS, COLUMN_CREATED_AT_NANOS, createdAt)
     putInstant(COLUMN_UPDATED_AT_SECONDS, COLUMN_UPDATED_AT_NANOS, updatedAt)
-    if (deletedAt == null) {
+    val deletionTime = deletedAt
+    if (deletionTime == null) {
         putNull(COLUMN_DELETED_AT_SECONDS)
         putNull(COLUMN_DELETED_AT_NANOS)
     } else {
-        putInstant(COLUMN_DELETED_AT_SECONDS, COLUMN_DELETED_AT_NANOS, deletedAt)
+        putInstant(COLUMN_DELETED_AT_SECONDS, COLUMN_DELETED_AT_NANOS, deletionTime)
     }
 }
 

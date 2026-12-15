@@ -60,7 +60,7 @@ public class SqliteTelegramAccountStore(context: Context) : TelegramAccountStore
         )
     }
 
-    override fun close() = helper.close()
+    override fun close(): Unit = helper.close()
 }
 
 private fun TelegramAccount.toContentValues(): ContentValues = ContentValues(7).apply {
