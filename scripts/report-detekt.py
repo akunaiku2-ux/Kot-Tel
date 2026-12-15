@@ -4,6 +4,7 @@
 import html
 import os
 from pathlib import Path
+import re
 import sys
 import xml.etree.ElementTree as ET
 
@@ -86,6 +87,19 @@ def main() -> int:
         print(f"::error title=Detekt report unavailable::{escape_command(reason)}")
     else:
         lines.extend(["## Gradle verification failed", "No complete Detekt report was available; inspect the Gradle output above."])
+
+    compiler_diagnostics = [
+        line
+        for line in log_lines
+        if (line.lstrip().startswith("e: ") and ".kt:" in line)
+        or re.search(r"\.kt:\d+:\d+: error:", line)
+    ]
+    if compiler_diagnostics:
+        diagnostic_text = "\n".join(compiler_diagnostics[:100])
+        if len(diagnostic_text) > 4_500:
+            diagnostic_text = diagnostic_text[:4_500] + "\n(Compiler diagnostics truncated.)"
+        print(f"::error title=Kotlin compiler diagnostics::{escape_command(diagnostic_text)}")
+        lines.extend(["### Kotlin compiler diagnostics", "```text", diagnostic_text, "```", ""])
 
     if build_status != 0:
         failure_start = next(

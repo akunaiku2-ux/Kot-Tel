@@ -58,10 +58,16 @@
 ## 2026-12-15 — Penyelarasan versi WorkManager / AndroidX Hilt
 - **Konteks:** issue #11 menyatakan B meneliti pin stabil WorkManager 2.12.0 dan AndroidX Hilt Work 1.4.0; C sebelumnya memakai versi lebih lama (2.10.5/1.2.0).
 - **Keputusan:** selaraskan pin common milik C ke 2.12.0 dan 1.4.0. Jangan mengedit katalog namespaced di blok AGEN-B; B dapat mengalihkannya ke common refs setelah perubahan tersedia.
-- **Validasi:** menunggu CI PR #6 pada app's WorkManager/Hilt configuration; PR #10 CI gagal di Detekt sebelum compile sehingga belum menjadi bukti resolusi/kompilasi modul B.
+- **Validasi:** CI PR #6 run `49494133102` lulus pada app WorkManager/Hilt configuration setelah pin diperbarui. PR #10 CI masih gagal di Detekt sebelum compile, sehingga belum menjadi bukti resolusi/kompilasi modul B.
 - **Membalikkan:** kembali ke versi lebih lama hanya bila CI menunjukkan inkompatibilitas nyata dan bukan masalah kode.
 
 ## 2026-12-15 — Hilt worker aggregation di C4
 - **Konteks:** issue #8 mencatat Hilt `@HiltWorker` factories dari modul library memerlukan modul tersebut pada compile classpath aplikasi.
 - **Keputusan:** ketika C4 menghubungkan API B, app harus depend pada `:core:transfer` dan `:core:backup`; tidak menambah project deps pada bootstrap UI sekarang sebelum kontrak/API dipakai.
 - **Membalikkan:** tinjau ulang bila ownership worker berpindah atau workers tidak lagi di modul tersebut; pertahankan aplikasi pada C-owned surfaces saja.
+
+## 2026-12-15 — Compose semantics/UI tests JVM
+- **Konteks:** backlog C2 meminta pengujian semantics aktual untuk progress, empty state, dan status banner; unit test label saja tidak mengeksekusi Compose.
+- **Keputusan:** gunakan Compose UI test rule dengan Robolectric 4.18.1 agar tests berjalan pada `testDebugUnitTest` tanpa menambah emulator CI. Empat test memeriksa content descriptions dan teks yang tampil.
+- **Validasi:** CI run `49494832236` gagal saat `compileDebugUnitTestKotlin`; penyebab rinci belum diketahui karena annotation belum mengekspos baris kompiler. Reporter kini juga menampilkan pesan kompiler Kotlin dan run ulang diperlukan.
+- **Membalikkan:** jika test rule tidak kompatibel dengan Compose BOM aktual atau butuh banyak workaround, gunakan instrumentation tests hanya jika CI emulator memang tersedia; jangan hapus semantik coverage.
