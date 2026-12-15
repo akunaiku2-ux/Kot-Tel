@@ -42,3 +42,9 @@
 ## 2026-12-15 — Branch dan workflow
 - **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
 - **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.
+
+## 2026-12-15 — CI modul Agen B dan Hilt WorkManager
+- **Konteks:** issue #8 meminta CI memverifikasi enam modul Agen B yang belum menjadi dependency app serta menyiapkan konfigurasi Hilt worker.
+- **Keputusan:** jalankan `assembleDebug` dan `testDebugUnitTest` untuk transfer, stream, torrent, fetch, backup, dan cache. Karena Hilt/KSP menghasilkan source test tanpa kasus tes pada placeholder, izinkan no-discovered-tests hanya pada test tasks modul ini; jika Agen B menambahkan tes, Gradle tetap menjalankannya. App menginjeksi `HiltWorkerFactory` melalui `Configuration.Provider` dan menghapus hanya metadata `WorkManagerInitializer` dari Startup provider.
+- **Bukti:** PR #6 CI run `49490858227` lulus dalam 3m21s, termasuk build, semua task test yang diminta, lint/Detekt, verifikasi APK, dan artifact.
+- **Membalikkan:** hapus pengecualian no-discovered-tests per modul saat semua modul memiliki test suite yang terdeteksi; jangan mengubah ownership implementasi B.
