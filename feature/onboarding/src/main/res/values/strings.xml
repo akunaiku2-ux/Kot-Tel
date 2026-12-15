@@ -1,0 +1,14 @@
+<resources>
+    <string name="onboarding_title">Set up TG Cloud</string>
+    <string name="onboarding_description">A calm workspace for browsing Telegram files and understanding transfer status.</string>
+    <string name="onboarding_security_title">Prototype security notice</string>
+    <string name="onboarding_security_message">API ID and hash drafts stay only in memory and are cleared when you continue. They are not stored or sent. Do not enter production credentials until secure storage and Telegram integration are connected.</string>
+    <string name="onboarding_credentials_title">Telegram app credentials</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_credentials_hint">Create app credentials at my.telegram.org/apps. You can continue without entering them in this prototype.</string>
+    <string name="onboarding_open_telegram">Open my.telegram.org</string>
+    <string name="onboarding_permissions_title">Permissions</string>
+    <string name="onboarding_permissions_description">This shell requests no runtime permissions. Future features will explain each permission before opening Android settings or requesting access.</string>
+    <string name="onboarding_continue">Continue to app demo</string>
+</resources>

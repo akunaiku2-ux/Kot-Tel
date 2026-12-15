@@ -17,8 +17,8 @@ import app.tgcloud.drive.features.accounts.AccountsScreen
 import app.tgcloud.drive.features.accounts.AccountsViewModel
 import app.tgcloud.drive.features.drive.DriveScreen
 import app.tgcloud.drive.features.drive.DriveViewModel
-import app.tgcloud.drive.features.onboarding.OnboardingScreen
-import app.tgcloud.drive.features.onboarding.OnboardingViewModel
+import app.tgcloud.feature.onboarding.OnboardingScreen
+import app.tgcloud.feature.onboarding.OnboardingViewModel
 import app.tgcloud.drive.features.settings.SettingsScreen
 import app.tgcloud.feature.filedetail.FileDetailActions
 import app.tgcloud.feature.filedetail.FileDetailScreen

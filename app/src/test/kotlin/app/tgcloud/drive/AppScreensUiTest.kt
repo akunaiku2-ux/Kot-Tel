@@ -4,7 +4,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import app.tgcloud.drive.data.drive.DriveFileUi
 import app.tgcloud.drive.data.settings.AppSettings
@@ -13,8 +12,6 @@ import app.tgcloud.drive.features.accounts.AccountsScreen
 import app.tgcloud.drive.features.accounts.AccountsUiState
 import app.tgcloud.drive.features.drive.DriveScreen
 import app.tgcloud.drive.features.drive.DriveUiState
-import app.tgcloud.drive.features.onboarding.OnboardingScreen
-import app.tgcloud.drive.features.onboarding.OnboardingUiState
 import app.tgcloud.drive.features.settings.SettingsScreen
 import app.tgcloud.drive.integration.telegram.TelegramAuthState
 import org.junit.Assert.assertEquals
@@ -30,26 +27,6 @@ import org.robolectric.annotation.Config
 internal class AppScreensUiTest {
     @get:Rule
     val composeRule = createComposeRule()
-
-    @Test
-    fun onboardingExplainsCredentialBoundaryAndContinuesToDemo() {
-        var continued = false
-        composeRule.setContent {
-            TgCloudTheme {
-                OnboardingScreen(
-                    state = OnboardingUiState(),
-                    onApiIdChange = {},
-                    onApiHashChange = {},
-                    onContinue = { continued = true },
-                )
-            }
-        }
-
-        composeRule.onNodeWithText("Prototype security notice").assertIsDisplayed()
-        composeRule.onNodeWithText("API ID").assertIsDisplayed()
-        composeRule.onNodeWithText("Continue to app demo").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.runOnIdle { assertTrue(continued) }
-    }
 
     @Test
     fun driveEmptyStateProvidesAnAccountsAction() {

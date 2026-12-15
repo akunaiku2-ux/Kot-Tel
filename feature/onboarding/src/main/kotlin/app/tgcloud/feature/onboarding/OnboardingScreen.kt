@@ -1,6 +1,6 @@
 @file:Suppress("FunctionNaming")
 
-package app.tgcloud.drive.features.onboarding
+package app.tgcloud.feature.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,10 +29,9 @@ import app.tgcloud.core.designsystem.component.TgCloudMessageTone
 import app.tgcloud.core.designsystem.component.TgCloudSectionHeader
 import app.tgcloud.core.designsystem.component.TgCloudStatusBanner
 import app.tgcloud.core.designsystem.theme.TgCloudSpacing
-import app.tgcloud.drive.R
 
 @Composable
-internal fun OnboardingScreen(
+public fun OnboardingScreen(
     state: OnboardingUiState,
     onApiIdChange: (String) -> Unit,
     onApiHashChange: (String) -> Unit,

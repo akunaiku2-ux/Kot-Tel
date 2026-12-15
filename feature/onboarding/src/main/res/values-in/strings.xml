@@ -1,0 +1,14 @@
+<resources>
+    <string name="onboarding_title">Siapkan TG Cloud</string>
+    <string name="onboarding_description">Ruang kerja yang tenang untuk menelusuri berkas Telegram dan memahami status transfer.</string>
+    <string name="onboarding_security_title">Pemberitahuan keamanan prototipe</string>
+    <string name="onboarding_security_message">Draf API ID dan hash hanya berada di memori dan dihapus saat Anda melanjutkan. Nilainya tidak disimpan atau dikirim. Jangan masukkan kredensial produksi sebelum penyimpanan aman dan integrasi Telegram tersedia.</string>
+    <string name="onboarding_credentials_title">Kredensial aplikasi Telegram</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_credentials_hint">Buat kredensial aplikasi di my.telegram.org/apps. Anda dapat melanjutkan tanpa mengisinya dalam prototipe ini.</string>
+    <string name="onboarding_open_telegram">Buka my.telegram.org</string>
+    <string name="onboarding_permissions_title">Izin</string>
+    <string name="onboarding_permissions_description">Kerangka aplikasi ini tidak meminta izin runtime. Fitur mendatang akan menjelaskan setiap izin sebelum membuka setelan Android atau meminta akses.</string>
+    <string name="onboarding_continue">Lanjutkan ke demo aplikasi</string>
+</resources>

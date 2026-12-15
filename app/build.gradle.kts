@@ -6,6 +6,7 @@ plugins {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":feature:onboarding"))
     implementation(project(":feature:filedetail"))
     implementation(project(":feature:transfers"))
     implementation(platform(libs.androidx.compose.bom))
