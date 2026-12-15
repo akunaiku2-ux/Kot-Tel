@@ -106,3 +106,10 @@
 - **Validasi lokal:** `scripts/verify-deps.sh` memeriksa 31 mapped modules; shell syntax, XML/parity placeholders English/Indonesian, Kotlin 120-column/whitespace, dan `git diff --check` lulus. Sandbox tidak memiliki Java/Android SDK, jadi build/test mengandalkan CI.
 - **Validasi CI:** run `49564293568` menemukan hanya format `ClassSignature` pada `TransferQueueSnapshot`; diperbaiki pada `6acfe5e`. Run PR #13 `49565554230` pada head `6acfe5e` lulus Debug build, tests, lint/Detekt, ABI/zipalign dan upload APK dalam 4m04s; release artifact job dilewati pada PR.
 - **Membalikkan:** ganti local repository dengan kontrak B saat merge dan wire controls hanya setelah controller/service benar-benar tersedia; jangan mengaktifkan aksi lokal preview.
+
+## 2026-12-15 — C4 Onboarding feature module
+- **Konteks:** Onboarding masih berada di `:app`, sedangkan C4 mengarahkan layar MUST ke feature modules terpisah.
+- **Keputusan:** pindahkan screen, ViewModel, dan UI state ke `:feature:onboarding`; pindahkan pula resource Inggris/Indonesia dan UI/ViewModel tests. Pertahankan alur yang ada: API ID/hash hanya draf dalam ViewModel, di-clear sebelum keluar, tidak disimpan atau dikirim; tidak ada Telegram client integration.
+- **Validasi lokal:** dependency direction (31 mapped modules), shell syntax, resource XML/key/placeholder parity, batas 120 kolom, dan whitespace checks lulus. Sandbox tidak memiliki JDK/Android SDK.
+- **Validasi CI:** run `49576548840` menangkap import ordering dan file naming; diperbaiki pada `a6ddcae`. Run PR #13 `49577725585` pada head `a6ddcae` lulus Debug build/tests/lint, Detekt, ABI/zipalign, dan upload APK dalam 4m17s; release artifact job dilewati pada PR.
+- **Membalikkan:** ubah alur penyimpanan kredensial hanya setelah secure-storage contract tersedia dan security implications ditinjau; jangan mengirim draft melalui adapter lokal.
