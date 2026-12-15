@@ -24,10 +24,10 @@ import app.tgcloud.core.designsystem.theme.TgCloudSpacing
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import app.tgcloud.drive.R
 import app.tgcloud.drive.navigation.AppNavigationHost
-import app.tgcloud.feature.settings.R as SettingsR
 import app.tgcloud.feature.settings.SettingsUiState
 import app.tgcloud.feature.settings.SettingsViewModel
 import app.tgcloud.feature.settings.ThemeMode
+import app.tgcloud.feature.settings.R as SettingsR
 
 @Composable
 internal fun TgCloudApp() {

@@ -88,6 +88,7 @@ private fun ErrorContent(onRetry: () -> Unit) {
 
 @Composable
 private fun PlaybackContent(state: PlayerUiState.Content) {
+    val positionDescription = stringResource(R.string.player_position_accessibility)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -106,7 +107,12 @@ private fun PlaybackContent(state: PlayerUiState.Content) {
             ArtworkPreview(modifier = Modifier.align(Alignment.CenterHorizontally))
             PlaybackMetadata(state.source)
             PlaybackStatus(state.status)
-            PlaybackPosition()
+            Slider(
+                value = 0f,
+                onValueChange = {},
+                enabled = false,
+                modifier = Modifier.semantics { contentDescription = positionDescription },
+            )
             PlaybackControls()
             if (state.source.isLocalPreview) {
                 TgCloudStatusBanner(
@@ -182,17 +188,6 @@ private fun PlaybackStatus(status: PlayerStatus) {
             textAlign = TextAlign.Center,
         )
     }
-}
-
-@Composable
-private fun PlaybackPosition() {
-    val description = stringResource(R.string.player_position_accessibility)
-    Slider(
-        value = 0f,
-        onValueChange = {},
-        enabled = false,
-        modifier = Modifier.semantics { contentDescription = description },
-    )
 }
 
 @Composable

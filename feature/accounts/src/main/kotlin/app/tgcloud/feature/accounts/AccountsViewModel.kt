@@ -50,6 +50,7 @@ public class AccountsViewModel @Inject constructor(private val repository: Accou
                     -> repository.submitPhoneNumber(current.phoneNumber)
 
                     AccountAuthState.WaitingForCode -> repository.submitCode(current.code)
+
                     AccountAuthState.WaitingForPassword -> repository.submitPassword(current.password)
 
                     AccountAuthState.Ready,

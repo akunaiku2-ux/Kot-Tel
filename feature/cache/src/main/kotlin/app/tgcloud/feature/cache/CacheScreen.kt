@@ -30,12 +30,7 @@ import app.tgcloud.core.designsystem.theme.TgCloudSpacing
 import app.tgcloud.feature.cache.R
 
 @Composable
-public fun CacheScreen(
-    state: CacheUiState,
-    onBack: () -> Unit,
-    onRetry: () -> Unit,
-    onClearCache: () -> Unit,
-) {
+public fun CacheScreen(state: CacheUiState, onBack: () -> Unit, onRetry: () -> Unit, onClearCache: () -> Unit) {
     when (state) {
         CacheUiState.Loading -> LoadingContent()
         CacheUiState.Error -> ErrorContent(onRetry)
