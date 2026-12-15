@@ -17,8 +17,8 @@ Diperbarui: 2026-12-15 UTC. A2 REA/A-G1 selesai; draft A3 Contract v0 + Fake sed
 8. **[DRAFT DI BRANCH] Public contracts** — `docs/agen-a/CONTRACTS.md` dan API Kotlin di `:core:model`, `common`, `telegram`, `botpool`, `chunk`, `database`, `security`, `index`, dan `sync`. Penuhi enam kebutuhan issue #7: BotPool/cancellable range, part-level random access, plain/stored bytes, idempotency ledger + cooldown `resumeAt`, cache optimize API, dan `TimeSource`.
 9. **[DRAFT DI BRANCH] Fakes** — `:core:testing` menyediakan deterministic time/client/pool, in-memory catalog/ledger/cooldown/index/checkpoint, key-store, chunk codec/reader, provider, dan sync fake.
 10. **[TEST DEFINITIONS ADDED; NOT RUN]** — JUnit tests mencakup ledger fencing/reconcile, fake Telegram range/auth, pool lease/cooldown, chunk sizing/range, index compare-and-set, serta wall/monotonic clock.
-11. **[BLOCKED VALIDATION]** — local Gradle test gagal sebelum konfigurasi karena Java/JDK tidak tersedia. Current CI invokes app tasks only, so it does not verify A modules. Koordinasikan dengan Agent C di issue #8; jangan edit file milik C.
-12. **[MENUNGGU REVIEW]** — review B/C untuk signatures, semantics, ownership, dan CI. PR #9 akan diperluas/diubah metadata setelah commit A3 dipush. Belum membuat tag `contract-v0`; tunggu API masuk `main`.
+11. **[VALIDATION FAILED / NEEDS FOLLOW-UP]** — local Gradle test gagal sebelum konfigurasi karena Java/JDK tidak tersedia. CI menjalankan build/test/lint `:app` dan global ktlint/Detekt, namun tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Run `49490330661` gagal di `:core:botpool:detekt` dengan lima issue; KDoc tipe publik ditambahkan, rerun masih pending. Koordinasikan task A ke Agent C di issue #8; jangan edit file milik C.
+12. **[MENUNGGU REVIEW]** — review B/C untuk signatures, semantics, ownership, dan CI. PR #9 sudah memuat draft A3 dan metadata judul/body diperbarui. Belum membuat tag `contract-v0`; tunggu API masuk `main`.
 
 ## Tahap berikutnya
 

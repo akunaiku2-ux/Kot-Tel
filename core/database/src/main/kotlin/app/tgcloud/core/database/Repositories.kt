@@ -14,6 +14,7 @@ import app.tgcloud.core.model.UploadPartClaimResult
 import app.tgcloud.core.model.UploadPartRecord
 import java.time.Instant
 
+/** Persistence boundary for non-secret Telegram account metadata. */
 public interface TelegramAccountStore {
     public suspend fun get(accountId: TelegramAccountId): TelegramAccount?
 
@@ -24,6 +25,7 @@ public interface TelegramAccountStore {
     public suspend fun remove(accountId: TelegramAccountId): Unit
 }
 
+/** Local catalog boundary for file metadata and deletion tombstones. */
 public interface FileCatalog {
     public suspend fun get(fileId: FileId): DriveFile?
 
@@ -50,6 +52,7 @@ public interface AccountCooldownStore {
  * Durable idempotency ledger keyed by file/part. A send is never retried merely because its local
  * call failed: uncertain outcomes must be reconciled against Telegram before a part becomes retryable.
  */
+/** Transactional per-part claim and remote-send reconciliation boundary. */
 public interface UploadPartLedger {
     public suspend fun claim(
         identity: PartIdentity,

@@ -14,6 +14,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/** Contract test for stored-byte upload and exact range reads. */
 public class FakeTelegramClientTest {
     @Test
     public fun sendFindAndReadRangeUseStoredBytesAndPartIdentity(): Unit {

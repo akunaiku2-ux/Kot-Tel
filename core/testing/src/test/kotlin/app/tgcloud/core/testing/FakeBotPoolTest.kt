@@ -12,6 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** Contract tests for pool lease, cooldown, and fake-auth behavior. */
 public class FakeBotPoolTest {
     @Test
     public fun selectionIsLeastLeasedAndCooldownReturnsResumeAt(): Unit {

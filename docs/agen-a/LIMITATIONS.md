@@ -16,7 +16,7 @@ Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA/A-G1 selesai; A3 
 
 - API dan fakes pada `docs/agen-a/CONTRACTS.md` adalah draft di branch, belum direview B/C, belum masuk `main`, dan belum diberi `contract-v0` tag.
 - `./gradlew --no-daemon :core:testing:testDebugUnitTest` gagal sebelum build karena `JAVA_HOME` tidak tersedia dan command `java` tidak ada. Tidak ada hasil Kotlin compile atau JUnit lokal.
-- CI yang terpasang menjalankan `:app` tasks; karena app belum bergantung pada core A, run CI tersebut tidak otomatis compile/test `:core:*` A. Penambahan task coverage perlu koordinasi dengan Agent C (issue #8); belum ada status check yang membuktikan A3.
+- CI menjalankan build/test/lint `:app` dan global ktlint/Detekt, tetapi tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Run `49490330661` gagal di `:core:botpool:detekt` (lima issue); log detail tidak tersedia dari sandbox, dan rerun setelah penambahan KDoc masih pending. Penambahan task unit-test A perlu koordinasi dengan Agent C (issue #8); belum ada hasil JUnit A3.
 - Semua `core:testing` fake bersifat in-memory, tidak menjamin transaksi durable, proses ganda, Room migration, network, auth, ataupun server semantics.
 - `FakeChunkCryptor` memang menyimpan plaintext sebagai identity transform. Ia **tidak memberikan confidentiality, integrity, atau key protection** dan tidak boleh dipakai production.
 - Tidak ada binding Telegram atau skema crypto final; tidak ada kredensial, test account/channel, device/native test, benchmark, APK/RAM measurement, real upload/download, atau runtime FloodWait experiment.

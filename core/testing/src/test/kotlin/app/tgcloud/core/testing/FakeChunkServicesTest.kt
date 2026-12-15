@@ -10,6 +10,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/** Contract tests for plain/stored byte accounting and random-access fakes. */
 public class FakeChunkServicesTest {
     @Test
     public fun testOnlyCodecReportsPlainAndStoredSizesSeparatelyAndReadsRanges(): Unit {

@@ -5,6 +5,7 @@ import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/** Contract test for independent wall and monotonic time. */
 public class FakeTimeSourceTest {
     @Test
     public fun wallClockCanMoveBackWithoutMovingMonotonicTime(): Unit {

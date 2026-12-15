@@ -10,6 +10,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** Contract tests for scoped index compare-and-set semantics. */
 public class DriveIndexStoreTest {
     @Test
     public fun compareAndSetRejectsStaleRevisionAndScopesAreIsolated(): Unit {

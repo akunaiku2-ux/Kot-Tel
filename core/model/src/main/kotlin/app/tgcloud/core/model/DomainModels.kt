@@ -2,6 +2,7 @@ package app.tgcloud.core.model
 
 import java.time.Instant
 
+/** Stable application identifier for one logical file. */
 @JvmInline
 public value class FileId(public val value: String) {
     init {
@@ -9,6 +10,7 @@ public value class FileId(public val value: String) {
     }
 }
 
+/** Opaque local identifier for one authenticated Telegram account. */
 @JvmInline
 public value class TelegramAccountId(public val value: String) {
     init {
@@ -16,6 +18,7 @@ public value class TelegramAccountId(public val value: String) {
     }
 }
 
+/** Telegram chat identifier used as a remote storage destination. */
 @JvmInline
 public value class TelegramChatId(public val value: Long) {
     init {
@@ -23,6 +26,7 @@ public value class TelegramChatId(public val value: Long) {
     }
 }
 
+/** Durable Telegram message identifier within its account and chat. */
 @JvmInline
 public value class TelegramMessageId(public val value: Long) {
     init {
@@ -30,6 +34,7 @@ public value class TelegramMessageId(public val value: Long) {
     }
 }
 
+/** Zero-based application part ordinal within a file. */
 @JvmInline
 public value class PartIndex(public val value: Int) {
     init {
@@ -37,6 +42,7 @@ public value class PartIndex(public val value: Int) {
     }
 }
 
+/** Canonical lowercase hexadecimal SHA-256 digest. */
 @JvmInline
 public value class Sha256Digest(public val hex: String) {
     init {
@@ -46,6 +52,7 @@ public value class Sha256Digest(public val hex: String) {
     }
 }
 
+/** Fencing token for one ledger claim generation. */
 @JvmInline
 public value class PartClaimToken(public val value: String) {
     init {
@@ -53,6 +60,7 @@ public value class PartClaimToken(public val value: String) {
     }
 }
 
+/** Half-open byte interval `[offsetBytes, offsetBytes + lengthBytes)`. */
 public data class ByteRange(
     public val offsetBytes: Long,
     public val lengthBytes: Long,
@@ -67,17 +75,20 @@ public data class ByteRange(
         get() = offsetBytes + lengthBytes
 }
 
+/** Durable remote message locator; unlike a TDLib file id, it survives client cache changes. */
 public data class TelegramMessageRef(
     public val accountId: TelegramAccountId,
     public val chatId: TelegramChatId,
     public val messageId: TelegramMessageId,
 )
 
+/** Uniquely identifies one logical part within a file. */
 public data class PartKey(
     public val fileId: FileId,
     public val partIndex: PartIndex,
 )
 
+/** Content identity that binds checksums, plain/stored byte counts, and codec version. */
 public data class PartIdentity(
     public val key: PartKey,
     public val plaintextSizeBytes: Long,
@@ -93,6 +104,7 @@ public data class PartIdentity(
     }
 }
 
+/** User-visible file metadata stored independently from transient transfer state. */
 public data class DriveFile(
     public val id: FileId,
     public val name: String,
@@ -110,6 +122,7 @@ public data class DriveFile(
     }
 }
 
+/** Non-secret local account metadata; session credentials are stored elsewhere. */
 public data class TelegramAccount(
     public val id: TelegramAccountId,
     public val label: String,
@@ -122,6 +135,7 @@ public data class TelegramAccount(
     }
 }
 
+/** Why account-scoped work is temporarily deferred. */
 public enum class AccountCooldownReason {
     FLOOD_WAIT,
     RATE_POLICY,
@@ -129,12 +143,14 @@ public enum class AccountCooldownReason {
     MANUAL,
 }
 
+/** Absolute wall-clock deadline for resuming work on one Telegram account. */
 public data class AccountCooldown(
     public val accountId: TelegramAccountId,
     public val resumeAt: Instant,
     public val reason: AccountCooldownReason,
 )
 
+/** Durable state of one part send/reconciliation lifecycle. */
 public enum class UploadPartState {
     CLAIMED,
     SENDING,
@@ -143,6 +159,7 @@ public enum class UploadPartState {
     UPLOADED,
 }
 
+/** Fenced authorization to operate on one part; lease expiry is pre-send only. */
 public data class UploadPartClaim(
     public val identity: PartIdentity,
     public val token: PartClaimToken,
@@ -150,6 +167,7 @@ public data class UploadPartClaim(
     public val leaseExpiresAt: Instant?,
 )
 
+/** Persistent ledger snapshot for one logical part. */
 public data class UploadPartRecord(
     public val identity: PartIdentity,
     public val state: UploadPartState,
@@ -176,14 +194,21 @@ public data class UploadPartRecord(
     }
 }
 
+/** Result of atomically claiming or inspecting an upload part. */
 public sealed interface UploadPartClaimResult {
+    /** A fresh pre-send claim was acquired. */
     public data class Claimed(public val claim: UploadPartClaim) : UploadPartClaimResult
+    /** The same identity was already confirmed remotely. */
     public data class AlreadyUploaded(public val remoteMessage: TelegramMessageRef) : UploadPartClaimResult
+    /** A still-live pre-send claim is held by another worker. */
     public data object InProgress : UploadPartClaimResult
+    /** A prior send may have reached Telegram; reconcile before retrying. */
     public data class NeedsReconciliation(public val claim: UploadPartClaim) : UploadPartClaimResult
+    /** The part key was already bound to different content metadata. */
     public data object IdentityConflict : UploadPartClaimResult
 }
 
+/** Outcome of a fenced ledger state transition. */
 public enum class LedgerMutationResult {
     APPLIED,
     STALE_CLAIM,

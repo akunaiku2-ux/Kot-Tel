@@ -9,6 +9,7 @@ import app.tgcloud.core.model.TelegramChatId
 import app.tgcloud.core.model.TelegramMessageRef
 import java.time.Instant
 
+/** Sanitized categories suitable for state handling without raw server payloads. */
 public enum class TelegramAuthFailureCategory {
     INVALID_CODE,
     INVALID_PASSWORD,
@@ -17,29 +18,45 @@ public enum class TelegramAuthFailureCategory {
     UNKNOWN,
 }
 
+/** Binding-neutral authentication state for one client session. */
 public sealed interface TelegramAuthState {
+    /** No authenticated session is available. */
     public data object LoggedOut : TelegramAuthState
+    /** The session requires a phone number before continuing. */
     public data object WaitingForPhoneNumber : TelegramAuthState
+    /** A verification code is required. */
     public data object WaitingForCode : TelegramAuthState
+    /** Two-step verification password is required. */
     public data object WaitingForPassword : TelegramAuthState
+    /** The authenticated client may perform Telegram operations. */
     public data object Ready : TelegramAuthState
+    /** Authentication stopped with a sanitized failure category. */
     public data class Failed(public val category: TelegramAuthFailureCategory) : TelegramAuthState
+    /** The local client lifecycle has ended. */
     public data object Closed : TelegramAuthState
 }
 
+/** Sanitized typed failure classes exposed by the Telegram adapter. */
 public sealed interface TelegramFailure {
+    /** Server-reported account wait translated to an absolute deadline. */
     public data class FloodWait(public val resumeAt: Instant) : TelegramFailure
+    /** The operation requires an authenticated session. */
     public data object AuthorizationRequired : TelegramFailure
+    /** No usable network path was available. */
     public data object NetworkUnavailable : TelegramFailure
+    /** The local client has already been closed. */
     public data object SessionClosed : TelegramFailure
+    /** The operation cannot be retried without changing its input or account state. */
     public data object PermanentFailure : TelegramFailure
 }
 
+/** Exception wrapper that carries a sanitized [TelegramFailure]. */
 public class TelegramOperationException(
     public val failure: TelegramFailure,
     cause: Throwable? = null,
 ) : Exception("Telegram operation failed.", cause)
 
+/** Best-effort local cache cleanup report; it describes no remote document deletions. */
 public data class TelegramStorageOptimizationResult(
     public val removedCacheFileCount: Int,
     public val freedBytes: Long?,
@@ -102,6 +119,7 @@ public interface TelegramClient : AutoCloseable {
     override fun close(): Unit
 }
 
+/** Opens a binding-neutral client for an already registered account. */
 public fun interface TelegramClientProvider {
     public suspend fun open(
         accountId: TelegramAccountId,

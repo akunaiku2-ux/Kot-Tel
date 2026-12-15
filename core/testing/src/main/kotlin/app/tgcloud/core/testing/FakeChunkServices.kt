@@ -19,6 +19,7 @@ import app.tgcloud.core.security.FileKeyReference
 import app.tgcloud.core.security.FileKeyStore
 import java.security.MessageDigest
 
+/** In-memory opaque-handle fake; it stores no cryptographic key material. */
 public class InMemoryFileKeyStore : FileKeyStore {
     private val lock: Any = Any()
     private val keys: MutableMap<FileId, FileKeyReference> = linkedMapOf()

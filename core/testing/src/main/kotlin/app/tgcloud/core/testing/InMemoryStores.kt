@@ -10,6 +10,7 @@ import app.tgcloud.core.model.TelegramAccount
 import app.tgcloud.core.model.TelegramAccountId
 import java.time.Instant
 
+/** Deterministic in-memory fake for account metadata persistence. */
 public class InMemoryTelegramAccountStore : TelegramAccountStore {
     private val lock: Any = Any()
     private val accounts: MutableMap<TelegramAccountId, TelegramAccount> = linkedMapOf()
@@ -33,6 +34,7 @@ public class InMemoryTelegramAccountStore : TelegramAccountStore {
     }
 }
 
+/** Deterministic in-memory fake for file metadata persistence. */
 public class InMemoryFileCatalog : FileCatalog {
     private val lock: Any = Any()
     private val files: MutableMap<FileId, DriveFile> = linkedMapOf()
@@ -58,6 +60,7 @@ public class InMemoryFileCatalog : FileCatalog {
     }
 }
 
+/** Deterministic in-memory fake for absolute account cooldown records. */
 public class InMemoryAccountCooldownStore : AccountCooldownStore {
     private val lock: Any = Any()
     private val cooldowns: MutableMap<TelegramAccountId, AccountCooldown> = linkedMapOf()

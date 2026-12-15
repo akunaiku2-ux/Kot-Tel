@@ -7,6 +7,7 @@ import app.tgcloud.core.model.ByteRange
 import app.tgcloud.core.model.FileId
 import app.tgcloud.core.model.PartIndex
 
+/** Opaque handle to file-key material held by a platform key store. */
 @JvmInline
 public value class FileKeyReference(public val opaqueId: String) {
     init {
@@ -14,6 +15,7 @@ public value class FileKeyReference(public val opaqueId: String) {
     }
 }
 
+/** Associated context that binds a part to its file, ordinal, and plaintext offset. */
 public data class ChunkContext(
     public val fileId: FileId,
     public val partIndex: PartIndex,
@@ -24,6 +26,7 @@ public data class ChunkContext(
     }
 }
 
+/** Encoded stored bytes paired with their validated plain/stored layout. */
 public data class EncryptedChunk(
     public val layout: ChunkLayout,
     public val storedBytes: RandomAccessByteSource,

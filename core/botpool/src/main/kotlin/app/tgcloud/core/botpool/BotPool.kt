@@ -5,13 +5,20 @@ import app.tgcloud.core.model.TelegramAccountId
 import app.tgcloud.core.telegram.TelegramClient
 import java.time.Instant
 
+/** Filters Telegram accounts before one lease is acquired. */
 public data class BotPoolRequest(
     public val excludedAccountIds: Set<TelegramAccountId> = emptySet(),
 )
 
+/** Typed outcome of a pool acquisition; a deferred result never retains a lease. */
 public sealed interface BotPoolAcquireResult {
+    /** A client was selected and the caller must close its lease. */
     public data class Acquired(public val lease: BotLease) : BotPoolAcquireResult
+
+    /** No account is currently eligible; retry no earlier than [resumeAt]. */
     public data class Deferred(public val resumeAt: Instant) : BotPoolAcquireResult
+
+    /** No configured client satisfies this request. */
     public data object NoEligibleAccounts : BotPoolAcquireResult
 }
 

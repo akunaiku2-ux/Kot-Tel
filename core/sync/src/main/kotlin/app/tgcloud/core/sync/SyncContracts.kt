@@ -4,6 +4,7 @@ import app.tgcloud.core.common.CancellationSignal
 import app.tgcloud.core.index.IndexScope
 import java.time.Instant
 
+/** Durable cursor for the local/remote revisions of one sync scope. */
 public data class SyncCheckpoint(
     public val scope: IndexScope,
     public val localRevision: Long,
@@ -16,6 +17,7 @@ public data class SyncCheckpoint(
     }
 }
 
+/** Persistence boundary for resumable index synchronization checkpoints. */
 public interface SyncCheckpointStore {
     public suspend fun get(scope: IndexScope): SyncCheckpoint?
 
@@ -24,12 +26,14 @@ public interface SyncCheckpointStore {
     public suspend fun clear(scope: IndexScope): Unit
 }
 
+/** Completion class for one synchronization attempt. */
 public enum class SyncStatus {
     COMPLETED,
     PARTIAL,
     CANCELLED,
 }
 
+/** Sanitized summary of one synchronization attempt. */
 public data class SyncResult(
     public val status: SyncStatus,
     public val uploadedEntryCount: Int,
@@ -46,6 +50,7 @@ public data class SyncResult(
     }
 }
 
+/** Orchestrates synchronization for one index scope. */
 public interface SyncCoordinator {
     public suspend fun synchronize(
         scope: IndexScope,

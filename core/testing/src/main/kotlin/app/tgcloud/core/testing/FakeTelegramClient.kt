@@ -17,6 +17,7 @@ import app.tgcloud.core.telegram.TelegramOperationException
 import app.tgcloud.core.telegram.TelegramStorageOptimizationResult
 import java.security.MessageDigest
 
+/** Observable stored bytes and synthetic message reference created by the fake client. */
 public data class FakeSentPart(
     public val targetChatId: TelegramChatId,
     public val identity: PartIdentity,

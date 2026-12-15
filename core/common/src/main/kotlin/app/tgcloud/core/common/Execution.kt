@@ -12,16 +12,19 @@ public interface TimeSource {
     public fun monotonicMillis(): Long
 }
 
+/** Production wall-clock and monotonic-time source. */
 public object SystemTimeSource : TimeSource {
     override fun wallTime(): Instant = Instant.now()
 
     override fun monotonicMillis(): Long = System.nanoTime() / 1_000_000L
 }
 
+/** Cooperative cancellation probe for bounded I/O and transform operations. */
 public fun interface CancellationSignal {
     public fun isCancellationRequested(): Boolean
 }
 
+/** Cancellation signal used by deterministic tests and non-cancellable short work. */
 public object NeverCancelled : CancellationSignal {
     override fun isCancellationRequested(): Boolean = false
 }

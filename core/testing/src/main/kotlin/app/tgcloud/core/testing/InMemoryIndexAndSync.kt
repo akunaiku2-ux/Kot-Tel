@@ -51,6 +51,7 @@ public class InMemoryDriveIndexStore : DriveIndexStore {
     }
 }
 
+/** Deterministic in-memory fake for synchronization checkpoints. */
 public class InMemorySyncCheckpointStore : SyncCheckpointStore {
     private val lock: Any = Any()
     private val checkpoints: MutableMap<IndexScope, SyncCheckpoint> = linkedMapOf()

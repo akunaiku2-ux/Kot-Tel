@@ -92,7 +92,7 @@ The request references `docs/agen-b/CONTRACTS.md §8`, but that file and an Agen
 - `FakeBotPool` selects the least-leased eligible fake client with a stable account-id tie-break and returns typed cooldown deadlines; this is test behavior, not a Telegram scheduling recommendation.
 - `FakeChunkCryptor` is an **identity codec with no confidentiality, integrity, or key protection**. `InMemoryFileKeyStore` stores only synthetic handles. They must never be wired into production.
 - In-memory DB/index/sync stores validate the contract surface but do not prove transactional durability, multi-process safety, Room migrations, or cross-device conflict behavior.
-- Contract tests live under `core/testing/src/test`. Local Gradle execution is not available in this sandbox unless JDK/Android SDK is supplied. CI currently invokes app tasks only; `:core:testing:testDebugUnitTest` must be run explicitly or added to the CI matrix before claiming the new A-owned APIs passed CI.
+- Contract tests live under `core/testing/src/test`. Local Gradle execution is not available in this sandbox unless JDK/Android SDK is supplied. CI invokes app assemble/unit/lint tasks plus global ktlint/Detekt scans, but does not invoke `:core:testing:testDebugUnitTest` or explicit A module compile tasks. The first A3 PR check (`49490330661`) failed in `:core:botpool:detekt` with five reported issues; full logs were not retrievable in this sandbox. No A3 compile or unit-test pass is claimed.
 
 ## Next gate
 

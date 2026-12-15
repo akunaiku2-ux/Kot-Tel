@@ -45,7 +45,7 @@
 ## D-A3-004 — CI coverage modul A masih pending
 
 - **Tanggal:** 2026-12-15 UTC.
-- **Konteks:** `scripts/ci-verify.sh` saat ini menjalankan `:app` tasks; app belum bergantung ke modul A dan CI ini tidak memverifikasi API/fakes baru.
+- **Konteks:** `scripts/ci-verify.sh` menjalankan app build/test/lint dan global `ktlintCheck`/`detekt`; belum ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit.
 - **Keputusan:** catat keterbatasan; minta Agent C memperluas CI coverage bersama request issue #8. Tidak mengedit workflow/scripts milik C tanpa prosedur cross-fix.
-- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK.
+- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. CI run `49490330661` gagal di `:core:botpool:detekt` dengan lima issue; KDoc follow-up belum rerun.
 - **Cara membalikkan:** setelah CI memanggil task A yang relevan dan run lulus, perbarui status dengan run URL/commit serta task tepat yang diuji.

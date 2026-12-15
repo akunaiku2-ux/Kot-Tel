@@ -7,7 +7,8 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Siklus A2 REA / A-G1 **selesai**; siklus berikutnya A3 Contract v0 + Fake sedang disiapkan sebagai draft pada branch kerja. Belum ada adapter/implementasi produksi A4.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
-- PR #9 masih open/mergeable, belum direview dan tidak memiliki status checks yang dilaporkan saat terakhir diperiksa. Draft A3 di branch ini memperluas isi PR; sebelum push, judul/body perlu mencerminkan perubahan code + docs.
+- PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
+- CI run `49490330661` pada commit A3 pertama **gagal** di `:core:botpool:detekt` dengan lima issue; log detail tidak dapat diambil dari sandbox. KDoc untuk tipe publik ditambahkan sebagai follow-up, tetapi belum ada hasil rerun.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.
@@ -31,7 +32,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - `scripts/verify-deps.sh`: lulus, 31 modul terpetakan; arah dependensi tetap sesuai ownership.
 - Version catalog TOML dan version references: parse sukses, tidak ada reference yang hilang. Semua Kotlin source mematuhi batas 120 kolom saat pemeriksaan statis.
 - `./gradlew --no-daemon :core:testing:testDebugUnitTest` tidak dapat dijalankan: sandbox tidak menyediakan `java`/`JAVA_HOME`; hasil compile/test belum diketahui.
-- `scripts/ci-verify.sh` saat ini menjalankan task `:app` saja dan belum compile/test modul A; issue #8 adalah permintaan C untuk memperluas CI ke modul B. Koordinasikan penambahan modul A di sana tanpa mengedit wilayah C.
+- CI menjalankan task build/test/lint `:app` dan global `ktlintCheck`/`detekt`; tidak ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Run pertama sudah gagal di `:core:botpool:detekt`. Issue #8 adalah permintaan C untuk memperluas CI ke modul B; koordinasikan penambahan task A di sana tanpa mengedit wilayah C.
 - Tidak ada kredensial, device/native build, Telegram runtime, upload/download, benchmark, atau pengukuran APK/RAM dilakukan.
 
 ## Langkah berikutnya

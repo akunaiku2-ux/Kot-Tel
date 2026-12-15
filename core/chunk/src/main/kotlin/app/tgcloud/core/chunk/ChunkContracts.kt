@@ -6,6 +6,7 @@ import app.tgcloud.core.model.FileId
 import app.tgcloud.core.model.PartIdentity
 import app.tgcloud.core.model.PartIndex
 
+/** Maps a logical part to its offset in the original plaintext file. */
 public data class ChunkLayout(
     public val identity: PartIdentity,
     public val plaintextOffsetBytes: Long,
