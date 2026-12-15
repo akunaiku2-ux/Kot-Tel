@@ -8,7 +8,7 @@
 |---|---|---|
 | Toolchain | JDK jdk4py 21.0.13.1 + Kotlin compiler 2.4.10 | smoke test `kotlin-jvm-smoke-ok` |
 | Algoritma murni | Kompilasi keenam `*/algorithm/*.kt` + `tests/integration/agen-b/AlgorithmChecks.kt`; eksekusi jar JVM | `AGENT-B-ALGORITHM-CHECKS-PASS: transfer, range, cache, backup, fetch, torrent; exhaustive small part ranges` |
-| ktlint | ktlint 2.0.0 terhadap keenam module `src/**/*.kt` dan `TgCloudApplication.kt` | exit 0; `.editorconfig` invalid style value warns and defaults to KTLINT_OFFICIAL |
+| ktlint | ktlint 2.0.0 terhadap keenam module `src/**/*.kt` dan `tests/integration/agen-b/AlgorithmChecks.kt` | exit 0; `.editorconfig` invalid style value warns and defaults to KTLINT_OFFICIAL |
 
 Perintah JVM terakhir (toolchain sementara):
 
