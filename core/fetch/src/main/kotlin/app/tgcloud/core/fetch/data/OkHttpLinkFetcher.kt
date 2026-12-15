@@ -56,16 +56,14 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         }
     }
 
-    private fun execute(url: HttpUrl): Response {
-        return client
-            .newCall(
-                Request
-                    .Builder()
-                    .url(url)
-                    .header("Accept-Encoding", "identity")
-                    .build(),
-            ).execute()
-    }
+    private fun execute(url: HttpUrl): Response = client
+        .newCall(
+            Request
+                .Builder()
+                .url(url)
+                .header("Accept-Encoding", "identity")
+                .build(),
+        ).execute()
 
     private suspend fun consumeResponse(
         request: LinkRequest,
@@ -86,12 +84,11 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         return result
     }
 
-    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String {
-        return safeFileName(
+    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String =
+        safeFileName(
             request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
             url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
         )
-    }
 
     private fun validateResponse(url: HttpUrl, response: Response) {
         if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
