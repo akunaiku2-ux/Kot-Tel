@@ -14,7 +14,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 
 - Harness JVM murni (`tests/integration/agen-b/AlgorithmChecks.kt`) dikompilasi dan dijalankan; output: `AGENT-B-ALGORITHM-CHECKS-PASS: transfer, range, cache, backup, fetch, torrent; exhaustive small part ranges`.
 - ktlint 2.0.0 memeriksa keenam tree `src/**/*.kt`; exit 0. Repo `.editorconfig` masih memuat nilai `ktlint_code_style=official` yang diperingatkan ktlint; lint tetap memakai default resmi.
-- `:core:transfer` menyediakan Hilt `@HiltWorker` + scheduler WorkManager dengan constraint jaringan dan exponential retry. Aplikasi belum memasang `HiltWorkerFactory` lewat `Configuration.Provider`; ini diminta ke C melalui issue #8 karena `:app` berada di wilayah C.
+- `:core:transfer` menyediakan Hilt `@HiltWorker` + scheduler WorkManager dengan constraint jaringan dan exponential retry. PR C #6 memasang `HiltWorkerFactory`, tetapi app belum bergantung pada modul transfer/backup untuk aggregate bindings; follow-up diminta di issue #8.
 - CI PR #10 yang memakai workflow `main` lama **gagal** pada `:core:backup:detekt` dengan `Analysis failed with 233 issues`; task assemble berhenti sebelum kode Android terkompilasi. Detail log berada di host penyimpanan Actions yang tak dapat diakses dari sandbox. C menanggapi dengan PR #6 yang menambah build/test enam modul, Hilt WorkerFactory, dan report Detekt; CI PR #6 run `49492496376` lulus dalam 3m27s, namun PR masih terbuka sehingga workflow/report belum masuk ke basis PR #10.
 - Ini **bukan** bukti compile/test Android. Gradle/Android SDK tidak tersedia lokal dan CI belum mencapai compile keenam modul B.
 

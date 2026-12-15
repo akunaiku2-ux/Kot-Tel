@@ -65,6 +65,9 @@ public class OkHttpLinkFetcher
                                 .build(),
                         ).execute()
                 try {
+                    if (parsed.isHttps && !response.request.url.isHttps) {
+                        throw IOException("Refusing HTTPS downgrade redirect")
+                    }
                     if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
                     val declared = response.body.contentLength().takeIf { it >= 0L }
                     if (declared != null &&
