@@ -179,6 +179,6 @@ data class TorrentState(val id: String, val name: String, val progressBytes: Lon
 | Pembersihan cache TDLib | `suspend fun TgClient.optimizeStorage(maxBytes: Long): Long` | cache |
 | Waktu tersuntik | `interface TimeSource { fun nowMillis(): Long }` di `:core:common` | semua |
 
-**Pembaruan koordinasi 2026-12-15:** draf Agen A pada PR #9 (HEAD `bfc8d56`, belum merge/tagged) kini mencakup seluruh kebutuhan issue #7 melalui `TelegramClient.readPartRange`, `ChunkReader.readPlaintext`, `RandomAccessByteSource`, `ChunkManifest`/`ChunkLayout` dengan ukuran plaintext/stored terpisah, `UploadPartLedger`, `AccountCooldownStore.resumeAt`, `TelegramClient.optimizeStorage`, dan `TimeSource`. Ini API usulan, bukan dependency yang tersedia di `main`; B tidak meminta breaking change dari draf tersebut dan akan menambahkan adaptor setelah `contract-v0` masuk.
+**Pembaruan koordinasi 2026-12-15:** draf Agen A pada PR #9 (HEAD `915ef6e`, belum merge/tagged) kini mencakup seluruh kebutuhan issue #7 melalui `TelegramClient.readPartRange`, `ChunkReader.readPlaintext`, `RandomAccessByteSource`, `ChunkManifest`/`ChunkLayout` dengan ukuran plaintext/stored terpisah, `UploadPartLedger`, `AccountCooldownStore.resumeAt`, `TelegramClient.optimizeStorage`, dan `TimeSource`. Ini API usulan, bukan dependency yang tersedia di `main`; B tidak meminta breaking change dari draf tersebut dan akan menambahkan adaptor setelah `contract-v0` masuk.
 
 Sambil menunggu: adaptor tipis + fake di `internal/fake`, tidak berhenti (U3).
