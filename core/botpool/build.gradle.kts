@@ -1,3 +1,4 @@
+import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 plugins { id("app.tgcloud.android.library") }
@@ -24,7 +25,7 @@ val printDetektReports = tasks.register("printDetektReports") {
                     for (fileIndex in 0 until files.length) {
                         val fileNode = files.item(fileIndex)
                         val reportPath = fileNode.attributes.getNamedItem("name").nodeValue
-                        val sourceFile = java.io.File(reportPath)
+                        val sourceFile = File(reportPath)
                         val repositoryPath = if (sourceFile.isAbsolute) {
                             sourceFile.relativeTo(rootProject.projectDir).path
                         } else {
