@@ -81,6 +81,62 @@ public class UploadPartLedgerTest {
     }
 
     @Test
+    public fun mismatchedIdentityCannotMutateFencedClaim() {
+        val ledger = InMemoryUploadPartLedger()
+        val part = identity()
+        val claimResult = runImmediate { ledger.claim(part, now, now.plusSeconds(30)) }
+        val claim = (claimResult as UploadPartClaimResult.Claimed).claim
+        val mismatched = claim.copy(identity = part.copy(storedSha256 = Sha256Digest("c".repeat(64))))
+
+        assertEquals(LedgerMutationResult.STALE_CLAIM, runImmediate { ledger.markSending(mismatched, now) })
+        assertEquals(UploadPartState.CLAIMED, runImmediate { ledger.get(part.key) }?.state)
+        assertEquals(LedgerMutationResult.APPLIED, runImmediate { ledger.markSending(claim, now) })
+        assertEquals(
+            LedgerMutationResult.STALE_CLAIM,
+            runImmediate { ledger.markOutcomeUnknown(mismatched, now.plusSeconds(1)) },
+        )
+        assertEquals(UploadPartState.SENDING, runImmediate { ledger.get(part.key) }?.state)
+        assertEquals(
+            LedgerMutationResult.APPLIED,
+            runImmediate { ledger.markOutcomeUnknown(claim, now.plusSeconds(1)) },
+        )
+        assertEquals(
+            LedgerMutationResult.STALE_CLAIM,
+            runImmediate { ledger.resolveAbsentAfterReconciliation(mismatched, now.plusSeconds(2)) },
+        )
+        assertEquals(UploadPartState.OUTCOME_UNKNOWN, runImmediate { ledger.get(part.key) }?.state)
+
+        val remote = TelegramMessageRef(
+            accountId = TelegramAccountId("account-a"),
+            chatId = TelegramChatId(-100L),
+            messageId = TelegramMessageId(2L),
+        )
+        assertEquals(
+            LedgerMutationResult.STALE_CLAIM,
+            runImmediate { ledger.markUploaded(mismatched, remote, now.plusSeconds(2)) },
+        )
+        assertEquals(UploadPartState.OUTCOME_UNKNOWN, runImmediate { ledger.get(part.key) }?.state)
+        assertEquals(
+            LedgerMutationResult.APPLIED,
+            runImmediate { ledger.markUploaded(claim, remote, now.plusSeconds(2)) },
+        )
+
+        val releaseLedger = InMemoryUploadPartLedger()
+        val releaseResult = runImmediate { releaseLedger.claim(part, now, now.plusSeconds(30)) }
+        val releaseClaim = (releaseResult as UploadPartClaimResult.Claimed).claim
+        val mismatchedRelease = releaseClaim.copy(identity = mismatched.identity)
+        assertEquals(
+            LedgerMutationResult.STALE_CLAIM,
+            runImmediate { releaseLedger.releaseBeforeSend(mismatchedRelease, now) },
+        )
+        assertEquals(UploadPartState.CLAIMED, runImmediate { releaseLedger.get(part.key) }?.state)
+        assertEquals(
+            LedgerMutationResult.APPLIED,
+            runImmediate { releaseLedger.releaseBeforeSend(releaseClaim, now) },
+        )
+    }
+
+    @Test
     public fun expiredPreSendClaimCanBeFencedAndReclaimed() {
         val ledger = InMemoryUploadPartLedger()
         val part = identity()

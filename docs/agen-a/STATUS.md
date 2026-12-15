@@ -31,6 +31,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 ## Validasi dan keterbatasan A3
 
 - `scripts/verify-deps.sh`: lulus, 31 modul terpetakan; arah dependensi tetap sesuai ownership.
+- Static audit A3 menemukan fake ledger menerima mutasi dengan part key/token cocok tetapi `PartIdentity` berbeda pada `markSending`, `markUploaded`, `markOutcomeUnknown`, dan `releaseBeforeSend`. Pengecekan identitas penuh ditambahkan untuk semua transisi; tes fencing adversarial ditambahkan, tetapi belum dikompilasi/dijalankan.
 - Version catalog TOML dan version references: parse sukses, tidak ada reference yang hilang. Semua Kotlin source mematuhi batas 120 kolom saat pemeriksaan statis.
 - `./gradlew --no-daemon :core:testing:testDebugUnitTest` tidak dapat dijalankan: sandbox tidak menyediakan `java`/`JAVA_HOME`; hasil compile/test belum diketahui.
 - CI menjalankan task build/test/lint `:app` dan global `ktlintCheck`/`detekt`; run `49523476188` lulus pada cleanup head `d58ac5e`, termasuk verifikasi ABI/zip APK dan upload. Workflow tetap tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit, sehingga compile/JUnit A3 belum terbukti. Issue #8 adalah koordinasi dengan C untuk coverage modul; minta task A tanpa mengedit wilayah C.

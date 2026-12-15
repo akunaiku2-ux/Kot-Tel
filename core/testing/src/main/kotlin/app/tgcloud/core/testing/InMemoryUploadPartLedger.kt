@@ -78,7 +78,7 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
         val current = entries[claim.identity.key] ?: return@synchronized LedgerMutationResult.STALE_CLAIM
         val expiry = current.claimExpiresAt
         when {
-            current.token != claim.token -> LedgerMutationResult.STALE_CLAIM
+            current.identity != claim.identity || current.token != claim.token -> LedgerMutationResult.STALE_CLAIM
 
             current.state != UploadPartState.CLAIMED || expiry == null -> LedgerMutationResult.INVALID_TRANSITION
 
@@ -102,7 +102,9 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
         now: Instant,
     ): LedgerMutationResult = synchronized(lock) {
         val current = entries[claim.identity.key] ?: return@synchronized LedgerMutationResult.STALE_CLAIM
-        if (current.token != claim.token) return@synchronized LedgerMutationResult.STALE_CLAIM
+        if (current.identity != claim.identity || current.token != claim.token) {
+            return@synchronized LedgerMutationResult.STALE_CLAIM
+        }
         if (current.state != UploadPartState.SENDING && current.state != UploadPartState.OUTCOME_UNKNOWN) {
             return@synchronized LedgerMutationResult.INVALID_TRANSITION
         }
@@ -119,7 +121,9 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
     override suspend fun markOutcomeUnknown(claim: UploadPartClaim, now: Instant): LedgerMutationResult =
         synchronized(lock) {
             val current = entries[claim.identity.key] ?: return@synchronized LedgerMutationResult.STALE_CLAIM
-            if (current.token != claim.token) return@synchronized LedgerMutationResult.STALE_CLAIM
+            if (current.identity != claim.identity || current.token != claim.token) {
+                return@synchronized LedgerMutationResult.STALE_CLAIM
+            }
             if (current.state != UploadPartState.SENDING) return@synchronized LedgerMutationResult.INVALID_TRANSITION
             entries[claim.identity.key] = current.copy(
                 state = UploadPartState.OUTCOME_UNKNOWN,
@@ -132,7 +136,9 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
     override suspend fun releaseBeforeSend(claim: UploadPartClaim, now: Instant): LedgerMutationResult =
         synchronized(lock) {
             val current = entries[claim.identity.key] ?: return@synchronized LedgerMutationResult.STALE_CLAIM
-            if (current.token != claim.token) return@synchronized LedgerMutationResult.STALE_CLAIM
+            if (current.identity != claim.identity || current.token != claim.token) {
+                return@synchronized LedgerMutationResult.STALE_CLAIM
+            }
             if (current.state != UploadPartState.CLAIMED) return@synchronized LedgerMutationResult.INVALID_TRANSITION
             entries[claim.identity.key] = current.copy(
                 state = UploadPartState.RETRYABLE,

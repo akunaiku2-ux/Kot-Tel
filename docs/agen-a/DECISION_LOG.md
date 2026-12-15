@@ -30,7 +30,7 @@
 
 - **Tanggal:** 2026-12-15 UTC.
 - **Konteks:** file terenkripsi mempunyai framing/authentication overhead; send timeout tidak membuktikan Telegram tidak membuat pesan.
-- **Keputusan:** `PartIdentity` mencatat plain/stored size dan SHA-256 secara terpisah; ledger unik pada `(fileId, partIndex)`, memagari klaim dengan token, dan state `SENDING`/`OUTCOME_UNKNOWN` hanya kembali retryable sesudah remote reconciliation yang terminal dan authoritative. `AccountCooldown.resumeAt` memakai absolute wall-clock time; elapsed time memakai monotonic clock.
+- **Keputusan:** `PartIdentity` mencatat plain/stored size dan SHA-256 secara terpisah; ledger unik pada `(fileId, partIndex)`, memagari setiap mutasi dengan kecocokan identitas penuh dan fencing token, dan state `SENDING`/`OUTCOME_UNKNOWN` hanya kembali retryable sesudah remote reconciliation yang terminal dan authoritative. `AccountCooldown.resumeAt` memakai absolute wall-clock time; elapsed time memakai monotonic clock.
 - **Bukti:** source-policy patterns dan failure classes di `rea/SYNTHESIS-A.md` serta requirements issue #7. Ini keputusan API/desain, belum implementasi Room/Telegram.
 - **Batas:** ukuran part, RPC fragmentation, retry/pacing, resume margin dan kuota Telegram tetap bukan nilai yang diverifikasi.
 

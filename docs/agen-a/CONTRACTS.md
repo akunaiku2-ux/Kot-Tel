@@ -67,7 +67,7 @@ SENDING/OUTCOME_UNKNOWN --authoritative remote hit--> UPLOADED
 SENDING/OUTCOME_UNKNOWN --terminal send + authoritative miss--> RETRYABLE
 ```
 
-- `claim` is atomic. A live pre-send claim returns `InProgress`; an expired pre-send claim may be fenced by a new token. Stale tokens cannot mutate the row.
+- `claim` is atomic. A live pre-send claim returns `InProgress`; an expired pre-send claim may be fenced by a new token. Every mutation checks both the exact `PartIdentity` and fencing token; a matching part key or token alone cannot mutate the row.
 - `markSending` is persisted immediately before the remote operation. Once in `SENDING`, the claim is not released by a local timeout or cancellation; recovery uses `listForReconciliation`, `findPart`, then `markUploaded` or `resolveAbsentAfterReconciliation` only after the original send is terminal.
 - `markUploaded` is the only transition that stores a durable Telegram message reference. The message ref includes account, chat, and message IDs; a TDLib transient `fileId` is not a durable substitute.
 - `resolveAbsentAfterReconciliation` carries the original fencing token, so a stale lookup cannot reset a newer send attempt. It is called only after the send is terminal and a remote miss is authoritative.
