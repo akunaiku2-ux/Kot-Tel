@@ -58,6 +58,13 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Keputusan:** (b). `BackupTreeScanResult` membawa `files` terpilih dan `presentPaths` seluruh file; `BackupPlanner.missingPaths` menghasilkan path stale deterministik; DAO menghapus stale entry satu per satu. Ini mencegah limit bind besar dan mempertahankan file yang glob kecualikan namun masih ada. Kini identifier direktori SAF berulang menggagalkan scan alih-alih dilewati diam-diam, sehingga scan ambigu tidak dapat memicu penghapusan stale.
 - **Membalikkan:** bila desain indeks memakai tombstone/scan ID transaksional, pindahkan rekonsiliasi ke satu operasi Room atomik setelah ada tes migrasi dan provider.
 
-## 9. Izin sistem
+## 9. Tolak path relatif SAF duplikat
+- **Konteks:** indeks backup memakai `(ruleId, relativePath)` sebagai primary key. Dua dokumen SAF berbeda dapat menampilkan path relatif sama, sehingga scan akan menimpa salah satu fingerprint/URI tanpa identitas unik; rekonsiliasi setelah scan ambigu berisiko menghasilkan indeks yang tidak merepresentasikan tree.
+- **Opsi:** (a) terima path duplikat dan biarkan urutan provider menentukan dokumen yang tersimpan; (b) gagalkan scan ketika path relatif dari entri tree berulang.
+- **Data:** `BackupTreeScanner` membentuk path dari nama display SAF; DAO menggunakan path itu sebagai kunci entry. Guard siklus ID direktori sudah menggagalkan tree ambigu, dan helper guard bisa diuji tanpa Android.
+- **Keputusan:** (b). Guard melihat setiap child file maupun direktori; kegagalan scan mencegah worker menyelesaikan rekonsiliasi stale. Tambahkan unit test pure Kotlin untuk path berulang.
+- **Membalikkan:** bila model indeks berubah ke document ID stabil dan memberi representasi path ambigu yang disengaja, hapus guard setelah tes provider membuktikan pemetaan deterministik.
+
+## 10. Izin sistem
 - **Data:** [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive/android/src/main/AndroidManifest.xml:5-22` memakai `POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `MANAGE_EXTERNAL_STORAGE`. [TERVERIFIKASI-KODE] `.../permissions/AllFilesAccess.kt:9-20` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `package:` URI; `BatteryOptimization.kt:9-19` memakai `ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback ke layar pengaturan.
 - **Keputusan:** deklarasikan hanya izin yang dipakai modul B; `READ/WRITE_EXTERNAL_STORAGE` dibatasi `maxSdkVersion=28`/`32`, `MANAGE_EXTERNAL_STORAGE` opsional untuk restore ke path bebas. `SystemRequirements` mengekspos status + Intent + kunci string konsekuensi untuk C. Rincian: `PERMISSIONS.md`.

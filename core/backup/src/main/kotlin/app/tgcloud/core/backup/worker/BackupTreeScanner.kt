@@ -59,6 +59,7 @@ internal class BackupTreeScanner(
                             ?: error("SAF document has no display name")
                     val mime = it.string(DocumentsContract.Document.COLUMN_MIME_TYPE) ?: "application/octet-stream"
                     val path = if (parentPath.isEmpty()) name else "$parentPath/$name"
+                    visited.requireNewRelativePath(path)
                     if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
                         queue.add(id to path)
                     } else {

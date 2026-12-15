@@ -21,4 +21,14 @@ public class BackupTreeVisitGuardTest {
             guard.requireNewDirectory("directory")
         }
     }
+
+    @Test
+    public fun ambiguousRelativePathFailsTheScan() {
+        val guard = BackupTreeVisitGuard()
+        guard.requireNewRelativePath("photos/same.jpg")
+
+        assertThrows(IllegalStateException::class.java) {
+            guard.requireNewRelativePath("photos/same.jpg")
+        }
+    }
 }
