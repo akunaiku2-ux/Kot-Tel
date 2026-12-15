@@ -45,6 +45,25 @@ public class RangeAlgorithmsTest {
         assertEquals(7L, result.chunks.sumOf { it.requestedPlainLength })
     }
 
+    @Test public fun chunkMapperHandlesLargestValidInclusiveOffset() {
+        val lastByte = Long.MAX_VALUE - 1L
+        val result =
+            ChunkRangeMapper.map(lastByte, lastByte, Long.MAX_VALUE, Long.MAX_VALUE, 0L)
+                as ChunkMappingResult.Mapped
+
+        assertEquals(1, result.chunks.size)
+        assertEquals(Long.MAX_VALUE, result.chunks.single().cipherLength)
+        assertEquals(lastByte, result.chunks.single().plainChunkOffset)
+        assertEquals(1L, result.chunks.single().requestedPlainLength)
+    }
+
+    @Test public fun chunkMapperRejectsCipherStrideOverflow() {
+        assertEquals(
+            ChunkMappingResult.InvalidLayout,
+            ChunkRangeMapper.map(0L, 0L, 2L, Long.MAX_VALUE, 1L),
+        )
+    }
+
     @Test public fun prefetchIsBoundedAndSeekStartsSmall() {
         val fast = PrefetchPlanner.next(0, 20_000_000, 10_000_000, 0)!!
         assertTrue(fast.length <= 4L * 1024L * 1024L)
