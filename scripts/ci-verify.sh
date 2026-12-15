@@ -33,8 +33,14 @@ for report in Path(".").glob("**/build/reports/detekt/*.xml"):
             source = item.attrib.get("source", item.attrib.get("id", "Detekt"))
             detail = item.attrib.get("message", "")
             findings.append(f"{source_file}:{line}: {source}: {detail}")
+if not findings:
+    source_findings = [
+        line for line in lines
+        if "core/designsystem/src/" in line and ".kt:" in line
+    ]
+    findings.extend(source_findings)
 if findings:
-    message += "\n\nDetekt findings (report summary):\n" + "\n".join(findings)
+    message += "\n\nStatic-analysis findings:\n" + "\n".join(findings)
 message = message[:6500]
 message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 print(f"::error title=Gradle verification failed::{message}")
