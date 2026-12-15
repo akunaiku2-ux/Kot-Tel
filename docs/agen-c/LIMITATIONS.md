@@ -10,3 +10,9 @@
 - Token/warna/UI belum menjadi definisi desain final; C3 masih backlog.
 
 Keterbatasan diperbarui dengan bukti aktual setelah setiap CI run/release; tidak ada klaim APK berhasil sampai ada artifact terverifikasi.
+
+## Perbaikan release & CI modul A (2026-12-15, lanjutan)
+
+- **[TERVERIFIKASI-LOG CI] Release main selalu gagal sejak bootstrap** karena `android.nonFinalResIds=false` → R8 optimized resource shrinking menolak. Sudah diperbaiki menjadi `true`; verifikasi menunggu run push `main` setelah PR sesi ini di-merge. Belum ada APK release bertanda tangan sampai secrets signing diisi manusia.
+- **`:core:testing:testDebugUnitTest`** ditambahkan ke CI atas permintaan A (issue #8); sandbox tidak dapat menjalankannya lokal. Validasi hanya lewat CI.
+- **Kontrak A (`contract-v0`) dan B belum ada di `main`** (PR #9 dan #10 masih terbuka); semua layar C4 dibangun di atas fake lokal sampai keduanya di-merge.
