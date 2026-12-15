@@ -22,16 +22,22 @@ public enum class TelegramAuthFailureCategory {
 public sealed interface TelegramAuthState {
     /** No authenticated session is available. */
     public data object LoggedOut : TelegramAuthState
+
     /** The session requires a phone number before continuing. */
     public data object WaitingForPhoneNumber : TelegramAuthState
+
     /** A verification code is required. */
     public data object WaitingForCode : TelegramAuthState
+
     /** Two-step verification password is required. */
     public data object WaitingForPassword : TelegramAuthState
+
     /** The authenticated client may perform Telegram operations. */
     public data object Ready : TelegramAuthState
+
     /** Authentication stopped with a sanitized failure category. */
     public data class Failed(public val category: TelegramAuthFailureCategory) : TelegramAuthState
+
     /** The local client lifecycle has ended. */
     public data object Closed : TelegramAuthState
 }
@@ -40,12 +46,16 @@ public sealed interface TelegramAuthState {
 public sealed interface TelegramFailure {
     /** Server-reported account wait translated to an absolute deadline. */
     public data class FloodWait(public val resumeAt: Instant) : TelegramFailure
+
     /** The operation requires an authenticated session. */
     public data object AuthorizationRequired : TelegramFailure
+
     /** No usable network path was available. */
     public data object NetworkUnavailable : TelegramFailure
+
     /** The local client has already been closed. */
     public data object SessionClosed : TelegramFailure
+
     /** The operation cannot be retried without changing its input or account state. */
     public data object PermanentFailure : TelegramFailure
 }

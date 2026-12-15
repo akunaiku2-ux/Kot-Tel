@@ -14,7 +14,7 @@ dependencies {
 val printDetektReports = tasks.register("printDetektReports") {
     doLast {
         val reportDirectory = layout.buildDirectory.dir("reports/detekt").get().asFile
-        var issueCount = 0
+        val findings = mutableListOf<String>()
         if (reportDirectory.exists()) {
             reportDirectory.walkTopDown()
                 .filter { it.isFile && it.extension == "xml" }
@@ -35,22 +35,23 @@ val printDetektReports = tasks.register("printDetektReports") {
                         for (errorIndex in 0 until errors.length) {
                             val error = errors.item(errorIndex)
                             if (error.nodeName != "error") continue
-                            issueCount += 1
                             val line = error.attributes.getNamedItem("line")?.nodeValue ?: "1"
                             val message = error.attributes.getNamedItem("message")?.nodeValue ?: "Detekt finding"
                             val rule = error.attributes.getNamedItem("source")?.nodeValue ?: "unknown rule"
-                            val escapedPath = repositoryPath.replace("%", "%25").replace(",", "%2C")
-                            val escapedMessage = message
-                                .replace("%", "%25")
-                                .replace("\r", "%0D")
-                                .replace("\n", "%0A")
-                            println("::error file=$escapedPath,line=$line,title=Detekt $rule::$escapedMessage")
+                            findings += "$repositoryPath:$line [$rule] $message"
                         }
                     }
                 }
         }
-        if (issueCount == 0) {
+        if (findings.isEmpty()) {
             println("::notice title=Detekt report::No XML findings found; diagnostic finalizer executed.")
+        } else {
+            val summary = "${findings.size} findings: " + findings.joinToString(" | ")
+            val escapedSummary = summary
+                .replace("%", "%25")
+                .replace("\r", "%0D")
+                .replace("\n", "%0A")
+            println("::error title=Detekt report::$escapedSummary")
         }
     }
 }
