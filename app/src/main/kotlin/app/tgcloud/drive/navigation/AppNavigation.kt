@@ -142,7 +142,7 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
     ),
 )
 
-private fun NavHostController.navigateToTopLevel(route: Any) {
+internal fun NavHostController.navigateToTopLevel(route: Any) {
     navigate(route) {
         popUpTo<DriveRoute> { saveState = true }
         launchSingleTop = true
