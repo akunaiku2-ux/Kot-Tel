@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -41,28 +42,33 @@ internal class CacheScreenUiTest {
         composeRule.onNodeWithText(
             "No files were inspected, cleared, or changed.",
             substring = true,
-        ).assertIsDisplayed()
-        composeRule.onNodeWithText("Cache data is not connected").assertIsDisplayed()
-        composeRule.onNodeWithText("Clear cache").assertIsNotEnabled()
-        composeRule.onNodeWithText("Back to settings").performClick()
+        ).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Cache data is not connected").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Clear cache").performScrollTo().assertIsNotEnabled()
+        composeRule.onNodeWithText("Back to settings").performScrollTo().performClick()
         composeRule.runOnIdle { assertTrue(returned) }
     }
 
     @Test
-    fun loadingAndErrorStatesAreAccessibleAndRetryable() {
-        var retries = 0
+    fun loadingStateHasAnAccessibleLabel() {
         composeRule.setContent {
             TgCloudTheme {
                 CacheScreen(state = CacheUiState.Loading, onBack = {}, onRetry = {}, onClearCache = {})
             }
         }
-        composeRule.onNodeWithContentDescription("Loading local cache summary").assertIsDisplayed()
 
+        composeRule.onNodeWithContentDescription("Loading local cache summary").assertIsDisplayed()
+    }
+
+    @Test
+    fun errorStateCanBeRetried() {
+        var retries = 0
         composeRule.setContent {
             TgCloudTheme {
                 CacheScreen(state = CacheUiState.Error, onBack = {}, onRetry = { retries += 1 }, onClearCache = {})
             }
         }
+
         composeRule.onNodeWithText("Cache summary unavailable").assertIsDisplayed()
         composeRule.onNodeWithText("Try again").performClick()
         composeRule.runOnIdle { assertEquals(1, retries) }

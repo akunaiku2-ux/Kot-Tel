@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -31,8 +32,8 @@ internal class ChannelsScreenUiTest {
         composeRule.onNodeWithText("Local preview only").assertIsDisplayed()
         composeRule.onNodeWithText("Not configured").assertIsDisplayed()
         composeRule.onNodeWithText("Conservative").assertIsDisplayed()
-        composeRule.onNodeWithText("No channels configured").assertIsDisplayed()
-        composeRule.onNodeWithText("Add channel unavailable").assertIsNotEnabled()
+        composeRule.onNodeWithText("No channels configured").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Add channel unavailable").performScrollTo().assertIsNotEnabled()
     }
 
     @Test
