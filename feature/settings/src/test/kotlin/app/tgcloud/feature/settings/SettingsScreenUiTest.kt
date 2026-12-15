@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -36,10 +37,10 @@ internal class SettingsScreenUiTest {
 
         composeRule.onNodeWithText("Follow device setting").assertIsDisplayed()
         composeRule.onNodeWithText("Use dynamic color").assertIsDisplayed()
-        composeRule.onNodeWithText("Third-party storage notice").assertIsDisplayed()
-        composeRule.onNodeWithText("Dark").performClick()
+        composeRule.onNodeWithText("Third-party storage notice").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Dark").performScrollTo().performClick()
         composeRule.runOnIdle { assertEquals(ThemeMode.DARK, selectedTheme) }
-        composeRule.onNodeWithText("Open cache preview").performClick()
+        composeRule.onNodeWithText("Open cache preview").performScrollTo().performClick()
         composeRule.runOnIdle { assertTrue(openedCache) }
     }
 }
