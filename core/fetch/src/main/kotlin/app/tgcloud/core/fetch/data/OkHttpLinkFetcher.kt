@@ -1,7 +1,7 @@
 package app.tgcloud.core.fetch.data
 
 import app.tgcloud.core.fetch.api.LinkRequest
-import app.tgcloud.core.fetch.api.safeFileName
+import app.tgcloud.core.fetch.algorithm.safeFileName
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
