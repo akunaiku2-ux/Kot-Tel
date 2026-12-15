@@ -29,7 +29,7 @@ public object NeverCancelled : CancellationSignal {
     override fun isCancellationRequested(): Boolean = false
 }
 
-public fun CancellationSignal.throwIfCancellationRequested(): Unit {
+public fun CancellationSignal.throwIfCancellationRequested() {
     if (isCancellationRequested()) {
         throw CancellationException("Operation cancelled.")
     }
@@ -42,17 +42,13 @@ public fun CancellationSignal.throwIfCancellationRequested(): Unit {
 public interface RandomAccessByteSource : AutoCloseable {
     public val sizeBytes: Long
 
-    public suspend fun readAt(
-        offsetBytes: Long,
-        requestedBytes: Int,
-        cancellation: CancellationSignal,
-    ): ByteArray
+    public suspend fun readAt(offsetBytes: Long, requestedBytes: Int, cancellation: CancellationSignal): ByteArray
 
     override fun close(): Unit
 }
 
 /** Validates that a range lies within a source without overflowing Long arithmetic. */
-public fun ByteRange.requireWithin(sizeBytes: Long): Unit {
+public fun ByteRange.requireWithin(sizeBytes: Long) {
     require(sizeBytes >= 0L) { "Source size must not be negative." }
     require(endExclusiveBytes <= sizeBytes) { "ByteRange extends past the source size." }
 }
