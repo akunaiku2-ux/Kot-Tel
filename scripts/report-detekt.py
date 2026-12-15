@@ -22,6 +22,34 @@ def markdown_cell(value: str) -> str:
     return safe_value.replace("|", "\\|").replace("\n", " ").replace("\r", " ")
 
 
+def collect_unit_test_failures() -> tuple[list[tuple[str, str, str]], list[Path]]:
+    failures: list[tuple[str, str, str]] = []
+    malformed: list[Path] = []
+    reports = sorted(Path(".").glob("**/build/test-results/testDebugUnitTest/TEST-*.xml"))
+
+    for report in reports:
+        try:
+            root = ET.parse(report).getroot()
+        except (ET.ParseError, OSError):
+            malformed.append(report)
+            continue
+        module = report.as_posix().split("/build/test-results/", 1)[0]
+        for test_case in root.iter():
+            if local_name(test_case.tag) != "testcase":
+                continue
+            class_name = test_case.attrib.get("classname", "")
+            method_name = test_case.attrib.get("name", "unknown test")
+            test_name = ".".join(part for part in (class_name, method_name) if part)
+            for result in test_case:
+                result_type = local_name(result.tag)
+                if result_type not in {"failure", "error"}:
+                    continue
+                detail = result.attrib.get("message", "").strip() or result.attrib.get("type", result_type)
+                failures.append((module, test_name, " ".join(detail.split())))
+
+    return failures, malformed
+
+
 def main() -> int:
     log_path = Path(sys.argv[1])
     build_status = int(sys.argv[2])
@@ -51,6 +79,8 @@ def main() -> int:
                 rule = item.attrib.get("source", item.attrib.get("id", "Detekt"))
                 detail = item.attrib.get("message", "").strip()
                 findings.append((f"{source_file}:{line}", rule, detail))
+
+    test_failures, malformed_test_reports = collect_unit_test_failures()
 
     lines: list[str] = []
     if findings:
@@ -87,6 +117,33 @@ def main() -> int:
         print(f"::error title=Detekt report unavailable::{escape_command(reason)}")
     else:
         lines.extend(["## Gradle verification failed", "No complete Detekt report was available; inspect the Gradle output above."])
+
+    if test_failures:
+        annotation_lines = [f"{module}: {name}: {detail}" for module, name, detail in test_failures]
+        failure_annotation = f"Unit test failures ({len(test_failures)}):\n" + "\n".join(annotation_lines)
+        if len(failure_annotation) > 4_500:
+            failure_annotation = failure_annotation[:4_500] + "\n(More failures are available in the test result XML.)"
+        print(f"::error title=Unit test failures::{escape_command(failure_annotation)}")
+        lines.extend(
+            [
+                "## Unit test failures",
+                f"Found **{len(test_failures)} failing test(s)** across Gradle unit-test reports.",
+                "",
+                "| Module | Test | Failure |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for module, name, detail in test_failures[:200]:
+            lines.append(
+                f"| `{markdown_cell(module)}` | `{markdown_cell(name)}` | {markdown_cell(detail)} |"
+            )
+        if len(test_failures) > 200:
+            lines.extend(["", f"_Showing 200 of {len(test_failures)} failures._"])
+
+    if malformed_test_reports:
+        warning = f"Could not parse {len(malformed_test_reports)} JUnit XML report(s)."
+        print(f"::warning title=JUnit report parse warning::{escape_command(warning)}")
+        lines.extend(["", warning, *[f"- `{report}`" for report in malformed_test_reports]])
 
     compiler_diagnostics = [
         line
@@ -125,9 +182,9 @@ def main() -> int:
         with Path(summary_value).open("a", encoding="utf-8") as summary:
             summary.write("\n".join(lines) + "\n\n")
 
-    if findings:
+    if findings or test_failures:
         return 1
-    if build_status == 0 and (not reports or malformed):
+    if build_status == 0 and (not reports or malformed or malformed_test_reports):
         return 1
     return 0
 
