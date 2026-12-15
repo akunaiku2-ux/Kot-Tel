@@ -1,0 +1,29 @@
+name: Contract request
+description: Minta antarmuka lintas agen tanpa mengubah wilayah pemilik kontrak.
+title: '[contract-request] '
+labels: [contract-request]
+body:
+  - type: dropdown
+    id: recipient
+    attributes:
+      label: Agen penerima
+      options: [agen-a, agen-b, agen-c]
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Kebutuhan dan konteks
+      description: Jelaskan use case yang dibutuhkan.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Usulan tanda tangan API dan contoh pemakaian
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Fake/adaptor sementara

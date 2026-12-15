@@ -1,0 +1,28 @@
+# Peta wilayah U2. Identitas akun GitHub Agen A/B belum diberikan pada bootstrap;
+# owner repository dicantumkan sebagai fallback maintainer untuk file mereka.
+# Kode agen lain tidak boleh diubah oleh C tanpa prosedur cross-fix U2.
+/core/model/ @akunaiku2-ux
+/core/common/ @akunaiku2-ux
+/core/testing/ @akunaiku2-ux
+/core/database/ @akunaiku2-ux
+/core/telegram/ @akunaiku2-ux
+/core/botpool/ @akunaiku2-ux
+/core/chunk/ @akunaiku2-ux
+/core/security/ @akunaiku2-ux
+/core/index/ @akunaiku2-ux
+/core/sync/ @akunaiku2-ux
+/core/transfer/ @akunaiku2-ux
+/core/stream/ @akunaiku2-ux
+/core/torrent/ @akunaiku2-ux
+/core/fetch/ @akunaiku2-ux
+/core/backup/ @akunaiku2-ux
+/core/cache/ @akunaiku2-ux
+/app/ @akunaiku2-ux
+/core/designsystem/ @akunaiku2-ux
+/feature/ @akunaiku2-ux
+/benchmark/ @akunaiku2-ux
+/build-logic/ @akunaiku2-ux
+/gradle/ @akunaiku2-ux
+/.github/ @akunaiku2-ux
+/scripts/ @akunaiku2-ux
+/docs/agen-c/ @akunaiku2-ux

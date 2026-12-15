@@ -1,0 +1,67 @@
+# TG Cloud — Version Catalog
+# C owns shared toolchain and dependencies. A/B may add aliases ONLY inside their marked
+# sections below. Keep versions/aliases aligned with docs/agen-c/TOOLCHAIN.md and U2.
+# Toolchain checked 2026-12-15 UTC; other modules must verify new dependency versions.
+
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+gradleWrapper = "9.6.0"
+compileSdk = "37"
+minSdk = "26"
+targetSdk = "37"
+jdk = "17"
+composeBom = "2026.12.00"
+activityCompose = "1.13.0"
+hilt = "2.61"
+ktlint = "15.0.1"
+detekt = "2.0.0-alpha.8"
+
+# === AGEN-A ===
+# === /AGEN-A ===
+
+# === AGEN-B ===
+# === /AGEN-B ===
+
+[libraries]
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+androidx-compose-ui-test = { module = "androidx.compose.ui:ui-test" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+hilt-gradle-plugin = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
+ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+
+# === AGEN-A ===
+# Agen A adds its library aliases here; version refs must be declared in its versions section.
+# === /AGEN-A ===
+
+# === AGEN-B ===
+# Agen B adds its library aliases here; version refs must be declared in its versions section.
+# === /AGEN-B ===
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+
+# === AGEN-A ===
+# === /AGEN-A ===
+
+# === AGEN-B ===
+# === /AGEN-B ===

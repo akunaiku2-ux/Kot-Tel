@@ -1,0 +1,28 @@
+# Log keputusan Agen C
+
+## 2026-12-15 — Gradle di root repo
+- **Konteks:** prompt mengizinkan Gradle di `/android` atau root; belum ada build files.
+- **Opsi:** subfolder `android/` vs root.
+- **Data:** CI sederhana dan semua modul berada langsung pada repo.
+- **Keputusan:** root repository (`settings.gradle.kts` di root).
+- **Membalikkan:** hanya jika struktur multi-platform tumbuh dan migrasi path/CI diuji.
+
+## 2026-12-15 — Baseline Android build
+- **Konteks:** perlu versi stabil sesuai tanggal sistem dan AGP 9.
+- **Data:** Reply/JetNews Compose Samples memakai AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, Gradle 9.6.0. Kotlin 2.5.0/AGP 9.5.3 belum berhasil dijalankan di sandbox.
+- **Keputusan:** pin baseline tersebut; jangan terapkan `org.jetbrains.kotlin.android`, gunakan built-in Kotlin AGP. Ambil kompatibilitas nyata dari CI, bukan diasumsikan.
+- **Membalikkan:** turunkan/ubah versi hanya jika CI membuktikan incompatibility, dengan tabel toolchain diperbarui.
+
+## 2026-12-15 — Detekt
+- **Konteks:** detekt stabil 1.23.8 lebih lama dari toolchain; detekt 2.0.0-alpha.8 adalah yang riset kompatibilitasnya sesuai AGP 9.5.3/Gradle 9.9.4/Kotlin 2.5.0.
+- **Keputusan:** pilih 2.0.0-alpha.8 untuk bootstrap; status alpha dinyatakan eksplisit. ktlint-gradle 15.0.1 menjadi formatter/linter utama.
+- **Membalikkan:** pindah ke stable ketika rilis stable kompatibel dapat diverifikasi dan CI lulus.
+
+## 2026-12-15 — Artefak rilis & ABI
+- **Konteks:** distribusi sideload satu ABI dan tak boleh mengirim signing material ke Git.
+- **Keputusan:** satu APK `arm64-v8a`, R8/shrinkResources untuk release, signing dilakukan lewat secret/env dan APK hanya sebagai artifact; `dist/*.apk` di-ignore.
+- **Membalikkan:** perubahan distribusi harus mempertahankan hanya arm64 dan pemulihan kunci.
+
+## 2026-12-15 — Branch dan workflow
+- **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
+- **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.

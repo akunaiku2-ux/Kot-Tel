@@ -1,0 +1,23 @@
+name: Blocker
+description: Laporkan kegagalan yang menghambat integrasi atau CI.
+title: '[blocker] '
+labels: [blocker]
+body:
+  - type: textarea
+    id: owner
+    attributes:
+      label: Agen penerima / wilayah
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Langkah reproduksi dan keluaran aman
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Dampak dan workaround sementara
+    validations:
+      required: true

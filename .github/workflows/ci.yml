@@ -1,0 +1,109 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel obsolete PR builds, but never cancel an in-flight main release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Debug build, tests, lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle and cache
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Verify and assemble debug APK
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ktlintCheck detekt
+      - name: Verify debug APK ABI and zip alignment
+        run: scripts/verify-apk.sh "$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tg-cloud-debug-arm64-${{ github.sha }}
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 5
+
+  release:
+    name: Main release artifact
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle and cache
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Assemble unsigned release
+        run: ./gradlew --no-daemon --stacktrace :app:assembleRelease
+      - name: Align and sign when release secrets exist
+        env:
+          APK_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          APK_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          APK_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          APK_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          apk="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$apk"
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          aligned="${apk%.apk}-aligned.apk"
+          "$tools/zipalign" -P 16 -f 4 "$apk" "$aligned"
+          if [[ -n "$APK_KEYSTORE_BASE64" && -n "$APK_KEYSTORE_PASSWORD" && -n "$APK_KEY_ALIAS" && -n "$APK_KEY_PASSWORD" ]]; then
+            printf '%s' "$APK_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.jks" \
+              --ks-pass "env:APK_KEYSTORE_PASSWORD" --ks-key-alias "$APK_KEY_ALIAS" \
+              --key-pass "env:APK_KEY_PASSWORD" --out "$RUNNER_TEMP/tg-cloud-release.apk" "$aligned"
+            "$tools/apksigner" verify --verbose "$RUNNER_TEMP/tg-cloud-release.apk"
+            cp "$RUNNER_TEMP/tg-cloud-release.apk" app/build/outputs/apk/release/tg-cloud-arm64-v8a-release.apk
+            echo 'Release APK: signed.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            cp "$aligned" app/build/outputs/apk/release/tg-cloud-arm64-v8a-release-unsigned.apk
+            echo 'Release APK: unsigned; signing secrets not configured.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -f "$aligned"
+          artifact="$(find app/build/outputs/apk/release -maxdepth 1 -name 'tg-cloud-arm64-v8a-release*.apk' -print -quit)"
+          if [[ "$artifact" == *-unsigned.apk ]]; then
+            scripts/verify-apk.sh "$artifact"
+          else
+            scripts/verify-apk.sh "$artifact" --signed
+          fi
+          (cd app/build/outputs/apk/release && sha256sum tg-cloud-arm64-v8a-release*.apk > SHA256SUMS)
+      - name: Upload release APK and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tg-cloud-release-arm64-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/release/tg-cloud-arm64-v8a-release*.apk
+            app/build/outputs/apk/release/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
