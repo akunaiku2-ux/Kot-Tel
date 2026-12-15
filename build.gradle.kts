@@ -1,3 +1,10 @@
+buildscript {
+    dependencies {
+        // API-only for detekt's Android Kotlin integration; do not apply the legacy Kotlin Android plugin.
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.5.0")
+    }
+}
+
 plugins {
     alias(libs.plugins.detekt) apply false
 }
