@@ -9,9 +9,11 @@ plugins {
     alias(libs.plugins.detekt) apply false
 }
 
+val detektKtlintWrapper = libs.detekt.ktlint.wrapper
+
 subprojects {
     apply(plugin = "dev.detekt")
-    dependencies.add("detektPlugins", libs.detekt.ktlint.wrapper)
+    dependencies.add("detektPlugins", detektKtlintWrapper)
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
