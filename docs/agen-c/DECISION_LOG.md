@@ -14,8 +14,8 @@
 - **Membalikkan:** turunkan/ubah versi hanya jika CI membuktikan incompatibility, dengan tabel toolchain diperbarui.
 
 ## 2026-12-15 — Detekt
-- **Konteks:** detekt stabil 1.23.8 lebih lama dari toolchain; detekt 2.0.0-alpha.8 adalah yang riset kompatibilitasnya sesuai AGP 9.5.3/Gradle 9.9.4/Kotlin 2.5.0.
-- **Keputusan:** pilih 2.0.0-alpha.8 untuk bootstrap; status alpha dinyatakan eksplisit. ktlint-gradle 15.0.1 menjadi formatter/linter utama.
+- **Konteks:** detekt stabil 1.23.8 lebih lama dari toolchain; detekt 2.0.0-alpha.8 mendukung Gradle modern dan memiliki rekomendasi compiler/AGP sesuai.
+- **Keputusan:** pilih 2.0.0-alpha.8 dengan plugin ID `dev.detekt`; Gradle 9.6 wrapper memenuhi minimum yang didokumentasikan meski bukan tuple rekomendasi penuh. ktlint-gradle 15.0.1 menjadi formatter/linter utama.
 - **Membalikkan:** pindah ke stable ketika rilis stable kompatibel dapat diverifikasi dan CI lulus.
 
 ## 2026-12-15 — Artefak rilis & ABI

@@ -1,6 +1,3 @@
-build:
-  maxIssues: 0
-
 config:
   validation: true
   warningsAsErrors: false
@@ -8,11 +5,11 @@ config:
 complexity:
   LongMethod:
     active: true
-    threshold: 60
+    allowedLines: 59
   LongParameterList:
     active: true
-    functionThreshold: 8
-    constructorThreshold: 10
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 9
 
 style:
   MagicNumber:
