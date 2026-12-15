@@ -50,9 +50,8 @@ internal class DriveScreenUiTest {
     }
 
     @Test
-    fun fileSelectionEmitsStableIdAndErrorsCanBeRetried() {
+    fun fileSelectionEmitsStableId() {
         var selectedId = ""
-        var retries = 0
         composeRule.setContent {
             TgCloudTheme {
                 DriveScreen(
@@ -65,14 +64,18 @@ internal class DriveScreenUiTest {
                     onOpenFile = { selectedId = it },
                     onOpenExampleFile = {},
                     onOpenSamplePlayer = {},
-                    onRetry = { retries += 1 },
+                    onRetry = {},
                 )
             }
         }
 
         composeRule.onNodeWithText("Notes.txt").assertIsDisplayed().performClick()
         composeRule.runOnIdle { assertEquals("file-123", selectedId) }
+    }
 
+    @Test
+    fun errorStateCanBeRetried() {
+        var retries = 0
         composeRule.setContent {
             TgCloudTheme {
                 DriveScreen(
@@ -86,6 +89,7 @@ internal class DriveScreenUiTest {
                 )
             }
         }
+
         composeRule.onNodeWithText("Drive is unavailable").assertIsDisplayed()
         composeRule.onNodeWithText("Try again").performClick()
         composeRule.runOnIdle { assertEquals(1, retries) }
