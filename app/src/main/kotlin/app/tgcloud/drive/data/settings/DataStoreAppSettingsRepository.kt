@@ -36,5 +36,4 @@ private val onboardingCompleteKey = booleanPreferencesKey("onboarding_complete")
 private val dynamicColorKey = booleanPreferencesKey("dynamic_color")
 private val themeModeKey = stringPreferencesKey("theme_mode")
 
-private fun String?.toThemeMode(): ThemeMode =
-    ThemeMode.entries.firstOrNull { it.name == this } ?: ThemeMode.SYSTEM
+private fun String?.toThemeMode(): ThemeMode = ThemeMode.entries.firstOrNull { it.name == this } ?: ThemeMode.SYSTEM
