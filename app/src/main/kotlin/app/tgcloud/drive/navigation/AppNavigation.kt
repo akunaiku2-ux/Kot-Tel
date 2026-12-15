@@ -154,7 +154,10 @@ private fun topLevelDestinations(currentDestination: NavDestination?): List<TopL
         label = stringResource(R.string.nav_settings),
         icon = Icons.Filled.Settings,
         selected = currentDestination?.hasRoute<SettingsRoute>() == true ||
-            currentDestination?.hasRoute<CacheRoute>() == true,
+            currentDestination?.hasRoute<CacheRoute>() == true ||
+            currentDestination?.hasRoute<BackupRoute>() == true ||
+            currentDestination?.hasRoute<TorrentRoute>() == true ||
+            currentDestination?.hasRoute<SyncRoute>() == true,
     ),
 )
 

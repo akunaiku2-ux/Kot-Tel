@@ -4,6 +4,10 @@
     <string name="settings_storage_error_retry">Coba lagi memuat pengaturan</string>
     <string name="settings_storage_section">Penyimpanan</string>
     <string name="settings_open_cache">Buka pratinjau cache</string>
+    <string name="settings_service_previews_section">Pratinjau layanan lokal</string>
+    <string name="settings_open_backup">Buka pratinjau cadangan</string>
+    <string name="settings_open_torrent">Buka pratinjau unduhan tautan</string>
+    <string name="settings_open_sync">Buka pratinjau sinkronisasi</string>
     <string name="settings_title">Pengaturan</string>
     <string name="settings_theme_section">Tampilan</string>
     <string name="settings_theme_system">Ikuti setelan perangkat</string>

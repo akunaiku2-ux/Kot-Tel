@@ -1,0 +1,16 @@
+<resources>
+    <string name="backup_title">Backups</string>
+    <string name="backup_loading">Loading local backup summary</string>
+    <string name="backup_error_title">Backup summary unavailable</string>
+    <string name="backup_error_message">The local preview could not be loaded. Try again.</string>
+    <string name="backup_retry">Try again</string>
+    <string name="backup_preview_title">Local preview only</string>
+    <string name="backup_preview_message">The backup service is not connected. No files were read or written.</string>
+    <string name="backup_history_section">Backup history</string>
+    <string name="backup_empty_title">No backup history</string>
+    <string name="backup_empty_description">No backup has been recorded yet.</string>
+    <string name="backup_last_run">Last backup</string>
+    <string name="backup_create_unavailable">Creating backups is unavailable until a backup service is connected.</string>
+    <string name="backup_create">Create backup</string>
+    <string name="backup_back_to_settings">Back to settings</string>
+</resources>

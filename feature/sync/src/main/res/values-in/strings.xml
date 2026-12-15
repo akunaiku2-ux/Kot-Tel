@@ -1,0 +1,18 @@
+<resources>
+    <string name="sync_title">Sinkronisasi indeks</string>
+    <string name="sync_loading">Memuat ringkasan sinkronisasi lokal</string>
+    <string name="sync_error_title">Ringkasan sinkronisasi tidak tersedia</string>
+    <string name="sync_error_message">Pratinjau lokal tidak dapat dimuat. Coba lagi.</string>
+    <string name="sync_retry">Coba lagi</string>
+    <string name="sync_preview_title">Pratinjau lokal saja</string>
+    <string name="sync_preview_message">Layanan sinkronisasi belum terhubung. Tidak ada data indeks lokal atau jarak jauh yang dibaca atau diubah.</string>
+    <string name="sync_status_section">Status sinkronisasi</string>
+    <string name="sync_empty_title">Belum ada riwayat sinkronisasi</string>
+    <string name="sync_empty_description">Belum ada ringkasan indeks atau proses sinkronisasi.</string>
+    <string name="sync_last_run">Sinkronisasi terakhir: %1$s</string>
+    <string name="sync_pending_changes">Perubahan tertunda: %1$d</string>
+    <string name="sync_conflict_count">Konflik: %1$d</string>
+    <string name="sync_action_unavailable">Sinkronisasi belum tersedia sampai layanan sinkronisasi terhubung.</string>
+    <string name="sync_now">Sinkronkan sekarang</string>
+    <string name="sync_back_to_settings">Kembali ke pengaturan</string>
+</resources>

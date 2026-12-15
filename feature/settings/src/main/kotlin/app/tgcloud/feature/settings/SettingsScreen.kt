@@ -36,6 +36,9 @@ public fun SettingsScreen(
     onThemeModeChange: (ThemeMode) -> Unit,
     onDynamicColorChange: (Boolean) -> Unit,
     onOpenCache: () -> Unit,
+    onOpenBackup: () -> Unit,
+    onOpenTorrent: () -> Unit,
+    onOpenSync: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -56,6 +59,16 @@ public fun SettingsScreen(
             TgCloudSectionHeader(title = stringResource(R.string.settings_storage_section))
             Button(onClick = onOpenCache, modifier = Modifier.fillMaxWidth()) {
                 Text(text = stringResource(R.string.settings_open_cache))
+            }
+            TgCloudSectionHeader(title = stringResource(R.string.settings_service_previews_section))
+            Button(onClick = onOpenBackup, modifier = Modifier.fillMaxWidth()) {
+                Text(text = stringResource(R.string.settings_open_backup))
+            }
+            Button(onClick = onOpenTorrent, modifier = Modifier.fillMaxWidth()) {
+                Text(text = stringResource(R.string.settings_open_torrent))
+            }
+            Button(onClick = onOpenSync, modifier = Modifier.fillMaxWidth()) {
+                Text(text = stringResource(R.string.settings_open_sync))
             }
             TgCloudStatusBanner(
                 title = stringResource(R.string.settings_privacy_title),

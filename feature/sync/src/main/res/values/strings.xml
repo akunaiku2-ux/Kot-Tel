@@ -1,0 +1,18 @@
+<resources>
+    <string name="sync_title">Index sync</string>
+    <string name="sync_loading">Loading local sync summary</string>
+    <string name="sync_error_title">Sync summary unavailable</string>
+    <string name="sync_error_message">The local preview could not be loaded. Try again.</string>
+    <string name="sync_retry">Try again</string>
+    <string name="sync_preview_title">Local preview only</string>
+    <string name="sync_preview_message">The sync service is not connected. No local or remote index data was read or changed.</string>
+    <string name="sync_status_section">Synchronization status</string>
+    <string name="sync_empty_title">No synchronization history</string>
+    <string name="sync_empty_description">No sync run or index summary is available yet.</string>
+    <string name="sync_last_run">Last sync: %1$s</string>
+    <string name="sync_pending_changes">Pending changes: %1$d</string>
+    <string name="sync_conflict_count">Conflicts: %1$d</string>
+    <string name="sync_action_unavailable">Synchronization is unavailable until a sync service is connected.</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_back_to_settings">Back to settings</string>
+</resources>

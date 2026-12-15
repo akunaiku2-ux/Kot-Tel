@@ -27,4 +27,13 @@ internal data class PlayerRoute(val sourceId: String)
 internal data object CacheRoute
 
 @Serializable
+internal data object BackupRoute
+
+@Serializable
+internal data object TorrentRoute
+
+@Serializable
+internal data object SyncRoute
+
+@Serializable
 internal data object SettingsRoute

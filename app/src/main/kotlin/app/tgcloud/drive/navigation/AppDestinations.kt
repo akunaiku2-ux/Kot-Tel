@@ -47,6 +47,7 @@ internal fun NavGraphBuilder.appDestinations(
     channelsDestination()
     playerDestination(navController)
     cacheDestination(navController)
+    auxiliaryDestinations(navController)
     accountsDestination()
     settingsDestination(navController, settings, onThemeModeChange, onDynamicColorChange)
 }
@@ -178,6 +179,9 @@ private fun NavGraphBuilder.settingsDestination(
             onThemeModeChange = onThemeModeChange,
             onDynamicColorChange = onDynamicColorChange,
             onOpenCache = { navController.navigate(CacheRoute) },
+            onOpenBackup = { navController.navigate(BackupRoute) },
+            onOpenTorrent = { navController.navigate(TorrentRoute) },
+            onOpenSync = { navController.navigate(SyncRoute) },
         )
     }
 }

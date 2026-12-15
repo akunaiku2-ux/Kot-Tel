@@ -21,9 +21,12 @@ internal class SettingsScreenUiTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun themeAndCacheControlsExposeActionsAndPrivacyNotice() {
+    fun themeAndFeatureNavigationExposeActionsAndPrivacyNotice() {
         var selectedTheme: ThemeMode? = null
         var openedCache = false
+        var openedBackup = false
+        var openedTorrent = false
+        var openedSync = false
         composeRule.setContent {
             TgCloudTheme {
                 SettingsScreen(
@@ -31,16 +34,28 @@ internal class SettingsScreenUiTest {
                     onThemeModeChange = { selectedTheme = it },
                     onDynamicColorChange = {},
                     onOpenCache = { openedCache = true },
+                    onOpenBackup = { openedBackup = true },
+                    onOpenTorrent = { openedTorrent = true },
+                    onOpenSync = { openedSync = true },
                 )
             }
         }
 
         composeRule.onNodeWithText("Follow device setting").assertIsDisplayed()
         composeRule.onNodeWithText("Use dynamic color").assertIsDisplayed()
-        composeRule.onNodeWithText("Third-party storage notice").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Dark").performScrollTo().performClick()
-        composeRule.runOnIdle { assertEquals(ThemeMode.DARK, selectedTheme) }
         composeRule.onNodeWithText("Open cache preview").performScrollTo().performClick()
-        composeRule.runOnIdle { assertTrue(openedCache) }
+        composeRule.onNodeWithText("Open backup preview").performScrollTo().performClick()
+        composeRule.onNodeWithText("Open link downloads preview").performScrollTo().performClick()
+        composeRule.onNodeWithText("Open sync preview").performScrollTo().performClick()
+        composeRule.onNodeWithText("Third-party storage notice").performScrollTo().assertIsDisplayed()
+
+        composeRule.runOnIdle {
+            assertEquals(ThemeMode.DARK, selectedTheme)
+            assertTrue(openedCache)
+            assertTrue(openedBackup)
+            assertTrue(openedTorrent)
+            assertTrue(openedSync)
+        }
     }
 }
