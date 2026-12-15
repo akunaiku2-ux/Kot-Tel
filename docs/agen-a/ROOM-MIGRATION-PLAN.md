@@ -8,7 +8,7 @@ Master prompt A4/A7 menetapkan Room, ekspor schema, WAL dan FTS; implementasi dr
 
 ## Data versi dan perbandingan awal
 
-Pada 2026-12-15 dokumentasi resmi mencantumkan Room 2.8.5 dan Room 3.0.3 sebagai stabil: [Room 2.x](https://developer.android.com/jetpack/androidx/releases/room) dan [Room 3](https://developer.android.com/jetpack/androidx/releases/room3). Room 3 berganti package, memerlukan `SQLiteDriver`, memakai API berbasis coroutine dan menambahkan FTS5. Room 2.x mempertahankan API `SupportSQLite` dan mendukung Room FTS4. Pilihan akhir belum dibuat: prototipe dan uji migrasi dari database SQLite draft harus membandingkan keselamatan data, kompatibilitas KSP/JDK dan dukungan FTS sebelum app wiring. Tidak memakai destructive migration sebagai jalan pintas. Perbandingan ini berdasarkan dokumentasi, bukan hasil build atau benchmark.
+Pada 2026-12-15 dokumentasi resmi mencantumkan Room 2.8.5 dan Room 3.0.3 sebagai stabil: [Room 2.x](https://developer.android.com/jetpack/androidx/releases/room) dan [Room 3](https://developer.android.com/jetpack/androidx/releases/room3). Room 3 berganti package, memerlukan `SQLiteDriver`, memakai API berbasis coroutine dan menambahkan FTS5. Room 2.x mempertahankan API `SupportSQLite` dan mendukung Room FTS4. Prototipe in-memory terisolasi memakai Room 2.8.5 + KSP dan FTS4 untuk menguji API yang lebih dekat ke SQLite draft, bukan keputusan final atau perpindahan database. Pilihan akhir belum dibuat: prototipe dan uji migrasi dari database SQLite draft harus membandingkan keselamatan data, kompatibilitas KSP/JDK dan dukungan FTS sebelum app wiring. Tidak memakai destructive migration sebagai jalan pintas. Perbandingan ini berdasarkan dokumentasi, bukan hasil build atau benchmark.
 
 ## Langkah implementasi
 
