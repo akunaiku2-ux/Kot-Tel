@@ -7,7 +7,7 @@ Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (
 - B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
 - Branch sesi berbasis `origin/main` `4a9b432`. Issue #7 (kontrak A), #8 (cakupan CI/report Detekt C), dan #11 (penyelarasan versi WorkManager/Hilt) terbuka sebagai permintaan koordinasi.
 - Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
-- Draf kontrak A v0 dan fake kini diajukan di PR #9 (HEAD `3ad8ed3`), tetapi PR belum merge dan CI run `49497395355` gagal; `origin/main` belum memiliki API itu. B tetap memakai port lokal; gateway transfer dan pembacaan byte/range masih adapter placeholder.
+- Draf kontrak A v0 dan fake kini diajukan di PR #9 (HEAD `fb98c9f`), tetapi PR belum merge dan CI sebelumnya (`49497395355`) gagal; run terbaru `49498388362` masih pending, jadi `origin/main` belum memiliki API itu. B tetap memakai port lokal; gateway transfer dan pembacaan byte/range masih adapter placeholder.
 - Tooling sementara: JDK 21 + Kotlin 2.4.10 + ktlint 2.0.0 di `/tmp`; bukan bagian repo.
 
 ## Bukti yang dijalankan

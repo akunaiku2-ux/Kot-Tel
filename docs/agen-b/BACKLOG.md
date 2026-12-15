@@ -17,7 +17,7 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
 | 12 | `:core:backup` SAF scan + scheduling/restore | jalan | scan menerapkan glob sebelum hashing, mempertahankan entri yang ada namun dikecualikan, dan hanya merekonsiliasi setelah query tree lengkap; remote versioning dan konfirmasi transfer belum tuntas |
 | 13 | `:core:torrent` pipeline + service tanpa native `.so` | jalan terbatas | mendeklarasikan `UNSUPPORTED_ENGINE`; tidak melakukan BitTorrent |
-| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A diajukan PR #9 tetapi belum merge dan CI terakhir gagal; API di `main` belum berubah |
+| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A diajukan PR #9 (head `fb98c9f`), belum merge; CI sebelumnya gagal dan run terbaru pending, API di `main` belum berubah |
 | 15 | Dukungan UI C/API untuk transfer/player/backup/cache | sebagian | kontrak API tersedia; UI tidak diintegrasikan |
 | 16 | Crash/reboot/network/low-memory/device tests | terblokir | butuh CI/perangkat arm64; tidak dieksekusi |
 | 17 | Ukuran APK/RAM/CPU/baterai/LeakCanary | terblokir | butuh release build + perangkat |
