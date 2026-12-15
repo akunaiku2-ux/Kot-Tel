@@ -47,5 +47,5 @@
 - **Tanggal:** 2026-12-15 UTC.
 - **Konteks:** `scripts/ci-verify.sh` menjalankan app build/test/lint dan global `ktlintCheck`/`detekt`; belum ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit.
 - **Keputusan:** catat keterbatasan; minta Agent C memperluas CI coverage bersama request issue #8. Tidak mengedit workflow/scripts milik C tanpa prosedur cross-fix.
-- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. `49500537443` mengungkap ClassSignature pada `ByteRange`/`PartKey` dan empat KDoc spacing gaps; `49501192525` menegaskan `TelegramMessageRef` harus tetap multiline agar tidak melanggar batas 120 kolom. Formatting sudah dikoreksi, rerun diperlukan.
+- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. Model formatting findings sudah dikoreksi; run `49502378984` melewati Model lalu gagal di Security Detekt dengan empat issue yang perlu diagnosis.
 - **Cara membalikkan:** setelah CI memanggil task A yang relevan dan run lulus, perbarui status dengan run URL/commit serta task tepat yang diuji.
