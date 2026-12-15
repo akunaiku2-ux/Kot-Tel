@@ -4,8 +4,8 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Fase: bootstrap C-F1, C5 optimasi CI, C3 riset desain selesai; fondasi C2/G2, CI enam modul/WorkManager, dan laporan Detekt di PR #6 lulus CI. Pin WorkManager/Hilt sudah disejajarkan dengan permintaan B dan lulus CI. Empat Compose semantics/UI tests kini lulus CI run `49496028509` setelah mengganti assertion yang tidak tersedia.
-- Branch aktif sesi: `arena/e69cb84d-kot-tel`.
+- Fase: bootstrap C-F1, C5 optimasi CI, C3 riset desain selesai. PR #6 (C2/G2 fondasi, CI enam modul B + WorkManager, laporan Detekt) sudah DI-MERGE squash ke `main` pada 2026-12-15: `88c494243f31dca06aecf05508454b61f0b4b2f6`. Berikutnya: perbaikan release R8 (`nonFinalResIds`) + task `:core:testing` di CI, lalu C4 app shell.
+- Branch aktif sesi: `arena/39a0d7b2-kot-tel` (branch sesi Arena; jangan ganti nama/berpindah).
 - Bootstrap PR #1 merged squash ke `main` pada 2026-12-15: `63f70d0da027c762eb62c249cb63d3747ff929a4`; tag `bootstrap-ready` mengarah ke commit itu.
 - C5 PR #4 merged squash ke `main`: `eb0797e3e4bc1d632bf3afb850a9788362be87d3`.
 - Koordinasi agen A/B dimulai lewat issue #2/#3; kontrak business API belum ditambahkan ke checkout ketika status ini dicatat.
@@ -20,13 +20,17 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - C2 di PR #6: `TgCloudTheme` memakai MaterialExpressiveTheme, dynamic/fallback color; semantic spacing/shapes, section/empty/status/progress components dan previews light/dark. Progress-label unit tests serta empat Compose semantics/UI tests dengan Robolectric 4.18.1 lulus pada CI run `49496028509` (3m51s), bersama lint/Detekt, ABI/zipalign dan APK artifact.
 - Local static checks bootstrap: TOML/version refs, PyYAML workflow/forms, `bash -n scripts/*.sh`, `scripts/verify-deps.sh` (31 modul), diff whitespace lulus.
 - Issue #8: CI menjalankan `assembleDebug` dan `testDebugUnitTest` untuk enam modul B; app memakai HiltWorkerFactory/WorkManager `Configuration.Provider`. Run `49490858227` lulus. Detekt detail ditambahkan sebagai summary dan artifact (`if: always()`); run `49492496376` lulus 3m27s dan mengunggah Checkstyle XML 7,903 byte. Reporter juga diuji sintetik untuk path clean/failing. Catatan B: ketika C4 menghubungkan API B, app perlu memasukkan `:core:transfer` dan `:core:backup` ke compile classpath agar worker factories teragregasi Hilt; belum dipasang sekarang karena C4/API integration belum dimulai. PR #10 CI sebelumnya gagal di Detekt (236 issues) sebelum change ini masuk ke `main`.
+
+- [TERVERIFIKASI-LOG CI] Job `Main release artifact` di `main` GAGAL pada setiap push sejak bootstrap (run `49480559973`, `49482085344`, `49483595404`, `49531475292`). Log job `152499231360` (via check-run logs URL) menunjukkan penyebab: `:app:minifyReleaseWithR8` gagal `Optimized resource shrinking requires non-final IDs` karena `gradle.properties` menyetel `android.nonFinalResIds=false`. Perbaikan C: set `android.nonFinalResIds=true` (syarat R8 optimized resource shrinking AGP 9).
+- [TERVERIFIKASI-KODE] Issue #8 (permintaan A): `scripts/ci-verify.sh` kini menjalankan `:core:testing:testDebugUnitTest`, yang juga mengompilasi seluruh modul `:core:*` milik A (model/common/testing/database/telegram/botpool/chunk/security/index/sync) lewat dependensi `api` pada `:core:testing`. Permintaan A sebelumnya (komentar issue #8 pada 11:20 UTC) belum tercakup di PR #6.
+- [PERINGATAN KATALOG] Setelah PR #6 masuk `main`, bagian `# === AGEN-A ===` di PR #9 menambah ulang `junit4` (versions+libraries) yang kini sudah ada di bagian umum C (`junit=4.13.2`, alias `junit4`); saat rebase A perlu menghapus duplikat itu agar TOML tidak punya kunci ganda. Sudah dikomentari di issue #8/PR #9.
 - Issue #11: katalog C menyelaraskan `workManager=2.12.0` dan `hiltWork=1.4.0` sesuai permintaan B; CI PR #6 run `49494133102` lulus. Alias/ref di blok AGEN-B tetap milik B dan belum diubah.
 - Sandbox tidak memiliki Java/JDK/Android SDK/adb; bukti assemble/test datang dari CI, bukan local Gradle.
 - Tidak ada implementasi business logic A/B yang terdeteksi; 12 layar masih placeholder. Kontrak mereka perlu dibaca sebelum integrasi C4.
 
 ## Langkah berikutnya
 
-1. C2/G2 berikutnya: perluas coverage semantik/UI pada komponen dasar (status, empty state, progress) dan pertahankan previews light/dark; jangan menambahkan domain assumptions.
-2. Minta/ikuti review dan merge PR #6 setelah check hijau; issue #8 tetap terbuka sampai perubahan ter-merge.
-3. Sinkronkan kontrak A/B sebelum menghubungkan screen state di C4.
-4. Gunakan PR terpisah untuk perubahan C berikutnya; jangan push ke `main`.
+1. PR perbaikan release R8 + `:core:testing` CI (branch sesi ini): tunggu CI hijau lalu merge; verifikasi job `Main release artifact` di `main` lulus setelah merge.
+2. C4 app shell: tambahkan Navigation Compose type-safe (2.10.2), Hilt `@AndroidEntryPoint`, serde plugin, `hilt-lifecycle-viewmodel-compose` 1.4.0, lifecycle-runtime-compose 2.11.1; layar di atas fake lokal sampai kontrak A (`contract-v0`) dan B (`docs/agen-b/CONTRACTS.md`) masuk `main`.
+3. Saat PR #9/#10 masuk `main`: ganti fake lokal dengan `:core:testing`/API nyata; `:app` menambah `:core:transfer` + `:core:backup` untuk agregasi Hilt worker.
+4. Jangan push langsung ke `main`; gunakan PR dan CI sebagai bukti karena sandbox tidak punya JDK/Android SDK.
