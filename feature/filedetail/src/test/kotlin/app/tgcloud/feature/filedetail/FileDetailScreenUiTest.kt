@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -98,7 +99,7 @@ internal class FileDetailScreenUiTest {
         composeRule.onNodeWithText("Sample document.pdf").assertIsDisplayed()
         composeRule.onNodeWithText("PDF document").assertIsDisplayed()
         composeRule.onNodeWithText("2.4 MB").assertIsDisplayed()
-        composeRule.onNodeWithText("Version").assertIsDisplayed()
+        composeRule.onNodeWithText("Version").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Local preview only").assertIsDisplayed()
         composeRule.onNodeWithText("Download").assertIsNotEnabled()
         composeRule.onNodeWithText("Share").assertIsNotEnabled()
