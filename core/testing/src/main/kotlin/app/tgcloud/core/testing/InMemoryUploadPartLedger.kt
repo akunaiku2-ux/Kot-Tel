@@ -44,8 +44,10 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
                     checkNotNull(existing.claimExpiresAt).isAfter(now) -> UploadPartClaimResult.InProgress
 
                 existing != null &&
-                    (existing.state == UploadPartState.SENDING ||
-                        existing.state == UploadPartState.OUTCOME_UNKNOWN) -> {
+                    (
+                        existing.state == UploadPartState.SENDING ||
+                            existing.state == UploadPartState.OUTCOME_UNKNOWN
+                    ) -> {
                     UploadPartClaimResult.NeedsReconciliation(
                         UploadPartClaim(
                             identity = existing.identity,
