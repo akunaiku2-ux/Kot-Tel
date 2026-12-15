@@ -74,3 +74,11 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 - **Keputusan:** bila URL awal HTTPS, validasi seluruh `Response.priorResponse` chain dan tolak jika request pada hop mana pun memakai HTTP. HTTP awal tetap boleh redirect ke HTTPS. Implementasi terisolasi di `FetchResponseValidator`; unit tests synthetic response chain mencakup downgrade-then-upgrade (tolak) dan seluruh hop HTTPS (terima).
 - **Bukti/batas:** source review OkHttp response chain + tes ditulis; belum dapat dijalankan karena sandbox tidak memiliki Java/JDK dan CI PR #10 masih gagal compile A-owned `:core:testing` sebelum task B.
 - **Membalikkan:** hanya jika aturan keamanan produk secara eksplisit mengizinkan HTTPS request melewati HTTP hop (tidak disarankan).
+
+## 12. Parse Content-Disposition filename parameters without an HTTP parsing dependency
+- **Konteks:** `OkHttpLinkFetcher.responseFileName` sebelumnya mengambil substring sesudah `filename=`. Itu tidak mengenali parameter extended `filename*`, dapat menyertakan sisa header saat hanya `filename*` tersedia, dan memotong filename quoted yang mengandung semicolon.
+- **Opsi:** (a) pertahankan parsing substring; (b) tambah pustaka parser; (c) implementasikan parser parameter kecil pada modul `:core:fetch`.
+- **Data:** modul hanya memerlukan satu header parameter dan sudah menggunakan `safeFileName` untuk sanitasi. Kasus yang ditangani dapat diisolasi dan diuji sebagai fungsi murni tanpa Android/OkHttp.
+- **Keputusan:** (c). Pisahkan parameter dengan state quote/escape, pilih `filename*` valid lebih dulu, decode persen sesuai charset yang dideklarasikan dengan decoder strict, fallback ke `filename` biasa bila parameter extended malformed, lalu teruskan hasilnya ke `safeFileName`. Tidak menambah dependency.
+- **Bukti/batas:** lima unit test algoritma dan assertion integrasi MockWebServer ditambahkan; belum dijalankan karena sandbox tidak memiliki Java/JDK dan CI B masih berhenti di compile A-owned `:core:testing`.
+- **Membalikkan:** ganti parser internal bila proyek mengadopsi pustaka header yang kompatibel Android dan tetap menjaga perilaku prioritas/fallback serta tes adversarial.

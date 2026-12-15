@@ -1,5 +1,6 @@
 package app.tgcloud.core.fetch.data
 
+import app.tgcloud.core.fetch.algorithm.ContentDispositionFileName
 import app.tgcloud.core.fetch.algorithm.safeFileName
 import app.tgcloud.core.fetch.api.LinkRequest
 import kotlinx.coroutines.CancellationException
@@ -93,7 +94,7 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
     }
 
     private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String = safeFileName(
-        request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
+        request.displayName ?: ContentDispositionFileName.parse(response.header("Content-Disposition")),
         url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
     )
 

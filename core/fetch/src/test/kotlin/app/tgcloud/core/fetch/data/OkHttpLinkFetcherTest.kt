@@ -25,7 +25,7 @@ public class OkHttpLinkFetcherTest {
         val server = MockWebServer()
         server.enqueue(
             MockResponse()
-                .setHeader("Content-Disposition", "attachment; filename=clip.mp4")
+                .setHeader("Content-Disposition", "attachment; filename=legacy.mp4; filename*=UTF-8''clip%20final.mp4")
                 .setHeader("Accept-Ranges", "bytes")
                 .setHeader("Content-Type", "video/mp4")
                 .setBody("abcdefgh"),
@@ -38,8 +38,8 @@ public class OkHttpLinkFetcherTest {
                 sink,
             )
 
-            assertEquals(FetchResult("clip.mp4", "video/mp4", 8L, true), result)
-            assertEquals("clip.mp4", sink.fileName)
+            assertEquals(FetchResult("clip final.mp4", "video/mp4", 8L, true), result)
+            assertEquals("clip final.mp4", sink.fileName)
             assertEquals(8L, sink.declaredLength)
             assertEquals("abcdefgh", sink.bytes.clone().readUtf8())
             assertEquals(listOf(0L), sink.offsets)
