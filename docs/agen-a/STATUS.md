@@ -8,7 +8,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - Branch sesi aktif: `arena/721ff746-kot-tel`.
 - Commits A2: `d604620b768db5a88489f9d0052d88ecb06530e7` (REA utama) dan `5e7ab2488572c486e4edeb5952d14706a6bd3669` (status/backlog, sudah di-push).
 - PR #9 masih open/mergeable dan belum direview. Setelah A3 dipush, judul/body sudah diubah menjadi `[A] Complete REA and draft contract v0 with test fakes`.
-- CI annotations pada runs `49493143809`/`49494144254`/`49497395355`/`49498388362` membantu memperbaiki BotPool, Chunk, Common, dan Database. Index findings dari `49499588958` juga diperbaiki. Run `49500082670` menemukan sepuluh Model findings; annotations `49500537443` menunjukkan dua `ClassSignature` dan empat KDoc spacing gaps. Setelah remediasi, run `49501192525` tetap gagal dengan 13 issue; helper diagnostik sementara akan dipakai lagi untuk mengidentifikasi temuan.
+- CI annotations membantu memperbaiki BotPool, Chunk, Common, Database, dan Index. Model run `49500082670` menunjukkan `ClassSignature` findings pada `ByteRange`/`PartKey` serta empat KDoc spacing gaps; semuanya diperbaiki. Run `49501192525` menambah 13 format findings karena `TelegramMessageRef` keliru dipadatkan menjadi satu baris; signature dikembalikan ke multiline. Helper sementara dihapus, menunggu rerun.
 - Issue handoff lama tetap di #3 (B) dan #2 (koordinator); tidak dibuat ulang.
 - Issue #7 `contract-request` dari B sudah dibaca dan sedang dijawab melalui draft `docs/agen-a/CONTRACTS.md`; jangan menutupnya atau menerbitkan `contract-v0` sebelum API direview dan masuk `main`.
 - `docs/coordination/inbox/a/` belum ada pada checkout; belum ada file inbox Agent A.

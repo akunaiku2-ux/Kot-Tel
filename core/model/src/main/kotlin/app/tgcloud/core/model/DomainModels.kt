@@ -73,13 +73,14 @@ public data class ByteRange(public val offsetBytes: Long, public val lengthBytes
 }
 
 /** Durable remote message locator; unlike a TDLib file id, it survives client cache changes. */
-public data class TelegramMessageRef(public val accountId: TelegramAccountId, public val chatId: TelegramChatId, public val messageId: TelegramMessageId)
+public data class TelegramMessageRef(
+    public val accountId: TelegramAccountId,
+    public val chatId: TelegramChatId,
+    public val messageId: TelegramMessageId,
+)
 
 /** Uniquely identifies one logical part within a file. */
-public data class PartKey(
-    public val fileId: FileId,
-    public val partIndex: PartIndex,
-)
+public data class PartKey(public val fileId: FileId, public val partIndex: PartIndex)
 
 /** Content identity that binds checksums, plain/stored byte counts, and codec version. */
 public data class PartIdentity(
