@@ -19,19 +19,17 @@ import javax.inject.Singleton
 public object BackupModule {
     @Provides
     @Singleton
-    public fun database(
-        @ApplicationContext context: Context,
-    ): BackupDatabase = Room.databaseBuilder(context, BackupDatabase::class.java, "backup.db").build()
+    public fun database(@ApplicationContext context: Context): BackupDatabase =
+        Room.databaseBuilder(context, BackupDatabase::class.java, "backup.db").build()
 
     @Provides
     public fun dao(database: BackupDatabase): BackupDao = database.backupDao()
 
     @Provides
     @Singleton
-    public fun clock(): BackupClock =
-        object : BackupClock {
-            override fun nowMillis(): Long = System.currentTimeMillis()
-        }
+    public fun clock(): BackupClock = object : BackupClock {
+        override fun nowMillis(): Long = System.currentTimeMillis()
+    }
 
     @Provides
     @Singleton

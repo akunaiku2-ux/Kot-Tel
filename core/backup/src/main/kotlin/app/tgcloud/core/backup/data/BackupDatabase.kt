@@ -88,10 +88,7 @@ public interface BackupDao {
     public suspend fun entries(ruleId: String): List<BackupEntryEntity>
 
     @Query("DELETE FROM backup_entries WHERE ruleId = :ruleId AND relativePath = :relativePath")
-    public suspend fun deleteEntry(
-        ruleId: String,
-        relativePath: String,
-    ): Int
+    public suspend fun deleteEntry(ruleId: String, relativePath: String): Int
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     public suspend fun putEntry(entry: BackupEntryEntity)
@@ -113,38 +110,36 @@ public class BackupConverters {
     @TypeConverter public fun encode(value: FolderLayout): String = value.name
 }
 
-internal fun BackupRuleEntity.toApi(): BackupRule =
-    BackupRule(
-        id,
-        sourceUri,
-        destFolderId,
-        includeGlobs.decodeList(),
-        excludeGlobs.decodeList(),
-        wifiOnly,
-        chargingOnly,
-        periodicHours,
-        keepVersions,
-        folderLayout,
-        enabled,
-    )
+internal fun BackupRuleEntity.toApi(): BackupRule = BackupRule(
+    id,
+    sourceUri,
+    destFolderId,
+    includeGlobs.decodeList(),
+    excludeGlobs.decodeList(),
+    wifiOnly,
+    chargingOnly,
+    periodicHours,
+    keepVersions,
+    folderLayout,
+    enabled,
+)
 
 internal fun BackupRunEntity.toApi(): BackupRun =
     BackupRun(id, ruleId, startedAt, finishedAt, added, changed, unchanged, deleted, bytes, error)
 
-internal fun BackupRule.toEntity(): BackupRuleEntity =
-    BackupRuleEntity(
-        id,
-        sourceUri,
-        destFolderId,
-        includeGlobs.encodeList(),
-        excludeGlobs.encodeList(),
-        wifiOnly,
-        chargingOnly,
-        periodicHours,
-        keepVersions,
-        folderLayout,
-        enabled,
-    )
+internal fun BackupRule.toEntity(): BackupRuleEntity = BackupRuleEntity(
+    id,
+    sourceUri,
+    destFolderId,
+    includeGlobs.encodeList(),
+    excludeGlobs.encodeList(),
+    wifiOnly,
+    chargingOnly,
+    periodicHours,
+    keepVersions,
+    folderLayout,
+    enabled,
+)
 
 private fun List<String>.encodeList(): String = joinToString("\u001f")
 

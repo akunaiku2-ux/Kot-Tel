@@ -25,7 +25,9 @@ import app.tgcloud.core.cache.algorithm.CacheEntry as AlgorithmEntry
 public class CacheStore @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dao: CacheDao,
-) : CacheManager, CacheController {
+) :
+    CacheManager,
+    CacheController {
     private val mutex = Mutex()
 
     @Volatile private var maxBytes: Long = DEFAULT_LIMIT
@@ -33,40 +35,40 @@ public class CacheStore @Inject constructor(
     private val root: File get() = File(context.cacheDir, "tgcloud-b-cache")
 
     override suspend fun open(key: String, kind: CacheKind): CacheHandle? = mutex.withLock {
-            val entry = dao.get(stableKey(key, kind)) ?: return@withLock null
-            val file = File(entry.path)
-            if (!file.isFile || file.length() != entry.sizeBytes) {
-                dao.delete(entry.key)
-                file.delete()
-                return@withLock null
-            }
-            dao.touch(entry.key, System.currentTimeMillis())
-            active[entry.key] = (active[entry.key] ?: 0) + 1
-            CacheHandle(entry.key, entry.kind, entry.path, entry.sizeBytes)
+        val entry = dao.get(stableKey(key, kind)) ?: return@withLock null
+        val file = File(entry.path)
+        if (!file.isFile || file.length() != entry.sizeBytes) {
+            dao.delete(entry.key)
+            file.delete()
+            return@withLock null
         }
+        dao.touch(entry.key, System.currentTimeMillis())
+        active[entry.key] = (active[entry.key] ?: 0) + 1
+        CacheHandle(entry.key, entry.kind, entry.path, entry.sizeBytes)
+    }
 
     override suspend fun put(key: String, kind: CacheKind, bytes: ByteArray): CacheHandle = mutex.withLock {
-            require(bytes.size.toLong() <= maxBytes) { "Cache entry exceeds configured cache limit" }
-            val stable = stableKey(key, kind)
-            root.mkdirs()
-            val file = File(root, stable)
-            val temp = File(root, "$stable.tmp")
-            temp.outputStream().buffered().use { it.write(bytes) }
-            if (!temp.renameTo(file)) {
-                temp.delete()
-                error("Unable to atomically publish cache entry")
-            }
-            dao.put(CacheEntity(stable, kind, file.length(), System.currentTimeMillis(), file.absolutePath))
-            active[stable] = (active[stable] ?: 0) + 1
-            enforceLimitLocked()
-            CacheHandle(stable, kind, file.absolutePath, file.length())
+        require(bytes.size.toLong() <= maxBytes) { "Cache entry exceeds configured cache limit" }
+        val stable = stableKey(key, kind)
+        root.mkdirs()
+        val file = File(root, stable)
+        val temp = File(root, "$stable.tmp")
+        temp.outputStream().buffered().use { it.write(bytes) }
+        if (!temp.renameTo(file)) {
+            temp.delete()
+            error("Unable to atomically publish cache entry")
         }
+        dao.put(CacheEntity(stable, kind, file.length(), System.currentTimeMillis(), file.absolutePath))
+        active[stable] = (active[stable] ?: 0) + 1
+        enforceLimitLocked()
+        CacheHandle(stable, kind, file.absolutePath, file.length())
+    }
 
     override suspend fun release(handle: CacheHandle): Unit = mutex.withLock {
-            val count = active[handle.key] ?: return@withLock
-            if (count <= 1) active.remove(handle.key) else active[handle.key] = count - 1
-            enforceLimitLocked()
-        }
+        val count = active[handle.key] ?: return@withLock
+        if (count <= 1) active.remove(handle.key) else active[handle.key] = count - 1
+        enforceLimitLocked()
+    }
 
     override suspend fun enforceLimit(): Unit = mutex.withLock { enforceLimitLocked() }
 
@@ -83,13 +85,13 @@ public class CacheStore @Inject constructor(
     }
 
     override fun usage(): Flow<CacheUsage> = dao.observeAll().map { entries ->
-            val byKind =
-                entries.groupBy { it.kind }.mapValues { (_, values) ->
-                    values.fold(0L) { total, entry -> total.saturatingAdd(entry.sizeBytes) }
-                }
-            val total = entries.fold(0L) { sum, entry -> sum.saturatingAdd(entry.sizeBytes) }
-            CacheUsage(total, maxBytes, byKind)
-        }
+        val byKind =
+            entries.groupBy { it.kind }.mapValues { (_, values) ->
+                values.fold(0L) { total, entry -> total.saturatingAdd(entry.sizeBytes) }
+            }
+        val total = entries.fold(0L) { sum, entry -> sum.saturatingAdd(entry.sizeBytes) }
+        CacheUsage(total, maxBytes, byKind)
+    }
 
     override suspend fun setLimit(maxBytes: Long) {
         require(maxBytes >= 0L)
@@ -98,13 +100,13 @@ public class CacheStore @Inject constructor(
     }
 
     override suspend fun clear(kind: CacheKind): Long = mutex.withLock {
-            val toRemove = dao.all().filter { it.kind == kind && (active[it.key] ?: 0) == 0 }
-            toRemove.forEach {
-                File(it.path).delete()
-                dao.delete(it.key)
-            }
-            toRemove.sumOf { it.sizeBytes }
+        val toRemove = dao.all().filter { it.kind == kind && (active[it.key] ?: 0) == 0 }
+        toRemove.forEach {
+            File(it.path).delete()
+            dao.delete(it.key)
         }
+        toRemove.sumOf { it.sizeBytes }
+    }
 
     override suspend fun thumbnail(fileId: String, mimeType: String, source: ByteArray?): ByteArray? {
         if (source == null || source.isEmpty()) return null
