@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -22,6 +23,44 @@ import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
 public class TransferControllerImplTest {
+    @Test
+    public fun repeatedIdempotencyKeyReturnsTheSameQueuedJob() = runBlocking {
+        val context: Context = RuntimeEnvironment.getApplication()
+        val database =
+            Room
+                .inMemoryDatabaseBuilder(context, TransferDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
+        try {
+            val controller =
+                TransferControllerImpl(
+                    database.transferDao(),
+                    StubGateway(verified = true),
+                    OnlineNetwork,
+                    FixedClock,
+                    NoOpWorkScheduler,
+                )
+            val request = UploadRequest(
+                "content://source",
+                "clip.mp4",
+                destFolderId = "folder",
+                idempotencyKey = "backup-request-1",
+            )
+
+            val firstId = controller.enqueueUpload(request)
+            val retryId = controller.enqueueUpload(request)
+            val conflictingRequest = runCatching {
+                controller.enqueueUpload(request.copy(sourceUri = "content://different-source"))
+            }.exceptionOrNull()
+
+            assertEquals(firstId, retryId)
+            assertTrue(conflictingRequest is IllegalArgumentException)
+            assertEquals(1, database.transferDao().observeAll().first().size)
+        } finally {
+            database.close()
+        }
+    }
+
     @Test
     public fun publishesVerifiedRemoteIdOnCompletedJob() = runBlocking {
         assertOutcome(verified = true, expectedState = JobState.COMPLETED, expectedRemoteId = "remote-file-1")

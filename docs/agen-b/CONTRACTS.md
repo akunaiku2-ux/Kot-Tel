@@ -1,6 +1,6 @@
 # Kontrak Agen B → Agen C (dan permintaan ke Agen A)
 
-**Versi: 0.2.0 (draf)** · 2026-12-15 UTC · Pemilik: Agen B. Sumber kebenaran ganda: dokumen ini + tanda tangan Kotlin di paket `api` tiap modul B. Perubahan breaking wajib issue `contract-change` (U3).
+**Versi: 0.3.0 (draf)** · 2026-12-15 UTC · Pemilik: Agen B. Sumber kebenaran ganda: dokumen ini + tanda tangan Kotlin di paket `api` tiap modul B. Perubahan breaking wajib issue `contract-change` (U3).
 
 ## Prinsip
 
@@ -29,6 +29,7 @@ data class UploadRequest(
     val sourceUri: String, val displayName: String, val mimeType: String?,
     val destFolderId: String, val priority: JobPriority = JobPriority.NORMAL,
     val wifiOnly: Boolean = true, val encrypt: Boolean = true,
+    val idempotencyKey: String? = null, // <=255 karakter; enqueue-or-return, payload berbeda ditolak
 )
 data class DownloadRequest(
     val fileId: String, val destUri: String?, val destFolderId: String?,

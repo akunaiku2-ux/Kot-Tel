@@ -7,7 +7,10 @@ import app.tgcloud.core.transfer.api.JobKind
 import app.tgcloud.core.transfer.api.JobPriority
 import app.tgcloud.core.transfer.api.JobState
 
-@Entity(tableName = "jobs", indices = [Index("state"), Index("createdAtMillis")])
+@Entity(
+    tableName = "jobs",
+    indices = [Index("state"), Index("createdAtMillis"), Index(value = ["idempotencyKey"], unique = true)],
+)
 public data class TransferJobEntity(
     @PrimaryKey val id: String,
     val kind: JobKind,
@@ -29,6 +32,7 @@ public data class TransferJobEntity(
     val updatedAtMillis: Long,
     val attempt: Int = 0,
     val remoteId: String? = null,
+    val idempotencyKey: String? = null,
 )
 
 @Entity(tableName = "job_parts", primaryKeys = ["jobId", "partIndex"], indices = [Index("state")])

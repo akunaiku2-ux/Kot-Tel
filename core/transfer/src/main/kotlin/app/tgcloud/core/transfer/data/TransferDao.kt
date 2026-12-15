@@ -11,6 +11,12 @@ public interface TransferDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     public suspend fun put(job: TransferJobEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    public suspend fun putIdempotently(job: TransferJobEntity): Long
+
+    @Query("SELECT * FROM jobs WHERE idempotencyKey = :key LIMIT 1")
+    public suspend fun byIdempotencyKey(key: String): TransferJobEntity?
+
     @Query("SELECT * FROM jobs ORDER BY createdAtMillis ASC")
     public fun observeAll(): Flow<List<TransferJobEntity>>
 

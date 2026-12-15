@@ -36,6 +36,7 @@ public class TransferControllerImpl
             require(
                 request.sourceUri.isNotBlank() && request.displayName.isNotBlank() && request.destFolderId.isNotBlank(),
             )
+            request.idempotencyKey?.let { key -> require(key.isNotBlank() && key.length <= MAX_IDEMPOTENCY_KEY_LENGTH) }
             return insert(
                 JobKind.UPLOAD,
                 request.sourceUri,
@@ -44,6 +45,7 @@ public class TransferControllerImpl
                 null,
                 request.priority,
                 request.wifiOnly,
+                idempotencyKey = request.idempotencyKey,
             )
         }
 
@@ -87,34 +89,58 @@ public class TransferControllerImpl
             priority: JobPriority,
             wifiOnly: Boolean,
             maxBytes: Long? = null,
+            idempotencyKey: String? = null,
         ): String {
+            fun existingId(existing: TransferJobEntity): String {
+                require(
+                    existing.kind == kind && existing.source == source && existing.displayName == name &&
+                        existing.destinationFolderId == folder && existing.priority == priority &&
+                        existing.wifiOnly == wifiOnly && existing.maxBytes == maxBytes,
+                ) { "Idempotency key was reused for a different transfer" }
+                return existing.id
+            }
+            val existing = idempotencyKey?.let { dao.byIdempotencyKey(it) }
+            if (existing != null) {
+                val jobId = existingId(existing)
+                workScheduler.schedule()
+                return jobId
+            }
             val now = clock.nowMillis()
             val id = UUID.randomUUID().toString()
-            dao
-                .put(
-                    TransferJobEntity(
-                        id,
-                        kind,
-                        JobState.QUEUED,
-                        priority,
-                        source,
-                        name,
-                        folder,
-                        uri,
-                        maxBytes,
-                        wifiOnly,
-                        0L,
-                        0L,
-                        0,
-                        0,
-                        null,
-                        null,
-                        now,
-                        now,
-                    ),
+            val job =
+                TransferJobEntity(
+                    id,
+                    kind,
+                    JobState.QUEUED,
+                    priority,
+                    source,
+                    name,
+                    folder,
+                    uri,
+                    maxBytes,
+                    wifiOnly,
+                    0L,
+                    0L,
+                    0,
+                    0,
+                    null,
+                    null,
+                    now,
+                    now,
+                    idempotencyKey = idempotencyKey,
                 )
+            val jobId =
+                if (idempotencyKey == null) {
+                    dao.put(job)
+                    id
+                } else if (dao.putIdempotently(job) != -1L) {
+                    id
+                } else {
+                    dao.byIdempotencyKey(idempotencyKey)?.let(::existingId)
+                        ?: error("Idempotent transfer insert conflicted without an existing job")
+                }
             workScheduler.schedule()
-            return id
+            return jobId
         }
 
         override suspend fun pause(jobId: String): Boolean = transition(jobId, JobState.PAUSED)
@@ -350,6 +376,7 @@ public class TransferControllerImpl
         }
     }
 
+private const val MAX_IDEMPOTENCY_KEY_LENGTH = 255
 private const val DEFAULT_FETCH_LIMIT: Long = 2L * 1024L * 1024L * 1024L
 private const val BASE_RETRY_DELAY_MS = 30_000L
 private const val MAX_RETRY_DELAY_MS = 6L * 60L * 60L * 1000L

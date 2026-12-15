@@ -7,6 +7,7 @@ import app.tgcloud.core.backup.api.BackupController
 import app.tgcloud.core.backup.data.BackupControllerImpl
 import app.tgcloud.core.backup.data.BackupDao
 import app.tgcloud.core.backup.data.BackupDatabase
+import app.tgcloud.core.backup.data.BACKUP_DATABASE_MIGRATION_1_2
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -20,7 +21,10 @@ public object BackupModule {
     @Provides
     @Singleton
     public fun database(@ApplicationContext context: Context): BackupDatabase =
-        Room.databaseBuilder(context, BackupDatabase::class.java, "backup.db").build()
+        Room
+            .databaseBuilder(context, BackupDatabase::class.java, "backup.db")
+            .addMigrations(BACKUP_DATABASE_MIGRATION_1_2)
+            .build()
 
     @Provides
     public fun dao(database: BackupDatabase): BackupDao = database.backupDao()

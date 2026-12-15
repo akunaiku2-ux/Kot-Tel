@@ -10,7 +10,7 @@ import app.tgcloud.core.transfer.api.JobKind
 import app.tgcloud.core.transfer.api.JobPriority
 import app.tgcloud.core.transfer.api.JobState
 
-@Database(entities = [TransferJobEntity::class, JobPartEntity::class], version = 2, exportSchema = true)
+@Database(entities = [TransferJobEntity::class, JobPartEntity::class], version = 3, exportSchema = true)
 @TypeConverters(TransferConverters::class)
 public abstract class TransferDatabase : RoomDatabase() {
     public abstract fun transferDao(): TransferDao
@@ -20,6 +20,16 @@ internal val TRANSFER_DATABASE_MIGRATION_1_2: Migration =
     object : Migration(1, 2) {
         override fun migrate(database: SupportSQLiteDatabase) {
             database.execSQL("ALTER TABLE jobs ADD COLUMN remoteId TEXT")
+        }
+    }
+
+internal val TRANSFER_DATABASE_MIGRATION_2_3: Migration =
+    object : Migration(2, 3) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL("ALTER TABLE jobs ADD COLUMN idempotencyKey TEXT")
+            database.execSQL(
+                "CREATE UNIQUE INDEX IF NOT EXISTS index_jobs_idempotencyKey ON jobs (idempotencyKey)",
+            )
         }
     }
 

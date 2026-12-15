@@ -8,6 +8,8 @@ import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import app.tgcloud.core.backup.api.BackupRule
 import app.tgcloud.core.backup.api.BackupRun
 import app.tgcloud.core.backup.api.FolderLayout
@@ -59,6 +61,22 @@ public data class BackupEntryEntity(
     val sha256: String,
     val remoteFileId: String?,
     val lastSeenAtMillis: Long,
+    @androidx.room.ColumnInfo(defaultValue = "''") val destinationFolderId: String = "",
+)
+
+@androidx.room.Entity(tableName = "backup_pending", primaryKeys = ["ruleId", "relativePath"])
+public data class BackupPendingEntity(
+    val ruleId: String,
+    val relativePath: String,
+    val destinationFolderId: String,
+    val uri: String,
+    val displayName: String,
+    val mimeType: String?,
+    val sizeBytes: Long,
+    val modifiedAtMillis: Long,
+    val sha256: String,
+    val transferJobId: String?,
+    val attempt: Int,
 )
 
 @Dao
@@ -92,17 +110,44 @@ public interface BackupDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     public suspend fun putEntry(entry: BackupEntryEntity)
+
+    @Query("SELECT * FROM backup_pending WHERE ruleId = :ruleId")
+    public suspend fun pendingEntries(ruleId: String): List<BackupPendingEntity>
+
+    @Query("SELECT * FROM backup_pending WHERE ruleId = :ruleId AND relativePath = :relativePath LIMIT 1")
+    public suspend fun pending(ruleId: String, relativePath: String): BackupPendingEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    public suspend fun putPending(entry: BackupPendingEntity)
+
+    @Query("DELETE FROM backup_pending WHERE ruleId = :ruleId AND relativePath = :relativePath")
+    public suspend fun deletePending(ruleId: String, relativePath: String): Int
 }
 
 @Database(
-    entities = [BackupRuleEntity::class, BackupRunEntity::class, BackupEntryEntity::class],
-    version = 1,
+    entities = [BackupRuleEntity::class, BackupRunEntity::class, BackupEntryEntity::class, BackupPendingEntity::class],
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(BackupConverters::class)
 public abstract class BackupDatabase : RoomDatabase() {
     public abstract fun backupDao(): BackupDao
 }
+
+internal val BACKUP_DATABASE_MIGRATION_1_2: Migration =
+    object : Migration(1, 2) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL("ALTER TABLE backup_entries ADD COLUMN destinationFolderId TEXT NOT NULL DEFAULT ''")
+            database.execSQL(
+                "CREATE TABLE IF NOT EXISTS `backup_pending` (" +
+                    "`ruleId` TEXT NOT NULL, `relativePath` TEXT NOT NULL, `destinationFolderId` TEXT NOT NULL, " +
+                    "`uri` TEXT NOT NULL, " +
+                    "`displayName` TEXT NOT NULL, `mimeType` TEXT, `sizeBytes` INTEGER NOT NULL, " +
+                    "`modifiedAtMillis` INTEGER NOT NULL, `sha256` TEXT NOT NULL, `transferJobId` TEXT, " +
+                    "`attempt` INTEGER NOT NULL, PRIMARY KEY(`ruleId`, `relativePath`))",
+            )
+        }
+    }
 
 public class BackupConverters {
     @TypeConverter public fun decode(value: String): FolderLayout = FolderLayout.valueOf(value)

@@ -27,6 +27,7 @@ public data class UploadRequest(
     val priority: JobPriority = JobPriority.NORMAL,
     val wifiOnly: Boolean = true,
     val encrypt: Boolean = true,
+    val idempotencyKey: String? = null,
 )
 
 public data class DownloadRequest(
