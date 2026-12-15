@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import app.tgcloud.core.designsystem.theme.TgCloudTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -37,7 +38,7 @@ internal class PlayerScreenUiTest {
         }
 
         composeRule.onNodeWithText("Sample audio preview").assertIsDisplayed()
-        composeRule.onNodeWithText("Local preview only").assertIsDisplayed()
+        composeRule.onNodeWithText("Local preview only").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Playback unavailable").assertIsDisplayed()
         composeRule.onNodeWithText("Play").assertIsNotEnabled()
         composeRule.onNodeWithText("Previous").assertIsNotEnabled()
@@ -46,23 +47,28 @@ internal class PlayerScreenUiTest {
     }
 
     @Test
-    fun missingSourceReturnsToDriveAndErrorCanRetry() {
+    fun missingSourceReturnsToDrive() {
         var returned = false
-        var retries = 0
         composeRule.setContent {
             TgCloudTheme {
                 PlayerScreen(state = PlayerUiState.Missing, onBack = { returned = true }, onRetry = {})
             }
         }
+
         composeRule.onNodeWithText("Playback source unavailable").assertIsDisplayed()
         composeRule.onNodeWithText("Back to Drive").performClick()
         composeRule.runOnIdle { assertEquals(true, returned) }
+    }
 
+    @Test
+    fun errorStateCanBeRetried() {
+        var retries = 0
         composeRule.setContent {
             TgCloudTheme {
                 PlayerScreen(state = PlayerUiState.Error, onBack = {}, onRetry = { retries += 1 })
             }
         }
+
         composeRule.onNodeWithText("Try again").performClick()
         composeRule.runOnIdle { assertEquals(1, retries) }
     }
