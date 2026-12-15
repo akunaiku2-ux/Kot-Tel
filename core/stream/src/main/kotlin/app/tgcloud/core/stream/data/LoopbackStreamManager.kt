@@ -43,6 +43,7 @@ import java.util.Base64
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -68,7 +69,7 @@ public class LoopbackStreamManager
             val session =
                 synchronized(this) {
                     sessions.entries.removeIf { (_, current) ->
-                        if (current.expiresAtMillis <= now && current.clients.get() == 0L) {
+                        if (current.expiresAtMillis <= now && current.clients.get() == 0) {
                             current.closed.set(true)
                             true
                         } else {
@@ -84,7 +85,7 @@ public class LoopbackStreamManager
                         file,
                         now + SESSION_TTL_MS,
                         AtomicLong(0L),
-                        AtomicLong(0L),
+                        AtomicInteger(0),
                         AtomicBoolean(false),
                     ).also { sessions[token] = it }
                 }
@@ -248,7 +249,7 @@ public class LoopbackStreamManager
             val file: PlayableFile,
             val expiresAtMillis: Long,
             val bytesSent: AtomicLong,
-            val clients: AtomicLong,
+            val clients: AtomicInteger,
             val closed: AtomicBoolean,
         )
 
