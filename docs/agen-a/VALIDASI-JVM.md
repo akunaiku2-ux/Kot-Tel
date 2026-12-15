@@ -8,7 +8,7 @@ Dijalankan 2026-12-15 UTC pada branch Agen A. Ini **bukan** Gradle Android, Robo
 - Kompiler: paket npm `kotlin-compiler@2.4.10`, sama dengan Kotlin version catalog proyek.
 - JUnit 4.13.2 dan Hamcrest 3.0: JAR di dalam paket npm `@vscjava/java-language-server@0.1.2`.
 - Kompilasi strict (`-Xexplicit-api=strict -jvm-target 17`) lulus untuk modul JVM `model`, `common`, `telegram`, `botpool`, `chunk`, `security`, `index`, `sync`, `testing`, dan **hanya interface** `database/Repositories.kt`. Setiap modul dikompilasi ke JAR terpisah sesuai urutan dependensi.
-- JUnitCore: 11 tes `core:testing` lulus dan 11 tes `core:chunk` (mapper, planner, SHA-256) lulus. Ada warning nama parameter `Continuation.resumeWith` pada helper test `SuspendTest.kt`; bukan kegagalan.
+- JUnitCore: 14 tes `core:testing` lulus (termasuk tiga tes persaingan claim dan rekonsiliasi fake) dan 11 tes `core:chunk` (mapper, planner, SHA-256) lulus. Ada warning nama parameter `Continuation.resumeWith` pada helper test `SuspendTest.kt`; bukan kegagalan. Tes threaded fake bukan bukti keamanan database persisten atau multi-proses.
 
 ## Reproduksi
 
@@ -49,7 +49,8 @@ mapfile -t tests < <(find core/testing/src/test/kotlin -name '*.kt' | sort)
 java -cp "$dir/testing-tests.jar:$cp:$JUNIT:$HAM" org.junit.runner.JUnitCore \
   app.tgcloud.core.testing.DriveIndexStoreTest app.tgcloud.core.testing.FakeBotPoolTest \
   app.tgcloud.core.testing.FakeChunkServicesTest app.tgcloud.core.testing.FakeTelegramClientTest \
-  app.tgcloud.core.testing.FakeTimeSourceTest app.tgcloud.core.testing.UploadPartLedgerTest
+  app.tgcloud.core.testing.FakeTimeSourceTest app.tgcloud.core.testing.UploadPartLedgerTest \
+  app.tgcloud.core.testing.UploadPartLedgerConcurrencyTest
 "$K" -jvm-target 17 -classpath "$cp:$JUNIT:$HAM" \
   core/chunk/src/test/kotlin/app/tgcloud/core/chunk/PlaintextSha256Test.kt \
   core/chunk/src/test/kotlin/app/tgcloud/core/chunk/PartPlanTest.kt \
