@@ -47,5 +47,5 @@
 - **Tanggal:** 2026-12-15 UTC.
 - **Konteks:** `scripts/ci-verify.sh` menjalankan app build/test/lint dan global `ktlintCheck`/`detekt`; belum ada task `:core:testing:testDebugUnitTest` atau compile task A eksplisit.
 - **Keputusan:** catat keterbatasan; minta Agent C memperluas CI coverage bersama request issue #8. Tidak mengedit workflow/scripts milik C tanpa prosedur cross-fix.
-- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. BotPool, Chunk, dan Common Detekt findings sudah diperbaiki. Annotations `49498388362` memperlihatkan 6 signature whitespace violations dan 2 KDoc spacing/dangling-comment issues di Database; remediasi diterapkan, rerun masih diperlukan.
+- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK. BotPool, Chunk, Common, dan Database Detekt findings telah diperbaiki. Run `49499027363` melewati modul-modul itu lalu gagal di Index Detekt dengan tujuh issue yang perlu diagnosis.
 - **Cara membalikkan:** setelah CI memanggil task A yang relevan dan run lulus, perbarui status dengan run URL/commit serta task tepat yang diuji.
