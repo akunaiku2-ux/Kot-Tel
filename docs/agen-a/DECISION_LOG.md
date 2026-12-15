@@ -1,4 +1,4 @@
-# Decision log Agen A
+# Log keputusan Agen A
 
 ## D-REA-001 — Belum memilih binding Telegram
 
@@ -16,3 +16,36 @@
 - **Bukti:** `CloudGallery@9a55b2f5f253420cbd09f581263020f88bd1e24c: app/src/main/java/com/akslabs/cloudgallery/api/BotApi.kt:111-207,296-300`; master prompt A4 melarang Bot API untuk transfer.
 - **Keputusan:** catat sebagai arsitektur pembanding saja; jangan adopsi atau menyalin kode. Tidak mengubah keputusan proyek.
 - **Cara membalikkan:** tidak dapat dibalik tanpa perubahan eksplisit dari pemilik proyek terhadap batas Kotlin/Telegram architecture; tidak diasumsikan.
+
+## D-A3-001 — Kontrak A3 adalah seam, bukan implementasi binding
+
+- **Tanggal:** 2026-12-15 UTC.
+- **Konteks:** A3 perlu memberi B/C API stabil sebelum adapter/storage A4; issue #7 meminta BotPool, range/part, ledger/cooldown, cache cleanup, dan TimeSource.
+- **Keputusan:** tetapkan Kotlin contracts di modul A yang telah dimiliki (`:core:model`, `common`, `telegram`, `botpool`, `chunk`, `database`, `security`, `index`, `sync`) dan sediakan fakes di `:core:testing`. `TelegramClient` tetap binding-neutral, memakai user-session MTProto/TDLib semantics, dan tidak mengizinkan Bot API transfer.
+- **Bukti:** A2 `rea/SYNTHESIS-A.md`, status/backlog bootstrap issue #2, serta request issue #7. File `docs/agen-b/CONTRACTS.md` yang disebut issue #7 tidak ada dalam checkout saat A3 disiapkan.
+- **Batas:** branch draft bukan persetujuan lintas agen; jangan menerbitkan `contract-v0` sebelum review dan merge ke `main`.
+- **Cara membalikkan:** ubah dengan prosedur `contract-change` sebelum tag; setelah tag, gunakan versi/kompatibilitas kontrak baru.
+
+## D-A3-002 — Ukuran plain/stored dan reconciliable part ledger
+
+- **Tanggal:** 2026-12-15 UTC.
+- **Konteks:** file terenkripsi mempunyai framing/authentication overhead; send timeout tidak membuktikan Telegram tidak membuat pesan.
+- **Keputusan:** `PartIdentity` mencatat plain/stored size dan SHA-256 secara terpisah; ledger unik pada `(fileId, partIndex)`, memagari klaim dengan token, dan state `SENDING`/`OUTCOME_UNKNOWN` hanya kembali retryable sesudah remote reconciliation yang terminal dan authoritative. `AccountCooldown.resumeAt` memakai absolute wall-clock time; elapsed time memakai monotonic clock.
+- **Bukti:** source-policy patterns dan failure classes di `rea/SYNTHESIS-A.md` serta requirements issue #7. Ini keputusan API/desain, belum implementasi Room/Telegram.
+- **Batas:** ukuran part, RPC fragmentation, retry/pacing, resume margin dan kuota Telegram tetap bukan nilai yang diverifikasi.
+
+## D-A3-003 — Fake cryptor bukan fallback keamanan
+
+- **Tanggal:** 2026-12-15 UTC.
+- **Konteks:** consumers memerlukan fake agar tests berjalan sebelum algoritma/key lifecycle final.
+- **Keputusan:** `FakeChunkCryptor` memakai identity/no-crypto hanya di `:core:testing`, diberi peringatan eksplisit dan tidak boleh dipasang ke production. `FileKeyReference` opaque; algoritma, frame size, key wrapping, rotation dan Keystore implementation tetap belum dipilih.
+- **Bukti:** D-REA-001/REA limitations dan ketiadaan runtime/security review pada A3.
+- **Cara membalikkan:** implementasi real hanya melalui A4 setelah cryptographic design, Keystore lifecycle, license/dependency review, unit/security tests dan review.
+
+## D-A3-004 — CI coverage modul A masih pending
+
+- **Tanggal:** 2026-12-15 UTC.
+- **Konteks:** `scripts/ci-verify.sh` saat ini menjalankan `:app` tasks; app belum bergantung ke modul A dan CI ini tidak memverifikasi API/fakes baru.
+- **Keputusan:** catat keterbatasan; minta Agent C memperluas CI coverage bersama request issue #8. Tidak mengedit workflow/scripts milik C tanpa prosedur cross-fix.
+- **Bukti:** inspeksi lokal `scripts/ci-verify.sh` dan `.github/workflows/ci.yml`; local `:core:testing:testDebugUnitTest` berhenti sebelum build karena sandbox tidak memiliki Java/JDK.
+- **Cara membalikkan:** setelah CI memanggil task A yang relevan dan run lulus, perbarui status dengan run URL/commit serta task tepat yang diuji.

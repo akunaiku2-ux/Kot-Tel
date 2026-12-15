@@ -1,25 +1,33 @@
 # Backlog Agen A
 
-Diperbarui: 2026-12-15 UTC. A2 REA telah didokumentasikan; scope siklus ini tidak mencakup kode aplikasi.
+Diperbarui: 2026-12-15 UTC. A2 REA/A-G1 selesai; draft A3 Contract v0 + Fake sedang disiapkan di branch aktif.
 
-## A2 / A-G1 — selesai pada branch/PR #9
+## A2 / A-G1 — selesai
 
-1. **[SELESAI] Coverage** — `rea/COVERAGE.md`, path-level status/inventaris 10 repo.
+1. **[SELESAI] Coverage dan inventaris** — `rea/COVERAGE.md`, path-level status/inventaris 10 repo.
 2. **[SELESAI] Repo summaries** — lima wajib + lima kandidat di `rea/<repo>.md`; catatan modul di `rea/<repo>/*.md`.
 3. **[SELESAI] Deep Teldrive** — `rea/teldrive-botpool.md`.
-4. **[SELESAI] Synthesis** — `rea/SYNTHESIS-A.md`; tidak ada Telegram limits/runtime yang independen-terverifikasi.
-5. **[SELESAI] Handoffs** — `rea/FOR-B.md`, `rea/FOR-C.md`; issue #3 dan #2 dikomentari.
-6. **[SELESAI] Extra repo coordination** — `rea/EXTRA-REPOS.md`, 5/6 slot A dipakai.
-7. **[SELESAI] A-G1 static review** — 35 Markdown, 16 artifact wajib, 362 line citations, 38 explicit pins, 0 local-link/placeholder/whitespace error.
-8. **[SELESAI] PR docs** — commit `d604620b768db5a88489f9d0052d88ecb06530e7`, PR #9 open dan mergeable. `gh pr checks 9` tidak melaporkan checks (docs-only path filtering); tidak mengklaim CI lulus.
+4. **[SELESAI] Synthesis dan handoff** — `rea/SYNTHESIS-A.md`, `rea/FOR-B.md`, `rea/FOR-C.md`; issue #3/#2 telah dikomentari.
+5. **[SELESAI] Extra repo coordination** — `rea/EXTRA-REPOS.md`, 5/6 slot A dipakai.
+6. **[SELESAI] A-G1 static review** — 35 Markdown, 16 artifact wajib, 362 line citations, 38 explicit pins; tidak ada path/range/link lokal/placeholder/whitespace error.
+7. **[SELESAI] A2 PR #9** — commits `d604620` dan `5e7ab24` sudah di-push; PR open/mergeable. `gh pr checks 9` sebelumnya tidak melaporkan checks; CI hijau tidak diklaim.
+
+## A3 / Contract v0 + Fake — draft, belum disetujui
+
+8. **[DRAFT DI BRANCH] Public contracts** — `docs/agen-a/CONTRACTS.md` dan API Kotlin di `:core:model`, `common`, `telegram`, `botpool`, `chunk`, `database`, `security`, `index`, dan `sync`. Penuhi enam kebutuhan issue #7: BotPool/cancellable range, part-level random access, plain/stored bytes, idempotency ledger + cooldown `resumeAt`, cache optimize API, dan `TimeSource`.
+9. **[DRAFT DI BRANCH] Fakes** — `:core:testing` menyediakan deterministic time/client/pool, in-memory catalog/ledger/cooldown/index/checkpoint, key-store, chunk codec/reader, provider, dan sync fake.
+10. **[TEST DEFINITIONS ADDED; NOT RUN]** — JUnit tests mencakup ledger fencing/reconcile, fake Telegram range/auth, pool lease/cooldown, chunk sizing/range, index compare-and-set, serta wall/monotonic clock.
+11. **[BLOCKED VALIDATION]** — local Gradle test gagal sebelum konfigurasi karena Java/JDK tidak tersedia. Current CI invokes app tasks only, so it does not verify A modules. Koordinasikan dengan Agent C di issue #8; jangan edit file milik C.
+12. **[MENUNGGU REVIEW]** — review B/C untuk signatures, semantics, ownership, dan CI. PR #9 akan diperluas/diubah metadata setelah commit A3 dipush. Belum membuat tag `contract-v0`; tunggu API masuk `main`.
 
 ## Tahap berikutnya
 
-9. **[NEXT, BELUM DIMULAI] A3 Contract v0 + Fake** — setelah jalur dokumentasi A-G1 ini disimpan/ditangani. Definisikan API/model Telegram/botpool/chunk/DB/security/index/sync dan fakes; gunakan `DECISION_LOG.md` untuk keputusan binding hanya setelah bukti tambahan.
-10. **[BELUM] A4/A5** — database → chunk → TDLib/auth → botpool → index/sync/security dengan tests sesuai master prompt.
-11. **[BELUM / bergantung kredensial/perangkat] Uji runtime** — akun/bot/channel khusus test, device ARM64/native, FLOOD_WAIT dan RAM. Jangan pakai akun produksi untuk beban.
-12. **[BELUM] Dokumen final Agent A** — contracts, architecture, limitations, performance, license notes, need-from-user dan status/backlog lengkap.
+13. **[BELUM] A4/A5 production adapters** — setelah contract-v0 review/merge/tag: database, chunk/security, Telegram binding/auth, bot pool, index/sync, dengan implementation tests. Binding/native/crypto belum dipilih.
+14. **[BELUM / tergantung kredensial-perangkat] Runtime verification** — device ARM64/native, Telegram test account/channel, FLOOD_WAIT dan RAM. Jangan pakai akun produksi untuk beban.
+15. **[BELUM] Dokumen final Agen A** — architecture, limitations, performance, license notes, need-from-user, status/backlog gabungan.
 
-## LANGKAH BERIKUTNYA
+## Batas kerja saat ini
 
-PR #9 saat ini docs-only dan tidak memiliki status checks yang dilaporkan. Tidak menjalankan build/test/Telegram runtime experiment. Branch tetap `arena/721ff746-kot-tel`; jaga `M gradlew.bat` unstaged dan jangan menyentuh `.refs/`.
+- Branch tetap `arena/721ff746-kot-tel`; push hanya ke branch ini.
+- Pertahankan `M gradlew.bat` unstaged; jangan stage `.refs/` atau kode reference repo.
+- Tidak memilih binding atau crypto, tidak memverifikasi Telegram size/rate limits, tidak memulai A4, dan tidak menyatakan CI/test lulus tanpa bukti.

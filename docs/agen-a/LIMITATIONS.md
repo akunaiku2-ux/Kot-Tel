@@ -1,6 +1,6 @@
 # Limitations Agen A
 
-Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA / A-G1.
+Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA/A-G1 selesai; A3 Contract v0 + Fake draft.
 
 ## Batas bukti REA
 
@@ -12,6 +12,15 @@ Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA / A-G1.
 - Teldrive tidak memiliki root license file di tracked paths pada commit yang diperiksa; hak penggunaan source tidak jelas. Tidak ada source referensi disalin.
 - Inventaris path/LOC melaporkan metode dan cakupan pilihan; bukan line coverage dan bukan bukti bahwa seluruh repository sudah diaudit.
 
-## Batas tahap
+## Batas A3 draft
 
-Batasan di atas disengaja untuk REA. Tidak diperbaiki dengan build, test atau Telegram runtime sebelum A-G1/izin tahap berikutnya. Keterbatasan perangkat/kredensial hanya perlu dibuka sebagai blocker saat uji yang memang membutuhkan keduanya.
+- API dan fakes pada `docs/agen-a/CONTRACTS.md` adalah draft di branch, belum direview B/C, belum masuk `main`, dan belum diberi `contract-v0` tag.
+- `./gradlew --no-daemon :core:testing:testDebugUnitTest` gagal sebelum build karena `JAVA_HOME` tidak tersedia dan command `java` tidak ada. Tidak ada hasil Kotlin compile atau JUnit lokal.
+- CI yang terpasang menjalankan `:app` tasks; karena app belum bergantung pada core A, run CI tersebut tidak otomatis compile/test `:core:*` A. Penambahan task coverage perlu koordinasi dengan Agent C (issue #8); belum ada status check yang membuktikan A3.
+- Semua `core:testing` fake bersifat in-memory, tidak menjamin transaksi durable, proses ganda, Room migration, network, auth, ataupun server semantics.
+- `FakeChunkCryptor` memang menyimpan plaintext sebagai identity transform. Ia **tidak memberikan confidentiality, integrity, atau key protection** dan tidak boleh dipakai production.
+- Tidak ada binding Telegram atau skema crypto final; tidak ada kredensial, test account/channel, device/native test, benchmark, APK/RAM measurement, real upload/download, atau runtime FloodWait experiment.
+
+## Batas tahap berikutnya
+
+Batas-batas ini dicatat; jangan menafsirkannya sebagai bukti lulus atau mengatasinya dengan klaim yang tidak diuji. A4 memerlukan test/build coverage eksplisit; eksperimen Telegram nyata hanya memakai akun/channel khusus dan setelah kontrak/binding disetujui.

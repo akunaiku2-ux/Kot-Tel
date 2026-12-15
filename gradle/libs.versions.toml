@@ -18,6 +18,7 @@ hilt = "2.61"
 detekt = "2.0.0-alpha.8"
 
 # === AGEN-A ===
+junit4 = "4.13.2"
 # === /AGEN-A ===
 
 # === AGEN-B ===
@@ -43,7 +44,7 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 # === AGEN-A ===
-# Agen A adds its library aliases here; version refs must be declared in its versions section.
+junit4 = { module = "junit:junit", version.ref = "junit4" }
 # === /AGEN-A ===
 
 # === AGEN-B ===

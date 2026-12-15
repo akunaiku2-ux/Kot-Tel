@@ -1,0 +1,99 @@
+# Agent A — Contract v0 (A3 draft)
+
+Status: 2026-12-15 UTC. This is the A3 public API draft on the active Agent A branch; it is **not yet merged to `main` and does not create the `contract-v0` tag**. Source-of-truth signatures are the public Kotlin declarations under `core/{model,common,telegram,botpool,chunk,database,security,index,sync}`. `:core:testing` supplies test fakes. No production Telegram, database, index, encryption, or sync implementation is included in this phase.
+
+## Scope and guardrails
+
+- A owns `:core:model`, `:core:common`, `:core:testing`, `:core:database`, `:core:telegram`, `:core:botpool`, `:core:chunk`, `:core:security`, `:core:index`, and `:core:sync`. The public APIs remain independent of B- and C-owned modules.
+- The `BotPool` contract manages authenticated **Telegram user-session clients**. Bot API transfer is not permitted or represented by this API.
+- No Telegram file-size, account/channel quota, request-rate, or FloodWait threshold is asserted as independently verified. App-part bytes, encryption framing bytes, and Telegram RPC fragmentation are distinct quantities.
+- No binding or encryption algorithm is selected. The API is binding-neutral; A4 must separately validate Android packaging, ABI, lifecycle, native size/RAM, license obligations, and the selected implementation.
+- Persistent session material, API credentials, phone codes, passwords, and key bytes are not part of repository/index models. Credential arrays remain caller-owned and should be cleared promptly.
+
+## Module contracts
+
+| Module | Contract v0 surface | Boundary |
+|---|---|---|
+| `:core:model` | Typed IDs, `ByteRange`, checksums, `DriveFile`, `PartIdentity`, account cooldown, upload-ledger state/results | Plaintext and stored sizes are separate `Long` byte counts. `PartKey` is `(fileId, partIndex)`. |
+| `:core:common` | `TimeSource`, `CancellationSignal`, `RandomAccessByteSource` | Persist `wallTime()`-based instants; use `monotonicMillis()` only for elapsed time. Reads are bounded and cooperative-cancellation aware. |
+| `:core:telegram` | `TelegramClient`, auth states, provider, typed operation failures, `findPart`, `readPartRange`, `optimizeStorage` | One client represents one authenticated account session. `optimizeStorage` is local TDLib/cache cleanup only; it must not delete user documents. |
+| `:core:botpool` | `BotPool.acquire`, `BotLease`, typed `Acquired` / `Deferred(resumeAt)` / `NoEligibleAccounts` | Every acquired lease is closed in `finally`. Deferred work owns no lease. |
+| `:core:chunk` | `ChunkLayout`, validated/versioned `ChunkManifest`, cancellable plaintext `ChunkReader` | Parts are contiguous and ordered; manifests describe plaintext coverage while each part also stores exact encrypted/stored size. |
+| `:core:database` | `TelegramAccountStore`, `FileCatalog`, `AccountCooldownStore`, `UploadPartLedger` | Local persistence remains replaceable; repository calls do not expose Room/SQL types. |
+| `:core:security` | Opaque `FileKeyReference`, `FileKeyStore`, `ChunkCryptor`, `EncryptedChunk` | No key bytes escape the key store. A real codec must authenticate every encrypted frame required by a requested range. |
+| `:core:index` | Scoped, versioned `DriveIndexSnapshot`, indexed remote part refs, compare-and-set store | Revisions are monotonic; tombstones are distinct from live entries; remote refs are durable message refs, not transient TDLib file IDs. |
+| `:core:sync` | `SyncCheckpointStore`, `SyncCoordinator`, typed `SyncResult` | Checkpoints record local/remote revisions and a wall-clock time; conflict and deletion policy remains implementation work. |
+| `:core:testing` | In-memory stores, fake Telegram client/pool, fake clock, fake chunk/key services, fake index/sync boundaries | Deterministic contract fixtures only. Nothing in this module is suitable for production. |
+
+## Required semantics
+
+### Time, ranges, and cancellation
+
+- `ByteRange` is half-open `[offsetBytes, endExclusiveBytes)` and rejects negative values or `Long` overflow. Callers validate range bounds against the relevant plaintext or stored source.
+- `RandomAccessByteSource.readAt` returns at most the requested count, empty at EOF, and checks cancellation between bounded reads. Callers own and close the source; fakes intentionally cap in-memory content at JVM array size.
+- `TimeSource.wallTime()` is for persisted absolute deadlines such as `AccountCooldown.resumeAt`. `monotonicMillis()` must not be persisted because it has no stable epoch.
+- Operations that accept `CancellationSignal` must check it at bounded work boundaries; local repository calls should return promptly and propagate cancellation rather than translate it into a retryable transport failure.
+
+### Telegram and bot-pool boundary
+
+- `TelegramClient.sendPart` sends one logical application part. Its `PartIdentity.storedSizeBytes` must match the byte source; TDLib/RPC chunking remains a transport implementation detail.
+- Telegram does not provide an idempotency guarantee in this contract. `findPart` is the adapter’s app-level reconciliation lookup for an uncertain outcome; a timeout alone never proves the remote side effect did not happen.
+- `readPartRange` addresses stored message bytes. `ChunkReader.readPlaintext` addresses decrypted file offsets; these are not interchangeable ranges.
+- Flood waits are represented by an absolute `resumeAt` in `TelegramFailure.FloodWait` and `AccountCooldown`. A pool returns the earliest relevant `Deferred.resumeAt` without holding a lease. Other backoff reasons remain application policy, not claimed Telegram quotas.
+- `BotLease.close()` must be idempotent and release active-use accounting even on cancellation/error. A pool implementation may use a deterministic least-leased policy, but this draft does not prescribe account concurrency or a Telegram request rate.
+- `optimizeStorage` is best-effort local cache/native storage maintenance. It is not a remote delete operation and must not be presented to the user as deleting Telegram documents.
+
+### Chunk and security boundary
+
+- Each part records `plaintextSizeBytes`, `storedSizeBytes`, `plaintextSha256`, `storedSha256`, and `encryptionVersion`. Stored size includes the codec’s framing/authentication overhead; RPC slices do not change the application part identity.
+- `ChunkCryptor.storedSizeFor(n)` returns the exact encoded byte count for a plaintext chunk of `n` bytes for that codec version. No fixed chunk size or Telegram maximum is introduced here.
+- `ChunkManifest` validates contiguous plaintext offsets, part order, common file identity/version, and exact file coverage. Empty files have no parts.
+- `decryptRange` receives a range local to one part. A production codec must map it to authenticated frames and must not return unauthenticated plaintext. Random-access capability and frame layout are implementation-specific.
+- `FileKeyReference` is opaque. A production `FileKeyStore` must bind keys to the file/account lifecycle, support secure deletion/forget semantics, and not serialize raw key bytes into the index.
+
+### Durable part idempotency
+
+`UploadPartLedger` is keyed by `(fileId, partIndex)` and requires exact `PartIdentity` equality. A different digest, size, or encryption version for an existing key is `IdentityConflict` and is never silently overwritten.
+
+Expected state transitions:
+
+```text
+(no row | RETRYABLE) -> CLAIMED -> SENDING -> UPLOADED
+                                  |             \
+                                  |              -> OUTCOME_UNKNOWN
+                                  -> OUTCOME_UNKNOWN
+CLAIMED --releaseBeforeSend--> RETRYABLE
+SENDING/OUTCOME_UNKNOWN --authoritative remote hit--> UPLOADED
+SENDING/OUTCOME_UNKNOWN --terminal send + authoritative miss--> RETRYABLE
+```
+
+- `claim` is atomic. A live pre-send claim returns `InProgress`; an expired pre-send claim may be fenced by a new token. Stale tokens cannot mutate the row.
+- `markSending` is persisted immediately before the remote operation. Once in `SENDING`, the claim is not released by a local timeout or cancellation; recovery uses `listForReconciliation`, `findPart`, then `markUploaded` or `resolveAbsentAfterReconciliation` only after the original send is terminal.
+- `markUploaded` is the only transition that stores a durable Telegram message reference. The message ref includes account, chat, and message IDs; a TDLib transient `fileId` is not a durable substitute.
+- `resolveAbsentAfterReconciliation` carries the original fencing token, so a stale lookup cannot reset a newer send attempt. It is called only after the send is terminal and a remote miss is authoritative.
+- Cooldown state is per Telegram account and stores `resumeAt` plus a reason. Expired entries may be cleared after comparison with wall time; no numeric default wait is specified.
+
+## Issue #7 (`contract-request`, Agent B)
+
+The requested integration points are represented as follows:
+
+1. Pool / cancellable operation boundary: `app.tgcloud.core.botpool.BotPool` and `BotLease`; range work is `ChunkReader.readPlaintext` plus `TelegramClient.readPartRange`, both cancellation-aware.
+2. Per-part readable data and random-access crypto: `RandomAccessByteSource`, `ChunkReader`, and `ChunkCryptor.decryptRange`.
+3. Plain/stored byte definitions: `PartIdentity.plaintextSizeBytes` / `storedSizeBytes`, `ChunkCryptor.storedSizeFor`, and `ChunkLayout`.
+4. Upload idempotency and cooldown: `UploadPartLedger` and `AccountCooldownStore` with `resumeAt`.
+5. TDLib local cache cleanup: `TelegramClient.optimizeStorage`.
+6. Shared time source: `:core:common` `TimeSource`.
+
+The request references `docs/agen-b/CONTRACTS.md §8`, but that file and an Agent A inbox are not present in this checkout. This draft implements only the six requirements visible in issue #7 and does not edit Agent B files. B should review these exact signatures before depending on them; incompatible needs should be raised as `contract-change` before `contract-v0` is tagged.
+
+## Fakes and validation boundary
+
+- `FakeTelegramClient` stores sent bytes in memory, uses sequential synthetic message IDs, and offers deterministic range reads; it does not simulate a real Telegram server or guarantee protocol behavior.
+- `FakeBotPool` selects the least-leased eligible fake client with a stable account-id tie-break and returns typed cooldown deadlines; this is test behavior, not a Telegram scheduling recommendation.
+- `FakeChunkCryptor` is an **identity codec with no confidentiality, integrity, or key protection**. `InMemoryFileKeyStore` stores only synthetic handles. They must never be wired into production.
+- In-memory DB/index/sync stores validate the contract surface but do not prove transactional durability, multi-process safety, Room migrations, or cross-device conflict behavior.
+- Contract tests live under `core/testing/src/test`. Local Gradle execution is not available in this sandbox unless JDK/Android SDK is supplied. CI currently invokes app tasks only; `:core:testing:testDebugUnitTest` must be run explicitly or added to the CI matrix before claiming the new A-owned APIs passed CI.
+
+## Next gate
+
+A3 is a draft-only contract/fake phase. Before starting A4 production adapters, obtain B/C review, merge this API change, publish the reviewed `contract-v0` tag from the merged commit, then implement/test storage, Telegram binding/auth, pool, chunk/security, index, and sync in the staged A4/A5 order. This draft does **not** authorize a live Telegram experiment or select a binding/crypto scheme.
