@@ -1,0 +1,20 @@
+# Rencana penyelarasan database dengan master prompt
+
+Status: rencana, bukan implementasi atau persetujuan API. Diperbarui 2026-12-15 UTC.
+
+## Kesenjangan
+
+Master prompt A4/A7 menetapkan Room, ekspor schema, WAL dan FTS; implementasi draft `SQLiteOpenHelper` saat ini bukan Room dan tidak memenuhi persyaratan tersebut. Draft v1 menyimpan file/tombstone; v2 menambahkan metadata akun dan cooldown. Tidak ada app wiring yang diketahui, tetapi jangan menganggap database draft tidak memiliki data pengguna. Jangan menghapus atau menimpa database untuk berpindah implementasi.
+
+## Langkah implementasi
+
+1. Verifikasi versi Room stabil dan kompatibilitas Kotlin/KSP dari sumber resmi; tambahkan hanya alias milik A pada version catalog dan dependency pada `:core:database`. Jangan mengubah file C. Convention modul sudah menerapkan KSP; verifikasi lewat build, bukan asumsi bahwa Room telah terkonfigurasi.
+2. Definisikan database, entity, DAO, indeks, FTS dan konverter yang mencakup schema A7 secara bertahap; ekspor schema Room ke direktori milik A. Pertahankan timestamp seconds+nanos dan tombstone untuk metadata draft, serta larang secrets/session mentah dari catalog.
+3. Rancang dan uji jalur migrasi v1 dan v2 SQLite draft ke Room dengan mempertahankan setiap field dan tombstone. Room memvalidasi schema dan identitasnya sendiri: tentukan strategi transisi berdasarkan implementasi Room yang diverifikasi; jangan mengasumsikan bahwa mengganti helper atau menaikkan version sudah cukup. Tidak menggunakan destructive migration.
+4. Uji pembukaan database bersih, upgrade dari fixture v1/v2 yang representatif, presisi waktu, FTS, transaksi, kegagalan migrasi dan reopen; gunakan schema ekspor dan `MigrationTestHelper` bila sesuai. Uji upgrade pada perangkat/emulator selain Robolectric sebelum app wiring.
+5. Implementasikan `UploadPartLedger` pada penyimpanan yang dituju setelah desain transaksi dan fencing ditetapkan. Uji claim bersaing, stale token/identitas, crash di sekitar send, dan rekonsiliasi tanpa retry prematur. Jangan membangun binding produksi di atas fake.
+6. Integrasikan DI/Hilt dan dispatcher I/O secara terpisah setelah desain lifecycle dan tes tersedia. Jalankan task compile/unit test modul database dan testing serta checks terkait; perlu Android SDK/JDK atau CI yang benar-benar menjalankan task tersebut.
+
+## Batas
+
+Tidak ada rilis atau konversi data nyata yang diotorisasi oleh rencana ini. Jalur migrasi belum dirancang rinci atau diuji; schema Room, FTS, ledger dan Hilt bindings belum diimplementasikan. Kontrak A3 tetap draft dan `contract-v0` belum diterbitkan.

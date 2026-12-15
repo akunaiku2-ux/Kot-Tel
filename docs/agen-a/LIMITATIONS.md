@@ -1,6 +1,6 @@
 # Limitations Agen A
 
-Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA/A-G1 selesai; A3 Contract v0 + Fake draft.
+Status diperbarui: 2026-12-15 UTC. A2 REA/A-G1 selesai; A3 Contract v0 + Fake masih draft; A4 dimulai dengan SQLite metadata stores terbatas yang belum divalidasi.
 
 ## Batas bukti REA
 
@@ -16,11 +16,19 @@ Status diperbarui: 2026-12-15 UTC. Tahap yang tercakup: A2 REA/A-G1 selesai; A3 
 
 - API dan fakes pada `docs/agen-a/CONTRACTS.md` masih draft pada PR #9, belum masuk `main` atau diberi tag `contract-v0`. B memberi komentar review pada draft head `3ad8ed3` dan menyatakan enam item issue #7 tercakup tanpa contract-change; PR #9 belum memiliki formal GitHub review pada checkpoint terakhir.
 - `./gradlew --no-daemon :core:testing:testDebugUnitTest` gagal sebelum build karena `JAVA_HOME` tidak tersedia dan command `java` tidak ada. Tidak ada hasil Kotlin compile atau JUnit lokal.
-- CI menjalankan build/test/lint `:app` dan global ktlint/Detekt, tetapi tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Model, Security, Sync, Telegram, dan 94 `core:testing` findings telah diperbaiki; `49521788691` menemukan dua `Wrapping`, lalu `49522329864` satu `Indentation`, semuanya dikoreksi. Android CI `49523476188` lulus pada cleanup code head `d58ac5e`; run `49524140160` lulus pada head `8ac293c`. Setelah C PR #6 merge (`88c4942`), run `49532287339` gagal pada konfigurasi karena alias JUnit duplikat; A menyinkronkan base dan menghapus alias duplikat dalam blok A. Rerun `49532693894` lulus pada head `1ff1e21` (debug artifact di-upload; release-artifact job dilewati). Workflow tetap tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit; belum ada hasil compile/JUnit A3. Follow-up issue #8 comment `7733130701` meminta C menambah kedua task A; helper diagnostik telah dihapus.
+- CI menjalankan build/test/lint `:app` dan global ktlint/Detekt, tetapi tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit. Model, Security, Sync, Telegram, dan 94 `core:testing` findings telah diperbaiki; `49521788691` menemukan dua `Wrapping`, lalu `49522329864` satu `Indentation`, semuanya dikoreksi. Android CI `49523476188` lulus pada cleanup code head `d58ac5e`; run `49524140160` lulus pada head `8ac293c`. Setelah C PR #6 merge (`88c4942`), run `49532287339` gagal pada konfigurasi karena alias JUnit duplikat; A menyinkronkan base dan menghapus alias duplikat dalam blok A. Rerun `49532693894` lulus pada head `1ff1e21` (debug artifact di-upload; release-artifact job dilewati); run `49533098703` pada committed head `e482191` lulus untuk `Debug build, tests, lint` dan melewati `Main release artifact`. Keduanya mendahului perubahan working tree A4 saat ini. Workflow tetap tidak menjalankan `:core:testing:testDebugUnitTest` atau compile task A eksplisit; belum ada hasil compile/JUnit A3. Follow-up issue #8 comment `7733130701` meminta C menambah kedua task A; helper diagnostik telah dihapus.
 - Semua `core:testing` fake bersifat in-memory, tidak menjamin transaksi durable, proses ganda, Room migration, network, auth, ataupun server semantics.
 - `FakeChunkCryptor` memang menyimpan plaintext sebagai identity transform. Ia **tidak memberikan confidentiality, integrity, atau key protection** dan tidak boleh dipakai production.
 - Tidak ada binding Telegram atau skema crypto final; tidak ada kredensial, test account/channel, device/native test, benchmark, APK/RAM measurement, real upload/download, atau runtime FloodWait experiment.
 
+## Batas A4 awal
+
+- Inspeksi modul `:core:database` menemukan hanya kontrak repository dan dependency `:core:model`; repo tidak memiliki Room/SQLite implementation, entities, atau DAOs. Slice pertama menggunakan Android platform `SQLiteOpenHelper` tanpa dependency baru, tetapi hanya mengimplementasikan `FileCatalog`.
+- Schema SQLite bersama berada pada versi 2; migrasi v1→v2 hanya menambah tabel account dan cooldown, menjaga file catalog lama. Migrasi versi lain belum tersedia. Belum ada adapter upload ledger, app DI/wiring, multi-process validation, atau ledger transaction/concurrency test.
+- SQLite calls sinkron di dalam fungsi `suspend`; caller wajib memakai background dispatcher. Main-thread policy belum ditegakkan pada adapter.
+- Robolectric tests untuk file, account, cooldown, dan migrasi v1→v2 ditambahkan, tetapi belum dijalankan/di-compile. Lingkungan tidak menyediakan `java`/`JAVA_HOME`; CI yang terakhir sukses berada pada commit sebelumnya dan tidak menjalankan task compile/test modul A secara eksplisit.
+- Perbaikan `FakeBotPool` untuk hanya memilih auth state `Ready` juga memiliki test baru yang belum dijalankan.
+
 ## Batas tahap berikutnya
 
-Batas-batas ini dicatat; jangan menafsirkannya sebagai bukti lulus atau mengatasinya dengan klaim yang tidak diuji. A4 memerlukan test/build coverage eksplisit; eksperimen Telegram nyata hanya memakai akun/channel khusus dan setelah kontrak/binding disetujui.
+Batas-batas ini dicatat; jangan menafsirkannya sebagai bukti lulus atau mengatasinya dengan klaim yang tidak diuji. Lanjutkan A4 terbatas dari kontrak draft sesuai arahan pengguna, sementara review/merge API PR #9 tetap terpisah; eksperimen Telegram nyata hanya memakai akun/channel khusus dan setelah keputusan binding/akses yang sesuai. Jangan menandai API disetujui atau membuat tag `contract-v0` tanpa bukti/arahannya.
