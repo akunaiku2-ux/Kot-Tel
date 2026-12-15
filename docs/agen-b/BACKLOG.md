@@ -17,7 +17,7 @@ Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terbl
 | 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
 | 12 | `:core:backup` SAF scan + scheduling/restore | jalan | scan menerapkan glob sebelum hashing, mempertahankan entri yang ada namun dikecualikan, menggagalkan query tidak lengkap atau ID direktori berulang, dan hanya merekonsiliasi setelah query tree lengkap; remote versioning dan konfirmasi transfer belum tuntas |
 | 13 | `:core:torrent` pipeline + service tanpa native `.so` | jalan terbatas | mendeklarasikan `UNSUPPORTED_ENGINE`; tidak melakukan BitTorrent |
-| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A ada di PR #9, belum merge; signature terakhir ditinjau pada `915ef6e`, head kini `1de705e`; CI `49520056088` gagal pada `:core:testing:detekt` (94 findings) sebelum compile; API di `main` belum berubah |
+| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | draf kontrak/fake A ada di PR #9, belum merge; signature terakhir ditinjau pada `915ef6e`, head kini `8659186`; CI `49522329864` gagal pada satu finding `:core:testing:detekt` (`InMemoryUploadPartLedger.kt:50`, indentation) sebelum compile; API di `main` belum berubah |
 | 15 | Dukungan UI C/API untuk transfer/player/backup/cache | sebagian | kontrak API tersedia; UI tidak diintegrasikan |
 | 16 | Crash/reboot/network/low-memory/device tests | terblokir | butuh CI/perangkat arm64; tidak dieksekusi |
 | 17 | Ukuran APK/RAM/CPU/baterai/LeakCanary | terblokir | butuh release build + perangkat |
