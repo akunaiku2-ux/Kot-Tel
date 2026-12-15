@@ -9,9 +9,10 @@ import app.tgcloud.core.common.TimeSource
 import app.tgcloud.core.common.throwIfCancellationRequested
 import app.tgcloud.core.model.AccountCooldown
 import app.tgcloud.core.model.TelegramAccountId
+import app.tgcloud.core.telegram.TelegramAuthState
 import app.tgcloud.core.telegram.TelegramClient
 
-/** Deterministic least-leased fake pool; it does not model TDLib or Telegram rate limits. */
+/** Deterministic least-leased fake pool for ready clients; it does not model Telegram rate limits. */
 public class FakeBotPool(clients: List<TelegramClient>, private val timeSource: TimeSource) : BotPool {
     private val lock: Any = Any()
     private val clientsById: Map<TelegramAccountId, TelegramClient> = clients.associateBy { it.accountId }
@@ -42,6 +43,7 @@ public class FakeBotPool(clients: List<TelegramClient>, private val timeSource: 
         return synchronized(lock) {
             val candidates = clientsById.values
                 .filter { it.accountId !in request.excludedAccountIds }
+                .filter { it.authState() == TelegramAuthState.Ready }
                 .sortedBy { it.accountId.value }
             if (candidates.isEmpty()) return@synchronized BotPoolAcquireResult.NoEligibleAccounts
 
