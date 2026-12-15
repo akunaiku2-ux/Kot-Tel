@@ -1,18 +1,10 @@
 package app.tgcloud.core.fetch.algorithm
 
-public data class HttpRangePlan(
-    val offset: Long,
-    val length: Long,
-)
+public data class HttpRangePlan(val offset: Long, val length: Long)
 
 /** Validates a requested remote range and returns a bounded exclusive length. */
 public object HttpRangePlanner {
-    public fun plan(
-        offset: Long,
-        requestedLength: Long?,
-        totalLength: Long?,
-        maxBytes: Long,
-    ): HttpRangePlan? {
+    public fun plan(offset: Long, requestedLength: Long?, totalLength: Long?, maxBytes: Long): HttpRangePlan? {
         if (offset < 0L || maxBytes <= 0L ||
             (totalLength != null && (totalLength < 0L || offset > totalLength))
         ) {
@@ -25,10 +17,7 @@ public object HttpRangePlanner {
     }
 }
 
-public fun safeFileName(
-    input: String?,
-    fallback: String,
-): String {
+public fun safeFileName(input: String?, fallback: String): String {
     val candidate =
         input
             .orEmpty()

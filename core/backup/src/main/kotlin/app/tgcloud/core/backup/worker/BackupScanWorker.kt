@@ -9,20 +9,20 @@ import app.tgcloud.core.backup.algorithm.BackupPlanner
 import app.tgcloud.core.backup.algorithm.ChangeKind
 import app.tgcloud.core.backup.algorithm.FileFingerprint
 import app.tgcloud.core.backup.api.BackupClock
-import app.tgcloud.core.backup.data.BackupRuleEntity
 import app.tgcloud.core.backup.data.BackupDao
+import app.tgcloud.core.backup.data.BackupRuleEntity
 import app.tgcloud.core.backup.data.BackupEntryEntity
 import app.tgcloud.core.backup.data.BackupRunEntity
 import app.tgcloud.core.transfer.api.TransferController
 import app.tgcloud.core.transfer.api.UploadRequest
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
-import java.util.UUID
-import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import java.util.UUID
+import kotlin.coroutines.coroutineContext
 
 @HiltWorker
 public class BackupScanWorker @AssistedInject constructor(
@@ -32,6 +32,8 @@ public class BackupScanWorker @AssistedInject constructor(
     private val transfers: TransferController,
     private val clock: BackupClock,
 ) : CoroutineWorker(context, parameters) {
+    // Preserve a stable user-facing error key and let WorkManager retry any scan/storage exception.
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     override suspend fun doWork(): Result {
         val ruleId = inputData.getString(KEY_RULE) ?: return Result.failure()
         val rule = dao.rule(ruleId) ?: return Result.success()
@@ -77,6 +79,7 @@ public class BackupScanWorker @AssistedInject constructor(
         val current = FileFingerprint(file.sizeBytes, file.modifiedAtMillis, file.sha256)
         when (BackupPlanner.classify(previous?.toFingerprint(), current)) {
             ChangeKind.UNCHANGED -> stats.unchanged++
+
             ChangeKind.ADDED, ChangeKind.CHANGED -> {
                 transfers.enqueueUpload(
                     UploadRequest(

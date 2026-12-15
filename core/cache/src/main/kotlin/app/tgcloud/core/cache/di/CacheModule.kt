@@ -19,9 +19,8 @@ import javax.inject.Singleton
 public object CacheModule {
     @Provides
     @Singleton
-    public fun database(
-        @ApplicationContext context: Context,
-    ): CacheDatabase = Room.databaseBuilder(context, CacheDatabase::class.java, "cache.db").build()
+    public fun database(@ApplicationContext context: Context): CacheDatabase =
+        Room.databaseBuilder(context, CacheDatabase::class.java, "cache.db").build()
 
     @Provides
     public fun dao(database: CacheDatabase): CacheDao = database.cacheDao()

@@ -25,8 +25,7 @@ import app.tgcloud.core.cache.algorithm.CacheEntry as AlgorithmEntry
 public class CacheStore @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dao: CacheDao,
-) :
-    CacheManager,
+) : CacheManager,
     CacheController {
     private val mutex = Mutex()
 
@@ -111,11 +110,12 @@ public class CacheStore @Inject constructor(
     override suspend fun thumbnail(fileId: String, mimeType: String, source: ByteArray?): ByteArray? {
         if (source == null || source.isEmpty()) return null
         val key = "thumbnail:$fileId:$mimeType"
-        open(key, CacheKind.THUMBNAIL)?.let { handle ->
+        val cached = open(key, CacheKind.THUMBNAIL)
+        if (cached != null) {
             return try {
-                File(handle.path).readBytes()
+                File(cached.path).readBytes()
             } finally {
-                release(handle)
+                release(cached)
             }
         }
         val thumb =
@@ -125,10 +125,10 @@ public class CacheStore @Inject constructor(
                 source
                     .takeIf { it.size <= MAX_THUMBNAIL_BYTES }
             }
-        if (thumb == null) return null
-        val handle = put(key, CacheKind.THUMBNAIL, thumb)
-        release(handle)
-        return thumb
+        return thumb?.also {
+            val handle = put(key, CacheKind.THUMBNAIL, it)
+            release(handle)
+        }
     }
 
     private fun createImageThumbnail(source: ByteArray): ByteArray? {
@@ -175,8 +175,7 @@ public class CacheStore @Inject constructor(
         }
     }
 
-    private fun stableKey(key: String, kind: CacheKind): String =
-        MessageDigest
+    private fun stableKey(key: String, kind: CacheKind): String = MessageDigest
             .getInstance("SHA-256")
             .digest("${kind.name}:$key".toByteArray())
             .joinToString("") { "%02x".format(it) }
