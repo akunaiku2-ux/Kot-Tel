@@ -3,8 +3,8 @@ plugins { id("app.tgcloud.android.library") }
 kotlin { explicitApi() }
 
 dependencies {
-    testImplementation(libs.agen.b.junit)
+    testImplementation(libs.junit4)
     implementation(project(":core:transfer"))
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.agen.b.androidx.work.runtime.ktx)
+    implementation(libs.androidx.work.runtime.ktx)
 }
