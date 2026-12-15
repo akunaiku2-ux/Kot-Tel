@@ -7,8 +7,8 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | JDK | 17 | [DARI-DOKUMENTASI] minimum AGP 9.x yang diriset; CI menggunakan Temurin 17. |
 | Android Gradle Plugin | 9.5.3 | [TERVERIFIKASI-KODE] Android `compose-samples` Reply/JetNews version catalog, snapshot clone 2026-12-15. Kotlin Android plugin klasik tidak diterapkan: AGP 9 built-in Kotlin aktif. |
 | Gradle wrapper | 9.6.0 | [TERVERIFIKASI-KODE] wrapper `gradle-wrapper.properties` di Reply; memenuhi minimum AGP yang dicatat dalam riset. |
-| Kotlin compiler plugin Compose | 2.5.0 | [TERVERIFIKASI-KODE] Compose Samples catalog. Ini lebih baru dari minimum built-in KGP yang disebut pada panduan AGP; interaksi AGP 9.5.3 belum dibangun lokal dan harus dibuktikan CI. |
-| KSP | 2.3.15 | [DARI-DOKUMENTASI] latest release KSP yang diperiksa, 2026-12-15; dokumentasi Kotlin menyebut minimum KGP 2.2.10, AGP 8.13+, Gradle 8.13+, JDK 17+. Dipasang via plugin convention bersama Hilt/KSP. |
+| Kotlin compiler plugin Compose / KGP | 2.4.10 | [HASIL-EKSPERIMEN] CI pada Kotlin metadata 2.5.0 gagal di Hilt 2.61 (`maximum supported version is 2.4.0`). Turun ke 2.4.10 agar metadata processor didukung. AGP 9.5 built-in Kotlin menerima KGP >=2.2.10; CI harus membuktikan versi ini. |
+| KSP | 2.3.15 | [DARI-DOKUMENTASI] latest release KSP yang diperiksa, 2026-12-15; dokumentasi Kotlin menyebut dukungan KGP 2.3.20–2.4.x, AGP 8.13+, Gradle 8.13+, JDK 17+. Dipasang via plugin convention bersama Hilt; Kotlin diturunkan ke 2.4.10 agar berada dalam rentang KSP. |
 | Dagger Hilt | 2.61 | [DARI-DOKUMENTASI] latest GitHub release google/dagger `dagger-2.61` saat diperiksa. Hilt plugin + KSP compiler dipasang lewat convention; app memakai `@HiltAndroidApp`. |
 | AndroidX Hilt | 1.4.0 | [DARI-DOKUMENTASI] rilis stabil AndroidX Hilt yang diriset sebelumnya; belum dipakai di bootstrap. |
 | Compose BOM | 2026.12.00 | [TERVERIFIKASI-KODE] Compose Samples menggunakan versi ini. Meliputi Compose 1.13.1 / Material 3 1.5.0 menurut catatan rilis yang ditinjau. |
