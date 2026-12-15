@@ -16,8 +16,8 @@ composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 junit = "4.13.2"
 hilt = "2.61"
-hiltWork = "1.2.0"
-workManager = "2.10.5"
+hiltWork = "1.4.0"
+workManager = "2.12.0"
 detekt = "2.0.0-alpha.8"
 
 # === AGEN-A ===
