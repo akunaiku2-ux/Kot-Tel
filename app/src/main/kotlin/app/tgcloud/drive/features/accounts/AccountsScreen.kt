@@ -149,13 +149,17 @@ private fun AuthForm(
     Column(verticalArrangement = Arrangement.spacedBy(TgCloudSpacing.small)) {
         when (authState) {
             TelegramAuthState.LoggedOut,
-            TelegramAuthState.WaitingForPhoneNumber -> PhoneNumberField(state.phoneNumber, onPhoneChange)
+            TelegramAuthState.WaitingForPhoneNumber,
+            -> PhoneNumberField(state.phoneNumber, onPhoneChange)
 
             TelegramAuthState.WaitingForCode -> VerificationCodeField(state.code, onCodeChange)
+
             TelegramAuthState.WaitingForPassword -> PasswordField(state.password, onPasswordChange)
+
             TelegramAuthState.Ready,
             is TelegramAuthState.Failed,
-            TelegramAuthState.Closed -> Unit
+            TelegramAuthState.Closed,
+            -> Unit
         }
         Button(
             onClick = onSubmit,
@@ -225,22 +229,30 @@ private fun ResetAction(onReset: () -> Unit) {
 
 private fun TelegramAuthState.canSubmit(state: AccountsUiState): Boolean = when (this) {
     TelegramAuthState.LoggedOut,
-    TelegramAuthState.WaitingForPhoneNumber -> state.phoneNumber.isNotBlank()
+    TelegramAuthState.WaitingForPhoneNumber,
+    -> state.phoneNumber.isNotBlank()
 
     TelegramAuthState.WaitingForCode -> state.code.isNotBlank()
+
     TelegramAuthState.WaitingForPassword -> state.password.isNotBlank()
+
     TelegramAuthState.Ready,
     is TelegramAuthState.Failed,
-    TelegramAuthState.Closed -> false
+    TelegramAuthState.Closed,
+    -> false
 }
 
 private fun TelegramAuthState.actionLabel(): Int = when (this) {
     TelegramAuthState.LoggedOut,
-    TelegramAuthState.WaitingForPhoneNumber -> R.string.accounts_action_continue
+    TelegramAuthState.WaitingForPhoneNumber,
+    -> R.string.accounts_action_continue
 
     TelegramAuthState.WaitingForCode -> R.string.accounts_action_send_code
+
     TelegramAuthState.WaitingForPassword -> R.string.accounts_action_verify
+
     TelegramAuthState.Ready,
     is TelegramAuthState.Failed,
-    TelegramAuthState.Closed -> R.string.accounts_action_continue
+    TelegramAuthState.Closed,
+    -> R.string.accounts_action_continue
 }

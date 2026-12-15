@@ -156,10 +156,7 @@ private fun NavGraphBuilder.appDestinations(
 }
 
 @Composable
-private fun AppBottomNavigation(
-    navController: NavHostController,
-    currentDestination: NavDestination?,
-) {
+private fun AppBottomNavigation(navController: NavHostController, currentDestination: NavDestination?) {
     NavigationBar {
         topLevelDestinations(currentDestination).forEach { destination ->
             NavigationBarItem(
@@ -173,10 +170,7 @@ private fun AppBottomNavigation(
 }
 
 @Composable
-private fun AppNavigationRail(
-    navController: NavHostController,
-    currentDestination: NavDestination?,
-) {
+private fun AppNavigationRail(navController: NavHostController, currentDestination: NavDestination?) {
     NavigationRail {
         topLevelDestinations(currentDestination).forEach { destination ->
             NavigationRailItem(
@@ -220,11 +214,6 @@ private fun NavHostController.navigateToTopLevel(route: Any) {
     }
 }
 
-private data class TopLevelDestination(
-    val route: Any,
-    val label: String,
-    val icon: ImageVector,
-    val selected: Boolean,
-)
+private data class TopLevelDestination(val route: Any, val label: String, val icon: ImageVector, val selected: Boolean)
 
 private val railWidth = 840.dp

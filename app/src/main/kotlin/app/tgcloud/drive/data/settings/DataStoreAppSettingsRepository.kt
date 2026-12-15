@@ -5,13 +5,12 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-internal class DataStoreAppSettingsRepository @Inject constructor(
-    private val dataStore: DataStore<Preferences>,
-) : AppSettingsRepository {
+internal class DataStoreAppSettingsRepository @Inject constructor(private val dataStore: DataStore<Preferences>) :
+    AppSettingsRepository {
     override val settings: Flow<AppSettings> = dataStore.data.map { preferences ->
         AppSettings(
             onboardingCompleted = preferences[onboardingCompleteKey] ?: false,

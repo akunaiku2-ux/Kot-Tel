@@ -7,13 +7,13 @@ import app.tgcloud.drive.integration.telegram.TelegramAuthClient
 import app.tgcloud.drive.integration.telegram.TelegramAuthState
 import app.tgcloud.drive.integration.telegram.TelegramClientProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @Immutable
 internal data class AccountsUiState(
@@ -25,9 +25,7 @@ internal data class AccountsUiState(
 )
 
 @HiltViewModel
-internal class AccountsViewModel @Inject constructor(
-    private val provider: TelegramClientProvider,
-) : ViewModel() {
+internal class AccountsViewModel @Inject constructor(private val provider: TelegramClientProvider) : ViewModel() {
     private val mutableState = MutableStateFlow(AccountsUiState())
     private var client: TelegramAuthClient? = null
 
@@ -55,14 +53,17 @@ internal class AccountsViewModel @Inject constructor(
             val current = mutableState.value
             when (current.authState) {
                 TelegramAuthState.LoggedOut,
-                TelegramAuthState.WaitingForPhoneNumber -> activeClient.submitPhoneNumber(current.phoneNumber)
+                TelegramAuthState.WaitingForPhoneNumber,
+                -> activeClient.submitPhoneNumber(current.phoneNumber)
 
                 TelegramAuthState.WaitingForCode -> activeClient.submitCode(current.code)
+
                 TelegramAuthState.WaitingForPassword -> activeClient.submitPassword(current.password)
 
                 TelegramAuthState.Ready,
                 is TelegramAuthState.Failed,
-                TelegramAuthState.Closed -> Unit
+                TelegramAuthState.Closed,
+                -> Unit
             }
         }
     }

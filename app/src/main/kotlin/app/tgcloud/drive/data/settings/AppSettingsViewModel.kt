@@ -4,13 +4,13 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @Immutable
 internal data class AppSettingsUiState(
@@ -20,9 +20,7 @@ internal data class AppSettingsUiState(
 )
 
 @HiltViewModel
-internal class AppSettingsViewModel @Inject constructor(
-    private val repository: AppSettingsRepository,
-) : ViewModel() {
+internal class AppSettingsViewModel @Inject constructor(private val repository: AppSettingsRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(AppSettingsUiState())
 
     val state: StateFlow<AppSettingsUiState> = mutableState.asStateFlow()

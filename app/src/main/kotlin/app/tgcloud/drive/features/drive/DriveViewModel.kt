@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import app.tgcloud.drive.data.drive.DriveFileUi
 import app.tgcloud.drive.data.drive.DriveRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,6 +13,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @Immutable
 internal data class DriveUiState(
@@ -24,9 +24,7 @@ internal data class DriveUiState(
 )
 
 @HiltViewModel
-internal class DriveViewModel @Inject constructor(
-    repository: DriveRepository,
-) : ViewModel() {
+internal class DriveViewModel @Inject constructor(repository: DriveRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(DriveUiState())
     private var allFiles: List<DriveFileUi> = emptyList()
 

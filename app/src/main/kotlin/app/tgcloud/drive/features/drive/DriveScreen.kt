@@ -41,11 +41,7 @@ import app.tgcloud.drive.data.drive.DriveFileUi
 import coil3.compose.AsyncImage
 
 @Composable
-internal fun DriveScreen(
-    state: DriveUiState,
-    onQueryChange: (String) -> Unit,
-    onOpenAccounts: () -> Unit,
-) {
+internal fun DriveScreen(state: DriveUiState, onQueryChange: (String) -> Unit, onOpenAccounts: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -82,7 +78,9 @@ internal fun DriveScreen(
                 )
 
                 state.hasError -> DriveErrorState()
+
                 state.files.isEmpty() -> EmptyDriveState(state.query, onOpenAccounts)
+
                 else -> DriveFileList(state.files)
             }
         }

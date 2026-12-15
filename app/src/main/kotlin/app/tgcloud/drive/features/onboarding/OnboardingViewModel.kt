@@ -3,17 +3,14 @@ package app.tgcloud.drive.features.onboarding
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import javax.inject.Inject
 
 @Immutable
-internal data class OnboardingUiState(
-    val apiIdDraft: String = "",
-    val apiHashDraft: String = "",
-)
+internal data class OnboardingUiState(val apiIdDraft: String = "", val apiHashDraft: String = "")
 
 @HiltViewModel
 internal class OnboardingViewModel @Inject constructor() : ViewModel() {

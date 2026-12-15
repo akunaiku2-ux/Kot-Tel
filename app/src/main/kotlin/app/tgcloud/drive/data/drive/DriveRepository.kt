@@ -5,12 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
 @Immutable
-internal data class DriveFileUi(
-    val id: String,
-    val name: String,
-    val detail: String,
-    val thumbnailUrl: String? = null,
-)
+internal data class DriveFileUi(val id: String, val name: String, val detail: String, val thumbnailUrl: String? = null)
 
 internal interface DriveRepository {
     fun observeFiles(): Flow<List<DriveFileUi>>
