@@ -84,8 +84,7 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         return result
     }
 
-    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String =
-        safeFileName(
+    private fun responseFileName(request: LinkRequest, url: HttpUrl, response: Response): String = safeFileName(
             request.displayName ?: response.header("Content-Disposition")?.substringAfter("filename=")?.trim('"'),
             url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
         )
