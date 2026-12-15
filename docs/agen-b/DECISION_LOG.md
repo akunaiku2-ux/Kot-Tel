@@ -68,3 +68,9 @@ Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan,
 ## 10. Izin sistem
 - **Data:** [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive/android/src/main/AndroidManifest.xml:5-22` memakai `POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `MANAGE_EXTERNAL_STORAGE`. [TERVERIFIKASI-KODE] `.../permissions/AllFilesAccess.kt:9-20` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `package:` URI; `BatteryOptimization.kt:9-19` memakai `ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback ke layar pengaturan.
 - **Keputusan:** deklarasikan hanya izin yang dipakai modul B; `READ/WRITE_EXTERNAL_STORAGE` dibatasi `maxSdkVersion=28`/`32`, `MANAGE_EXTERNAL_STORAGE` opsional untuk restore ke path bebas. `SystemRequirements` mengekspos status + Intent + kunci string konsekuensi untuk C. Rincian: `PERMISSIONS.md`.
+
+## 11. Tolak downgrade HTTPS pada setiap hop redirect HTTP fetch
+- **Konteks:** `OkHttpLinkFetcher` sebelumnya hanya membandingkan skema URL awal dan URL final. Pada redirect berantai HTTPS → HTTP → HTTPS, URL final tetap HTTPS sehingga validasi awal tidak menangkap hop tidak aman.
+- **Keputusan:** bila URL awal HTTPS, validasi seluruh `Response.priorResponse` chain dan tolak jika request pada hop mana pun memakai HTTP. HTTP awal tetap boleh redirect ke HTTPS. Implementasi terisolasi di `FetchResponseValidator`; unit tests synthetic response chain mencakup downgrade-then-upgrade (tolak) dan seluruh hop HTTPS (terima).
+- **Bukti/batas:** source review OkHttp response chain + tes ditulis; belum dapat dijalankan karena sandbox tidak memiliki Java/JDK dan CI PR #10 masih gagal compile A-owned `:core:testing` sebelum task B.
+- **Membalikkan:** hanya jika aturan keamanan produk secara eksplisit mengizinkan HTTPS request melewati HTTP hop (tidak disarankan).

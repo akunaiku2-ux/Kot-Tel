@@ -4,13 +4,18 @@ import app.tgcloud.core.fetch.api.LinkRequest
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -187,6 +192,34 @@ public class OkHttpLinkFetcherTest {
             server.shutdown()
         }
     }
+
+    @Test
+    public fun rejectsRedirectChainsThatDowngradeThenReturnToHttps() {
+        val insecureHop = response("http://redirect.example/file", code = 302)
+        val finalResponse = response("https://cdn.example/file", prior = insecureHop)
+
+        val failure = assertThrows(IOException::class.java) {
+            FetchResponseValidator.validate("https://origin.example/start".toHttpUrl(), finalResponse)
+        }
+
+        assertTrue(failure.message.orEmpty().contains("HTTPS downgrade"))
+    }
+
+    @Test
+    public fun acceptsRedirectChainsThatRemainHttps() {
+        val redirect = response("https://cdn.example/file", code = 302)
+        val finalResponse = response("https://cdn.example/final", prior = redirect)
+
+        FetchResponseValidator.validate("https://origin.example/start".toHttpUrl(), finalResponse)
+    }
+
+    private fun response(url: String, prior: Response? = null, code: Int = 200): Response = Response.Builder()
+        .request(Request.Builder().url(url).build())
+        .protocol(Protocol.HTTP_1_1)
+        .code(code)
+        .message("test response")
+        .priorResponse(prior)
+        .build()
 
     private suspend fun captureIoFailure(block: suspend () -> Unit): IOException {
         try {

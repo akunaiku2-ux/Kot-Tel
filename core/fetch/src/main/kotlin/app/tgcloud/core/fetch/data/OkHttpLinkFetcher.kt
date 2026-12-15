@@ -97,10 +97,7 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
         url.pathSegments.lastOrNull().orEmpty().ifBlank { "download" },
     )
 
-    private fun validateResponse(url: HttpUrl, response: Response) {
-        if (url.isHttps && !response.request.url.isHttps) throw IOException("Refusing HTTPS downgrade redirect")
-        if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
-    }
+    private fun validateResponse(url: HttpUrl, response: Response) = FetchResponseValidator.validate(url, response)
 
     private fun validateDeclaredLength(declared: Long?, maxBytes: Long) {
         if (declared != null && declared > maxBytes) {
@@ -126,5 +123,23 @@ public class OkHttpLinkFetcher @Inject constructor(private val client: OkHttpCli
 
     private companion object {
         const val BUFFER_BYTES = 256 * 1024
+    }
+}
+
+internal object FetchResponseValidator {
+    internal fun validate(url: HttpUrl, response: Response) {
+        if (url.isHttps && hasInsecureRedirectHop(response)) {
+            throw IOException("Refusing HTTPS downgrade redirect")
+        }
+        if (!response.isSuccessful) throw IOException("Remote server returned HTTP ${response.code}")
+    }
+
+    private fun hasInsecureRedirectHop(response: Response): Boolean {
+        var current: Response? = response
+        while (current != null) {
+            if (!current.request.url.isHttps) return true
+            current = current.priorResponse
+        }
+        return false
     }
 }
