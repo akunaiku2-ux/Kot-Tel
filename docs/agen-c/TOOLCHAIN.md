@@ -5,9 +5,9 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Komponen | Pin | Bukti / catatan |
 |---|---:|---|
 | JDK | 17 | [DARI-DOKUMENTASI] minimum AGP 9.x yang diriset; CI menggunakan Temurin 17. |
-| Android Gradle Plugin | 9.5.3 | [TERVERIFIKASI-KODE] Android `compose-samples` Reply/JetNews version catalog, snapshot clone 2026-12-15. Kotlin Android plugin klasik tidak diterapkan: AGP 9 built-in Kotlin aktif. |
+| Android Gradle Plugin | 9.5.3 | [TERVERIFIKASI-KODE] Android `compose-samples` Reply/JetNews version catalog; C5 CI run `49480796657` lulus. Kotlin Android plugin klasik tidak diterapkan: AGP 9 built-in Kotlin aktif. |
 | Gradle wrapper | 9.9.4 | [DARI-DOKUMENTASI] latest release yang diperiksa 2026-12-15 dan tuple rekomendasi detekt 2.0.0-alpha.8. C5 CI run `49480796657` lulus di 9.9.4. SHA-256 wrapper distribution dipin. |
-| Kotlin compiler plugin Compose / KGP | 2.4.10 | [HASIL-EKSPERIMEN] CI pada Kotlin metadata 2.5.0 gagal di Hilt 2.61 (`maximum supported version is 2.4.0`). Turun ke 2.4.10 agar metadata processor didukung. AGP 9.5 built-in Kotlin menerima KGP >=2.2.10; CI harus membuktikan versi ini. |
+| Kotlin compiler plugin Compose / KGP | 2.4.10 | [HASIL-EKSPERIMEN] CI pada Kotlin metadata 2.5.0 gagal di Hilt 2.61 (`maximum supported version is 2.4.0`). Turun ke 2.4.10 agar metadata processor didukung. AGP 9.5 built-in Kotlin menerima KGP >=2.2.10; pasangan versi project terverifikasi di C5 runs `49480796657` dan `49481389364`. |
 | KSP | 2.3.15 | [DARI-DOKUMENTASI] latest release KSP yang diperiksa, 2026-12-15; dokumentasi Kotlin menyebut dukungan KGP 2.3.20–2.4.x, AGP 8.13+, Gradle 8.13+, JDK 17+. Dipasang via plugin convention bersama Hilt; Kotlin diturunkan ke 2.4.10 agar berada dalam rentang KSP. |
 | Dagger Hilt | 2.61 | [DARI-DOKUMENTASI] latest GitHub release google/dagger `dagger-2.61` saat diperiksa. Hilt plugin + KSP compiler dipasang lewat convention; app memakai `@HiltAndroidApp`. |
 | AndroidX Hilt | 1.4.0 | [DARI-DOKUMENTASI] rilis stabil AndroidX Hilt yang diriset sebelumnya; belum dipakai di bootstrap. |
@@ -15,7 +15,7 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Compile / target SDK | 37.1 / 37 | [HASIL-EKSPERIMEN] PR CI pertama menemukan Compose 1.13.1 AAR memerlukan compileSdk 37.1. AGP DSL memakai `release(37) { minorApiLevel = 1 }`; targetSdk tetap 37. |
 | minSdk | 26 | Kebutuhan proyek. |
 | ktlint rules | detekt ktlint wrapper 2.0.0-alpha.8 | [DARI-DOKUMENTASI] detekt menyediakan ruleset wrapper `dev.detekt:detekt-rules-ktlint-wrapper`; plugin tidak dipakai langsung karena AGP 9 built-in Kotlin tidak mengekspos KGP KotlinSourceSet API yang diminta ktlint-gradle. |
-| detekt | 2.0.0-alpha.8 (`dev.detekt`) | [DARI-DOKUMENTASI] minimum Gradle 8.14.3; rekomendasi toolchain dokumen detekt adalah Gradle 9.9.4/Kotlin 2.5.0/AGP 9.5.3. Wrapper 9.6.0 dipilih dari Compose Samples dan memenuhi minimum AGP, tetapi bukan tuple rekomendasi penuh detekt; CI harus memverifikasi. |
+| detekt | 2.0.0-alpha.8 (`dev.detekt`) | [DARI-DOKUMENTASI] minimum Gradle 8.14.3; rekomendasi toolchain dokumen detekt adalah Gradle 9.9.4/Kotlin 2.5.0/AGP 9.5.3. C5 CI memverifikasi Gradle 9.9.4 + Kotlin 2.4.10 (diturunkan karena kompatibilitas metadata Hilt 2.61) + AGP 9.5.3. |
 | Actions | checkout 7.0.1; setup-java 6.3.0; setup-gradle 6.5.0; upload-artifact 7.0.2 | [DARI-DOKUMENTASI] tag/release terbaru diperiksa melalui GitHub API pada tanggal tersebut dan dipin dengan SHA di workflow. |
 
 ## Catatan verifikasi

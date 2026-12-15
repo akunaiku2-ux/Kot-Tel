@@ -7,7 +7,7 @@
 agp = "9.5.3"
 kotlin = "2.4.10"
 ksp = "2.3.15"
-gradleWrapper = "9.6.0"
+gradleWrapper = "9.9.4"
 compileSdk = "37.1"
 minSdk = "26"
 targetSdk = "37"

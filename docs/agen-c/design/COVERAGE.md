@@ -1,15 +1,23 @@
-# Cakupan riset desain C3
+# C3 — Coverage riset desain
 
-Status: **belum dimulai; backlog setelah bootstrap dan audit CI**. Tidak ada sumber desain yang diklaim sudah dibaca pada tahap bootstrap. Catat tanggal, URL, lisensi, paths/kode/tangkapan layar yang diperiksa, temuan, serta akses gagal per sumber ketika C3 berjalan.
+Tanggal pemeriksaan: **2026-12-15 UTC**. Cakupan ini mencatat materi yang benar-benar dibuka/diperiksa, bukan audit menyeluruh atas seluruh produk atau setiap commit. Semua proyek pihak ketiga dipakai sebagai referensi informasional saja; tidak ada kode, gambar, font, logo, atau aset yang disalin.
 
-Sumber wajib yang akan diperiksa:
+| Sumber | Status / snapshot | Yang diperiksa | Hasil dan batasan |
+|---|---|---|---|
+| [ArtCraft](https://getartcraft.com/) | Dibuka 2026-12-15 | Halaman utama dan daftar [apps](https://getartcraft.com/apps), copy, kategori produk, ilustrasi screenshot/deskripsi. | Portofolio desktop creative tools Rust. Berguna untuk hierarki katalog dan visualisasi alat profesional; bukan referensi Android/M3, dan tidak memiliki hubungan desain produk dengan TG Cloud. |
+| [storytold organization](https://github.com/storytold) | Daftar repositori via GitHub API 2026-12-15 | Deskripsi/nama repositori; inspeksi detail [craft-launcher](https://github.com/storytold/craft-launcher), commit `4d971971cc66cfe671353dbd6e763b97dd56f79f`. | Repositori UI relevan adalah launcher desktop Rust; belum ditemukan aplikasi Android Jetpack Compose dalam daftar yang diperiksa. README secara eksplisit menyebut grid/list adalah mockup dan build berjalan belum sama. Lisensi repo Apache-2.0; merek/aset perlu lisensi terpisah. |
+| [android/compose-samples](https://github.com/android/compose-samples) | Snapshot `924e1b5587f54f1a8b48c39aee0f30c2f503f97d` (2026-12-04), Apache-2.0 | README, screenshots dan contoh theme/layout untuk JetLagged, JetNews, Jetcaster, Jetchat, Jetsnack, Reply. | Nama sampel diverifikasi pada tree saat snapshot: **Owl tidak ada** pada repo ini; JetLagged ada. Reply/Jetcaster menunjukkan adaptive list-detail/player/foldable; Jetchat menunjukkan state, input/focus, tests, dynamic color; JetNews list-detail; Jetsnack custom system sebagai studi, bukan desain yang harus ditiru. |
+| [devrath/Material-3-Design-Kit](https://github.com/devrath/Material-3-Design-Kit) | Snapshot `4d26a5a84cb594b6f3150e2220e3d0a60c904251`, commit terakhir 2023-10-19, Apache-2.0 | README, sample Theme/Color/Type dan daftar asset GIF/PNG untuk komponen. | Referensi lama M3 (pra-Expressive); berguna sebagai indeks komponen/roles saja, bukan baseline API atau visual terbaru. Tidak mengadopsi aset. |
+| [cromaguy/Rhythm](https://github.com/cromaguy/Rhythm) | Snapshot `a5d230d5fe7dfb4b056a8158357bed826f0a84ea` (2026-12-09), GPL-3.0 | README, screenshot player phone/tablet, `ExpressivePlayerScreen.kt`, theme colors/shapes. | Contoh media UI yang kuat: artwork sebagai fokus, playback state/progress jelas, lyrics, adaptive tablet/foldable dan wallpaper-aware theme. GPL-3.0; tidak menyalin source, screenshot, foto/cover album atau aset. |
+| [RookieEnough/Orion-Store](https://github.com/RookieEnough/Orion-Store) | Snapshot `0960edc3e267c3da1d75381e6c2a1252631d7dc1` (2026-12-09), GPL-3.0 | README, native Compose `Theme.kt`, overview visual/brand assets. | Contoh sistem tema configurable (dynamic dan custom palette, typography scaling, motion preference, system bars), bukan sumber token untuk TG Cloud. GPL-3.0; tidak menyalin code, tema, SVG, ikon atau screenshot. |
+| [Material 3 Expressive — official overview](https://m3.material.io/blog/building-with-m3-expressive) | Dibuka 2026-12-15; artikel 2025-05-13 | Overview komponen, motion, typography, shape. | M3E adalah evolusi M3, bukan sistem versi baru. Hierarki/kemudahan menemukan aksi lebih penting daripada ornamen; gunakan springs, emphasized type, shape/morph sebagai aksen terarah. |
+| [Compose Material 3 1.5.0 stable](https://m3.material.io/blog/compose-material-3-is-stable), [release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3) | Dibuka 2026-12-15; pengumuman stabil 2026-11-18 | Status API 1.5.0 dan changelog resmi. | M3 Expressive theming/components/motion stabil di Compose Material 3 1.5.0; tetap cocokkan API terhadap BOM aktual sebelum coding, dan jangan menambah dependency hanya karena sebuah API tersedia. |
+| [Jetpack Compose Nov ’26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release) | Dibuka 2026-12-15 | Compose 1.13, Material 3 1.5.0, polygon/morph shapes, progressive blur, API notes. | Mengonfirmasi compileSdk 37.1 minimum untuk Compose 2026.11.01; fitur visual baru tidak otomatis menjadi kebutuhan produk. Repo sudah menguji toolchain 2026.12.00 melalui CI C5. |
+| [Material 3 adaptive layout overview](https://m3.material.io/foundations/layout/layout-overview/overview) | Dibuka 2026-12-15 | Breakpoints, canonical layout, scaffold, RTL, istilah pane/rail/fold. | Gunakan ruang tersedia dan kebutuhan tugas untuk beralih dari single-pane ke list-detail; jangan hanya meregangkan layar ponsel. Pertimbangkan RTL dan multi-window. |
 
-- `https://getartcraft.com/` — halaman utama dan halaman produk terkait.
-- `https://github.com/storytold` — organisasi dan repositori UI relevan.
-- `https://github.com/android/compose-samples` — Jetsnack, Reply, Jetchat, Owl, JetNews, Jetcaster (nama aktual diverifikasi saat riset).
-- `https://github.com/devrath/Material-3-Design-Kit`.
-- `https://github.com/cromaguy/Rhythm`.
-- `https://github.com/RookieEnough/Orion-Store`.
-- Dokumentasi/release notes resmi Material 3 Expressive dan sumber `androidx.compose.material3`.
+## Kesimpulan cakupan
 
-Repositori Compose Samples dan NowInAndroid yang sudah dibaca sebelumnya hanya sebagai referensi build, belum sebagai cakupan penuh C3. Catatan identitas/lisensi awal berada di `docs/agen-c/LICENSE-NOTES.md`.
+- Semua sumber wajib yang terdaftar sebelum riset telah diperiksa. Tidak ditemukan `Owl` pada snapshot upstream Compose Samples yang digunakan; tidak ada klaim bahwa sampel tersebut ditinjau.
+- Catatan interpretasi produk dan penerapan untuk TG Cloud ada di [`DESIGN_LANGUAGE.md`](DESIGN_LANGUAGE.md).
+- Catatan lisensi dan keputusan non-copy ada di [`../LICENSE-NOTES.md`](../LICENSE-NOTES.md).
+- Riset ini **tidak** mengubah UI, dependency, atau versi toolchain. Implementasi design system berada pada C2/G2 terpisah, menggunakan source resmi dan kontrak Agen A/B ketika tersedia.
