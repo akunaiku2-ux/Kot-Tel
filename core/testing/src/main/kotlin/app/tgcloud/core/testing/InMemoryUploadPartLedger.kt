@@ -47,7 +47,7 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
                     (
                         existing.state == UploadPartState.SENDING ||
                             existing.state == UploadPartState.OUTCOME_UNKNOWN
-                    ) -> {
+                        ) -> {
                     UploadPartClaimResult.NeedsReconciliation(
                         UploadPartClaim(
                             identity = existing.identity,
