@@ -1,6 +1,6 @@
 # Bahasa desain TG Cloud — dasar riset C3
 
-Status: **arah desain sementara untuk C2/G2; belum diterapkan ke UI.** Dicatat dari riset informasional 2026-12-15. Nama/identitas merek, palet final, ikon produk dan kebutuhan empty/error state tetap perlu cocok dengan kontrak A/B serta arahan produk. Referensi dan snapshot ada di [`COVERAGE.md`](COVERAGE.md); jangan menyalin kode/aset proyek referensi.
+Status: **arah desain sementara untuk C2/G2; fondasi theme dan komponen dasar sedang diterapkan.** Dicatat dari riset informasional 2026-12-15. Nama/identitas merek, palet final, ikon produk dan kebutuhan empty/error state tetap perlu cocok dengan kontrak A/B serta arahan produk. Referensi dan snapshot ada di [`COVERAGE.md`](COVERAGE.md); jangan menyalin kode/aset proyek referensi.
 
 ## Prinsip produk
 

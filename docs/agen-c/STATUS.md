@@ -4,7 +4,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Fase: bootstrap C-F1 dan optimasi C5 selesai; C3 riset desain selesai. C2/G2 Design System adalah pekerjaan berikutnya.
+- Fase: bootstrap C-F1, C5 optimasi CI, C3 riset desain selesai; C2/G2 Design System sedang diimplementasikan.
 - Branch aktif sesi: `arena/e69cb84d-kot-tel`.
 - Bootstrap PR #1 merged squash ke `main` pada 2026-12-15: `63f70d0da027c762eb62c249cb63d3747ff929a4`; tag `bootstrap-ready` mengarah ke commit itu.
 - C5 PR #4 merged squash ke `main`: `eb0797e3e4bc1d632bf3afb850a9788362be87d3`.
@@ -17,6 +17,7 @@ Terakhir diperbarui: 2026-12-15 UTC.
 - [HASIL-EKSPERIMEN] C5 runs `49480796657` (3m00s) dan `49481389364` (2m57s) lulus; release artifact job dilewati pada PR. Pembanding waktu hanya sampel kecil, bukan benchmark statistik.
 - [HASIL-EKSPERIMEN] C5 menguji wrapper Gradle 9.9.4 + checksum, `--parallel` CI worker maksimum dua, workflow docs path-ignore. Isolasi docs-only belum diuji.
 - [HASIL-EKSPERIMEN] C3 memeriksa seluruh sumber wajib; lihat `design/COVERAGE.md`, `design/DESIGN_LANGUAGE.md`, `LICENSE-NOTES.md`. Hasil bersifat informasional, tanpa adopsi aset/kode/dependency.
+- C2 awal: `TgCloudTheme` memakai MaterialExpressiveTheme, dynamic/fallback color; semantic spacing/shapes, section/empty/status/progress components dan previews light/dark. Unit test memastikan label aksesibel progress clamp/rounding/indeterminate; CI kini menjalankan task `:core:designsystem:testDebugUnitTest`.
 - Local static checks bootstrap: TOML/version refs, PyYAML workflow/forms, `bash -n scripts/*.sh`, `scripts/verify-deps.sh` (31 modul), diff whitespace lulus.
 - Sandbox tidak memiliki Java/JDK/Android SDK/adb; bukti assemble/test datang dari CI, bukan local Gradle.
 - Tidak ada implementasi business logic A/B yang terdeteksi; 12 layar masih placeholder. Kontrak mereka perlu dibaca sebelum integrasi C4.
