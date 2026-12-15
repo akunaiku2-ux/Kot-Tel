@@ -1,5 +1,6 @@
 package app.tgcloud.feature.accounts
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -24,11 +25,12 @@ internal class AccountsScreenUiTest {
     @Test
     fun localDemoExplainsBoundaryAndRequiresInputBeforeContinuing() {
         var submitCount = 0
+        val state = mutableStateOf(AccountsUiState(isLoading = false))
         composeRule.setContent {
             TgCloudTheme {
                 AccountsScreen(
-                    state = AccountsUiState(isLoading = false),
-                    onPhoneChange = {},
+                    state = state.value,
+                    onPhoneChange = { value -> state.value = state.value.copy(phoneNumber = value) },
                     onCodeChange = {},
                     onPasswordChange = {},
                     onSubmit = { submitCount += 1 },
