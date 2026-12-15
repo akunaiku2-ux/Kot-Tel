@@ -1,0 +1,26 @@
+# Izin & persyaratan sistem wilayah B
+
+Deklarasi ada di `core/transfer/src/main/AndroidManifest.xml`, `core/stream/src/main/AndroidManifest.xml`, dan `core/torrent/src/main/AndroidManifest.xml` (manifest modul digabung otomatis ke `:app`). Backup memakai SAF + WorkManager dan tidak meminta izin media tambahan. Prinsip: seminimal mungkin, aplikasi sideload tidak membutuhkan izin Play-only kecuali fungsional.
+
+| Izin | Modul | Alasan | Konsekuensi bila ditolak |
+|---|---|---|---|
+| `INTERNET` | semua | Telegram & HTTP | transfer/stream gagal total |
+| `ACCESS_NETWORK_STATE` | transfer, stream, fetch, backup | batas Wi-Fi / hemat data | kebijakan Wi-Fi tidak bisa ditegakkan; fallback aman = izinkan |
+| `POST_NOTIFICATIONS` (SDK 33+) | transfer, torrent | progres FGS | FGS tetap jalan, notifikasi tidak terlihat; C harus menjelaskan |
+| `FOREGROUND_SERVICE` | transfer, torrent | FGS Android 14+ | tidak bisa menjalankan layanan latar |
+| `FOREGROUND_SERVICE_DATA_SYNC` | transfer, torrent | tipe `dataSync` | `SecurityException` saat `startForeground` di SDK 34+ |
+| `WAKE_LOCK` | transfer | deklarasi untuk kerja latar transfer; penggunaan aktual menunggu adapter/worker terverifikasi | sistem boleh menunda kerja; checkpoint menjaga progres |
+| `RECEIVE_BOOT_COMPLETED` | transfer | pemulihan setelah reboot | progres tetap tersimpan, lanjut saat aplikasi dibuka; receiver HANYA menjadwalkan WorkManager (Android 15 melarang FGS dataSync dari BOOT_COMPLETED) |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | transfer | deep link ke pengaturan | Doze dapat menunda transfer panjang; WorkManager jadi pelanjut |
+| `MANAGE_EXTERNAL_STORAGE` (SDK 30+) | transfer | restore ke path bebas / semua berkas | fallback: SAF `ACTION_OPEN_DOCUMENT_TREE` atau MediaStore |
+| `READ/WRITE_EXTERNAL_STORAGE` (`maxSdkVersion=28`/`32`) | transfer | SDK lama | tidak berlaku di SDK baru |
+
+## API untuk C
+
+`SystemRequirements.snapshot()` mengembalikan status boolean + `missingKeys` berisi kunci string resource (`tgcloud_perm_*`) untuk ditampilkan UI. `allFilesAccessIntent()` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `Uri.fromParts("package", …)`; `batteryOptimizationIntent()` memakai `Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`. [TERVERIFIKASI-KODE] pola ini di `Mahmud0808/TeleDrive` `core/permissions/AllFilesAccess.kt:9-20` dan `BatteryOptimization.kt:9-19`.
+
+## Verifikasi platform
+
+- [DARI-DOKUMENTASI] Android 14: wajib `android:foregroundServiceType` + izin bertipe (`developer.android.com/develop/background-work/services/fgs/service-types`).
+- [DARI-DOKUMENTASI] Android 15: `dataSync` maksimal 6 jam/24 jam, `Service.onTimeout(int,int)`, larangan FGS dari BOOT_COMPLETED (`.../fgs/timeout`, `.../behavior-changes-15`).
+- [DARI-DOKUMENTASI] Android 16: job yang dimulai dari FGS tunduk kuota (`.../fgs/changes`).

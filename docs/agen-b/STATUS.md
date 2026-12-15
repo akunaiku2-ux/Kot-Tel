@@ -1,0 +1,33 @@
+# Status Agen B — Mesin Transfer & Media
+
+Terakhir diperbarui: 2026-12-15 UTC. ID: `b`. Branch: `arena/2a27d055-kot-tel` (branch sesi Arena; nama branch tetap).
+
+## Posisi
+
+- B-G1 (REA/desain) selesai. Kerangka implementasi B untuk enam modul dan algoritma MVP tersedia; B-G2..G5 belum tercapai.
+- Branch sesi berbasis `origin/main` `4a9b432`. Issue koordinasi #7 (kontrak A) dan #8 (cakupan CI C) telah diperbarui dengan permintaan yang jelas.
+- Lima repositori referensi dan commit/licence dicatat di `rea/COVERAGE.md`; seluruh implementasi B ditulis ulang dan tidak menyalin kode referensi.
+- Kontrak Agen A v0 belum tersedia saat implementasi ini dibuat. B memakai port lokal; transfer gateway dan sumber byte/range masih adapter placeholder.
+- Tooling sementara: JDK 21 + Kotlin 2.4.10 + ktlint 2.0.0 di `/tmp`; bukan bagian repo.
+
+## Bukti yang dijalankan
+
+- Harness JVM murni (`tests/integration/agen-b/AlgorithmChecks.kt`) dikompilasi dan dijalankan; output: `AGENT-B-ALGORITHM-CHECKS-PASS: transfer, range, cache, backup, fetch, torrent; exhaustive small part ranges`.
+- ktlint 2.0.0 memeriksa keenam tree `src/**/*.kt`; exit 0. Repo `.editorconfig` masih memuat nilai `ktlint_code_style=official` yang diperingatkan ktlint; lint tetap memakai default resmi.
+- `:core:transfer` menyediakan Hilt `@HiltWorker` + scheduler WorkManager dengan constraint jaringan dan exponential retry. Aplikasi belum memasang `HiltWorkerFactory` lewat `Configuration.Provider`; ini diminta ke C melalui issue #8 karena `:app` berada di wilayah C.
+- Ini **bukan** bukti compile/test Android. Gradle/Android SDK tidak tersedia di sandbox dan CI belum mengompilasi keenam modul B.
+
+## Status integrasi/kejujuran
+
+- Transfer persisten, kebijakan network/cooldown/retry, HTTP fetcher, loopback/Media3 bridge, cache, SAF scanner/backup scheduling, dan torrent policy tersedia sebagai implementasi awal.
+- Transfer gateway gagal eksplisit sampai kontrak A v0 tersedia. `PartRangeSource` juga placeholder, sehingga stream belum dapat membaca file sungguhan.
+- Backup belum memiliki sinkronisasi remote/versioning yang tuntas; fingerprint dicatat oleh scan worker setelah enqueue, bukan setelah transfer sukses. Pemulihan/retensi remote belum dapat diklaim end-to-end.
+- Torrent dengan sengaja mengembalikan `UNSUPPORTED_ENGINE`; tidak ada native jlibtorrent di APK.
+- Belum ada Android unit/instrumentation/device test, build APK, tes kredensial nyata, atau pengukuran performa perangkat. Skenario usulan ada di `tests/integration/agen-b/SCENARIOS.md`.
+
+## Langkah berikutnya
+
+1. Minta CI C menjalankan `assembleDebug` dan `testDebugUnitTest` untuk enam modul B; perbaiki temuan compiler di PR B yang sama.
+2. Setelah kontrak A v0 masuk, implementasikan adapter transfer/range dan hapus binding placeholder.
+3. Tuntaskan backup remote commit/versioning dan retry-safe fingerprint sebelum mengklaim restore/backup lengkap.
+4. Jalankan skenario perangkat arm64 pada `SCENARIOS.md`; gerbang B-G2..G5 tetap tertahan sampai bukti ada.

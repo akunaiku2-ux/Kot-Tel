@@ -1,0 +1,29 @@
+# Backlog Agen B
+
+Diperbarui: 2026-12-15 UTC. Urutan prioritas; status: `selesai`, `jalan`, `terblokir`, `todo`.
+
+| # | Tugas | Status | Bukti / catatan |
+|---:|---|---|---|
+| 1 | B-F0 orientasi, clone lima referensi, STATUS/BACKLOG | selesai | `.refs/` (di-ignore), `rea/COVERAGE.md` |
+| 2 | B-F1 REA bagian B + COVERAGE + SYNTHESIS-B + FOR-C | selesai (B-G1) | `rea/`; lisensi copyleft/tidak jelas → clean-room |
+| 3 | Riset pustaka & platform (Media3, Ktor, Room, WorkManager, FGS, OkHttp, jlibtorrent) | selesai | `DECISION_LOG.md`; versi diteliti 2026-12-15 |
+| 4 | Draf kontrak B untuk C + permintaan kontrak A | selesai | `CONTRACTS.md`; issue #7/#8 |
+| 5 | Dokumen B10 + skenario integrasi | selesai | `docs/agen-b/`, `tests/integration/agen-b/SCENARIOS.md` |
+| 6 | Toolchain Kotlin JVM lokal + harness algoritma | selesai | output `AGENT-B-ALGORITHM-CHECKS-PASS`; bukan Android build |
+| 7 | Algoritma murni: state/scheduler/part/range/LRU/glob/diff/retensi/fetch/torrent | selesai | enam modul; harness lulus; JUnit source belum dijalankan via Gradle |
+| 8 | `:core:transfer` MVP + WorkManager/Hilt wiring | jalan | implementasi + ktlint; Android compile belum diverifikasi; gateway placeholder |
+| 9 | `:core:stream` loopback + Media3 DataSource | jalan | implementasi + range tests; sumber A belum terhubung |
+| 10 | `:core:cache` LRU + thumbnails | jalan | implementasi + algoritma; Room/Android compile belum diverifikasi |
+| 11 | `:core:fetch` HTTP(S) | jalan | OkHttp streaming + size/name guards; MockWebServer tests belum dijalankan |
+| 12 | `:core:backup` SAF scan + scheduling/restore | jalan | pemindaian lokal; remote versioning dan konfirmasi transfer belum tuntas |
+| 13 | `:core:torrent` pipeline + service tanpa native `.so` | jalan terbatas | mendeklarasikan `UNSUPPORTED_ENGINE`; tidak melakukan BitTorrent |
+| 14 | Adapter kontrak A v0 dan byte/range stream | terblokir | menunggu kontrak A dan API range |
+| 15 | Dukungan UI C/API untuk transfer/player/backup/cache | sebagian | kontrak API tersedia; UI tidak diintegrasikan |
+| 16 | Crash/reboot/network/low-memory/device tests | terblokir | butuh CI/perangkat arm64; tidak dieksekusi |
+| 17 | Ukuran APK/RAM/CPU/baterai/LeakCanary | terblokir | butuh release build + perangkat |
+| 18 | Tag `contract-b-v0`, `gate-g1-b` … `gate-g5-b` | todo | setelah dokumen/kode merge; gerbang hanya dengan bukti |
+| 19 | Layani issue A/C, pantau CI PR, perbaiki regresi | berulang | issue #7/#8 telah diajukan |
+
+## Definisi selesai wilayah B (U15) — belum tercapai
+
+Belum berbukti: Android compile/CI enam modul, integrasi kontrak A, fake gateway end-to-end, backup remote consistency, torrent engine native, uji instrumentasi player seek/resume dan ketahanan perangkat. Jangan menandai B-G2..G5 selesai tanpa bukti.

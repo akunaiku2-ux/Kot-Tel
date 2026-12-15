@@ -1,0 +1,54 @@
+# Log keputusan Agen B
+
+Semua keputusan dapat dibalik; tiap entri memuat konteks, opsi, data, keputusan, cara membalikkan. Tanggal 2026-12-15 UTC kecuali disebut lain.
+
+## 1. Branch kerja: patuhi branch sesi Arena
+- **Konteks:** U5 meminta branch `agen-b/<topik>` + PR kecil per topik; platform menetapkan satu branch tetap `arena/2a27d055-kot-tel` dan melarang pindah/membuat branch.
+- **Opsi:** (a) buat branch topik lokal dan push; (b) tetap di branch sesi, satu PR per siklus dengan commit `[B]` terpisah per kemampuan, merge squash lalu sinkron `origin/main`.
+- **Data:** kebijakan platform mengikat; Agen C sudah memakai pola (b) (`docs/agen-c/DECISION_LOG.md` entri "Branch dan workflow") dan berhasil merge PR #1/#4/#5.
+- **Keputusan:** (b). Tidak ada push langsung ke `main`; PR dari branch sesi; `--delete-branch` tidak dipakai.
+- **Membalikkan:** bila platform mengizinkan multi-branch, pecah topik berikutnya ke `agen-b/...`.
+
+## 2. Server loopback: Ktor Server CIO 3.6.2
+- **Konteks:** B4.2 meminta Ktor CIO (default) atau NanoHTTPD, bandingkan ukuran APK dan stabilitas.
+- **Opsi:** Ktor CIO 3.6.2; NanoHTTPD 2.3.1 (rilis terakhir lama, satu kelas, ~50 KB); `java.net.ServerSocket` buatan sendiri (0 dependensi).
+- **Data:** [DARI-DOKUMENTASI] Ktor 3.6.2 dirilis 2026-11-25 (ktor.io/docs/releases.html), aktif dirawat, engine CIO berbasis coroutine cocok dengan pembatalan saat klien putus. [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive` `desktop/.../MediaStreamServer.kt:22-158` memakai `com.sun.net.httpserver` yang TIDAK tersedia di Android; `daveragos/telegrive` `lib/features/player/data/stream_server.dart:41-115` memakai `dart:io HttpServer`, juga tidak tersedia. Keduanya memvalidasi pola: bind 127.0.0.1, port acak, token acak di URL, dukungan Range, satu sumber bersama untuk banyak koneksi.
+- **Keputusan:** Ktor CIO dengan dependensi hanya `:core:stream`; byte-range parser dan pemetaan part ditulis sendiri (murni, teruji). NanoHTTPD ditolak karena tidak dirawat aktif; ServerSocket mentah ditolak karena harus menulis parser HTTP/keep-alive/backpressure sendiri (risiko lebih besar dari ukuran Ktor).
+- **Ukuran APK:** belum terukur (tidak ada build release di sandbox). Catat di `PERFORMANCE-B.md` setelah CI release menghasilkan APK; jangan mengarang angka.
+- **Membalikkan:** bila kontribusi Ktor > anggaran APK, ganti implementasi `LoopbackServer` di belakang antarmuka yang sama dengan NanoHTTPD/ServerSocket tanpa menyentuh API publik.
+
+## 3. Room 2.8.5, bukan Room3 3.0.3
+- **Data:** [DARI-DOKUMENTASI] developer.android.com/jetpack/androidx/releases/room: stabil 2.8.5 (2026-09-09); developer.android.com/jetpack/androidx/versions: `room3` 3.0.3 stabil tetapi artefak dan paket BERBEDA (`androidx.room3`). [DARI-DOKUMENTASI] WorkManager 2.12.0 (2026-09-23) masih berbasis `androidx.room`.
+- **Keputusan:** `androidx.room:room-*:2.8.5` + KSP `room-compiler`. Tiga DB terpisah milik B: `transfer.db`, `backup.db`, `cache.db`; tidak menyentuh `core.db` milik A.
+- **Membalikkan:** migrasi ke room3 hanya setelah seluruh dependensi (WorkManager/Hilt) kompatibel dan CI membuktikannya.
+
+## 4. Versi pustaka B (diverifikasi 2026-12-15)
+| Pustaka | Versi | Sumber |
+|---|---|---|
+| kotlinx-coroutines | 1.11.0 | [DARI-DOKUMENTASI] GitHub `Kotlin/kotlinx.coroutines` release 1.11.0 (2026-05-08) |
+| Media3 (exoplayer + datasource) | 1.11.1 | [DARI-DOKUMENTASI] developer.android.com/jetpack/androidx/releases/media3 (2026-11-25); [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive/gradle/libs.versions.toml:29,110-115` memakai 1.11.1 |
+| WorkManager | 2.12.0 | [DARI-DOKUMENTASI] developer.android.com/jetpack/androidx/releases/work (2026-09-23) |
+| AndroidX Hilt (hilt-work) | 1.4.0 | [DARI-DOKUMENTASI] developer.android.com/jetpack/androidx/releases/hilt (2026-07-01) |
+| Ktor Server CIO | 3.6.2 | [DARI-DOKUMENTASI] ktor.io/docs/releases.html (2026-11-25) |
+| OkHttp (+MockWebServer) | 5.5.1 | [DARI-DOKUMENTASI] central.sonatype.com, 2026-10-22; lisensi Apache-2.0 |
+| JUnit | 4.13.2 | [DARI-DOKUMENTASI] rilis stabil junit-team/junit4 |
+| Coil | 3.7.0 (2026-12-08) | [DARI-DOKUMENTASI] TIDAK dipakai: thumbnail memakai `android.media.ThumbnailUtils` platform untuk menghindari dependensi UI |
+
+## 5. FGS `dataSync` + WorkManager sebagai pelanjut
+- **Data:** [DARI-DOKUMENTASI] developer.android.com/develop/background-work/services/fgs/timeout: Android 15+ membatasi `dataSync` **6 jam per 24 jam**, memanggil `Service.onTimeout(int,int)`, dan melempar `ForegroundServiceStartNotAllowedException` bila kuota habis. BOOT_COMPLETED tidak boleh memulai FGS `dataSync`. Android 16 memberi kuota pada job yang dimulai dari FGS. [DARI-DOKUMENTASI] Android 14 mewajibkan `android:foregroundServiceType` + `FOREGROUND_SERVICE_DATA_SYNC`.
+- **Keputusan:** `TransferService` (dataSync) hanya untuk kerja yang dimulai pengguna, checkpoint ke Room tiap ≤5 detik, `onTimeout` → `stopSelf()` + jadwalkan `TransferResumeWorker` (WorkManager) sebagai pelanjut. `TorrentService` memakai tipe `dataSync` dengan batas yang sama. Tidak ada FGS dari BOOT_COMPLETED; pemulihan reboot lewat WorkManager.
+- **Membalikkan:** pindah ke user-initiated data transfer job bila API tersedia luas dan diuji.
+
+## 6. Torrent: pipeline tanpa binding native untuk sementara
+- **Data:** [DARI-DOKUMENTASI] `frostwire/frostwire-jlibtorrent` rilis 2.0.15.0 aktif, mendukung arm64-v8a dan 16 KB page size, lisensi libtorrent BSD + binding (periksa tiap artefak). `libtorrent4j` tidak menunjukkan rilis arm64/16 KB setara dalam penelusuran ini. [HIPOTESIS] Artefak `com.frostwire:jlibtorrent-android-arm64:2.0.15.0` perlu diverifikasi ketersediaannya di Maven dan ukuran `.so` sebelum dimasukkan APK.
+- **Keputusan:** rilis modul `:core:torrent` dengan antarmuka `TorrentEngine` + pipeline "file selesai → transfer engine → hapus sementara", kebijakan batas ruang/kecepatan/Wi-Fi, dan `TorrentService`; **belum** menyertakan `.so` native. Status jujur: torrent belum bisa mengunduh dari jaringan BitTorrent sampai binding diverifikasi di perangkat arm64. Tidak memalsukan dukungan.
+- **Membalikkan:** tambahkan dependensi `jlibtorrent` + `jlibtorrent-android-arm64` di blok katalog B, implementasikan `JlibtorrentEngine`, uji ABI dengan `scripts/verify-apk.sh`, ukur `.so`.
+
+## 7. Kontrak A belum ada: port + fake lokal
+- **Data:** `docs/agen-a/CONTRACTS.md`, tag `contract-v0`, dan kelas di `:core:model` belum ada pada `origin/main` (`4a9b432`); hanya `ModuleMarker.kt`.
+- **Keputusan:** definisikan *ports* di tiap modul B (`TransferGateway`, `PartRangeSource`, `DrivePort`, `TimeSource` lokal) dan fake di `internal/fake`, sesuai U3. Kirim `contract-request` ke A untuk `downloadRange`, `PartSource`, `rangeToParts`, ledger idempotensi, status cooling, pembersihan cache TDLib.
+- **Membalikkan:** setelah v0 A masuk main, tulis adaptor tipis, hapus fake, jalankan ulang tes.
+
+## 8. Izin sistem
+- **Data:** [TERVERIFIKASI-KODE] `Mahmud0808/TeleDrive/android/src/main/AndroidManifest.xml:5-22` memakai `POST_NOTIFICATIONS`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `MANAGE_EXTERNAL_STORAGE`. [TERVERIFIKASI-KODE] `.../permissions/AllFilesAccess.kt:9-20` memakai `Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` + `package:` URI; `BatteryOptimization.kt:9-19` memakai `ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` dengan fallback ke layar pengaturan.
+- **Keputusan:** deklarasikan hanya izin yang dipakai modul B; `READ/WRITE_EXTERNAL_STORAGE` dibatasi `maxSdkVersion=28`/`32`, `MANAGE_EXTERNAL_STORAGE` opsional untuk restore ke path bebas. `SystemRequirements` mengekspos status + Intent + kunci string konsekuensi untuk C. Rincian: `PERMISSIONS.md`.
