@@ -26,7 +26,7 @@ public class RangeAlgorithmsTest {
 
     @Test public fun mapsAcrossEmptyAndNonEmptyPartsWithoutGaps() {
         val result = PartRangeMapper.map(listOf(4L, 0L, 5L, 3L), 2L, 10L) as MappingResult.Mapped
-        assertEquals(listOf(2, 2, 3), result.slices.map { it.partIndex })
+        assertEquals(listOf(0, 2, 3), result.slices.map { it.partIndex })
         assertEquals(9L, result.slices.sumOf { it.length })
         assertEquals(2L, result.slices.first().partOffset)
         assertEquals(0L, result.slices.last().partOffset)

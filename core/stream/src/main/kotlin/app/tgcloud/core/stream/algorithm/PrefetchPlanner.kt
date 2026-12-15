@@ -5,7 +5,7 @@ public data class PrefetchWindow(
     val length: Long,
 )
 
-/** Bounded prefetch: at most 2 seconds ahead, 256 KiB–4 MiB per request. */
+/** Bounded prefetch: at most 2 seconds ahead, 256 KiB–4 MiB per request; larger seeks restart small. */
 public object PrefetchPlanner {
     public fun next(
         position: Long,
@@ -16,7 +16,7 @@ public object PrefetchPlanner {
         if (position < 0L || fileSize <= position) return null
         val boundedRate = bytesPerSecond.coerceAtLeast(0L)
         val lookahead = if (boundedRate > MAX_BYTES / LOOKAHEAD_SECONDS) MAX_BYTES else boundedRate * LOOKAHEAD_SECONDS
-        val base = if (seekDistance > MAX_BYTES) MIN_BYTES else lookahead.coerceIn(MIN_BYTES, MAX_BYTES)
+        val base = if (seekDistance > MIN_BYTES) MIN_BYTES else lookahead.coerceIn(MIN_BYTES, MAX_BYTES)
         val remaining = fileSize - position
         return PrefetchWindow(position, minOf(base, remaining))
     }
