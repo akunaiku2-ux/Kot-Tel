@@ -20,7 +20,7 @@ subprojects {
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
     }
     tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-        ignoreFailures.set(true)
+        ignoreFailures.set(providers.gradleProperty("ciDetektReport").orNull == "true")
         reports.checkstyle.required.set(true)
         reports.checkstyle.outputLocation.set(layout.buildDirectory.file("reports/detekt/checkstyle.xml"))
     }
