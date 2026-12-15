@@ -49,16 +49,12 @@ public interface AccountCooldownStore {
 }
 
 /**
- * Durable idempotency ledger keyed by file/part. A send is never retried merely because its local
- * call failed: uncertain outcomes must be reconciled against Telegram before a part becomes retryable.
+ * Transactional per-part claim and remote-send reconciliation boundary. The ledger is keyed by file/part.
+ * A send is never retried merely because its local call failed: uncertain outcomes must be reconciled with Telegram
+ * before a part becomes retryable.
  */
-/** Transactional per-part claim and remote-send reconciliation boundary. */
 public interface UploadPartLedger {
-    public suspend fun claim(
-        identity: PartIdentity,
-        now: Instant,
-        leaseExpiresAt: Instant,
-    ): UploadPartClaimResult
+    public suspend fun claim(identity: PartIdentity, now: Instant, leaseExpiresAt: Instant): UploadPartClaimResult
 
     public suspend fun markSending(claim: UploadPartClaim, now: Instant): LedgerMutationResult
 
@@ -74,10 +70,7 @@ public interface UploadPartLedger {
     public suspend fun releaseBeforeSend(claim: UploadPartClaim, now: Instant): LedgerMutationResult
 
     /** Call only after the send operation is terminal and remote lookup authoritatively found no part. */
-    public suspend fun resolveAbsentAfterReconciliation(
-        claim: UploadPartClaim,
-        now: Instant,
-    ): LedgerMutationResult
+    public suspend fun resolveAbsentAfterReconciliation(claim: UploadPartClaim, now: Instant): LedgerMutationResult
 
     public suspend fun get(key: PartKey): UploadPartRecord?
 
