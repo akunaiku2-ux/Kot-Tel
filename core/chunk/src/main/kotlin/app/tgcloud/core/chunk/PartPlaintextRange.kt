@@ -27,10 +27,11 @@ public fun ChunkManifest.mapPlaintextRange(range: ByteRange): List<PartPlaintext
         val partStart = part.plaintextOffsetBytes
         val partEnd = partStart + part.identity.plaintextSizeBytes
         if (partStart >= range.endExclusiveBytes) break
-        if (partEnd <= range.offsetBytes) continue
-        val start = maxOf(range.offsetBytes, partStart)
-        val end = minOf(range.endExclusiveBytes, partEnd)
-        result.add(PartPlaintextRange(part.identity.key.partIndex, ByteRange(start - partStart, end - start)))
+        if (partEnd > range.offsetBytes) {
+            val start = maxOf(range.offsetBytes, partStart)
+            val end = minOf(range.endExclusiveBytes, partEnd)
+            result.add(PartPlaintextRange(part.identity.key.partIndex, ByteRange(start - partStart, end - start)))
+        }
     }
     return result
 }

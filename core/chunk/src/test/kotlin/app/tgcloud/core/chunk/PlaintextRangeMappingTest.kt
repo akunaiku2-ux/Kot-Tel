@@ -13,7 +13,7 @@ import org.junit.Test
 /** Tests plaintext mapping only; these do not test encryption or Telegram range reads. */
 public class PlaintextRangeMappingTest {
     @Test
-    public fun mapsAcrossPartBoundariesAndSupportsEmptyEof(): Unit {
+    public fun mapsAcrossPartBoundariesAndSupportsEmptyEof() {
         val manifest = manifest(listOf(3L, 4L, 2L))
         assertEquals(
             listOf(
@@ -33,7 +33,7 @@ public class PlaintextRangeMappingTest {
     }
 
     @Test
-    public fun exhaustiveSmallRangesReconstructRequestedOffsets(): Unit {
+    public fun exhaustiveSmallRangesReconstructRequestedOffsets() {
         val sizes = listOf(3L, 4L, 2L)
         val manifest = manifest(sizes)
         for (start in 0L..9L) {
@@ -49,7 +49,7 @@ public class PlaintextRangeMappingTest {
     }
 
     @Test
-    public fun handlesLongBoundaryAndEmptyFiles(): Unit {
+    public fun handlesLongBoundaryAndEmptyFiles() {
         val large = manifest(listOf(Long.MAX_VALUE - 1, 1L))
         assertEquals(
             listOf(PartPlaintextRange(PartIndex(1), ByteRange(0L, 1L))),
@@ -59,7 +59,7 @@ public class PlaintextRangeMappingTest {
     }
 
     @Test
-    public fun rejectsManifestPartsMutatedAfterConstruction(): Unit {
+    public fun rejectsManifestPartsMutatedAfterConstruction() {
         val layouts = manifest(listOf(1L)).parts.toMutableList()
         val manifest = manifest(listOf(1L)).copy(parts = layouts)
         layouts.clear()
