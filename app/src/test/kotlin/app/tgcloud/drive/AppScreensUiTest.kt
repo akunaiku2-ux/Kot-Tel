@@ -1,0 +1,106 @@
+package app.tgcloud.drive
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import app.tgcloud.core.designsystem.theme.TgCloudTheme
+import app.tgcloud.drive.data.settings.AppSettings
+import app.tgcloud.drive.data.settings.ThemeMode
+import app.tgcloud.drive.features.accounts.AccountsScreen
+import app.tgcloud.drive.features.accounts.AccountsUiState
+import app.tgcloud.drive.features.drive.DriveScreen
+import app.tgcloud.drive.features.drive.DriveUiState
+import app.tgcloud.drive.features.onboarding.OnboardingScreen
+import app.tgcloud.drive.features.onboarding.OnboardingUiState
+import app.tgcloud.drive.features.settings.SettingsScreen
+import app.tgcloud.drive.integration.telegram.TelegramAuthState
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+internal class AppScreensUiTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun onboardingExplainsCredentialBoundaryAndContinuesToDemo() {
+        var continued = false
+        composeRule.setContent {
+            TgCloudTheme {
+                OnboardingScreen(
+                    state = OnboardingUiState(),
+                    onApiIdChange = {},
+                    onApiHashChange = {},
+                    onContinue = { continued = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Prototype security notice").assertIsDisplayed()
+        composeRule.onNodeWithText("API ID").assertIsDisplayed()
+        composeRule.onNodeWithText("Continue to app demo").assertIsDisplayed().performClick()
+        composeRule.runOnIdle { assertTrue(continued) }
+    }
+
+    @Test
+    fun driveEmptyStateProvidesAnAccountsAction() {
+        var openedAccounts = false
+        composeRule.setContent {
+            TgCloudTheme {
+                DriveScreen(
+                    state = DriveUiState(isLoading = false),
+                    onQueryChange = {},
+                    onOpenAccounts = { openedAccounts = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("No files yet").assertIsDisplayed()
+        composeRule.onNodeWithText("Open accounts").assertIsDisplayed().performClick()
+        composeRule.runOnIdle { assertTrue(openedAccounts) }
+    }
+
+    @Test
+    fun accountsScreenClearlyLabelsTheLocalAuthFake() {
+        composeRule.setContent {
+            TgCloudTheme {
+                AccountsScreen(
+                    state = AccountsUiState(isLoading = false, authState = TelegramAuthState.LoggedOut),
+                    onPhoneChange = {},
+                    onCodeChange = {},
+                    onPasswordChange = {},
+                    onSubmit = {},
+                    onReset = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Local demo only").assertIsDisplayed()
+        composeRule.onNodeWithText("Phone number").assertIsDisplayed()
+        composeRule.onNodeWithText("No Telegram request is sent and no account is saved.", substring = true)
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsExposeThemeControlsAndThirdPartyStorageNotice() {
+        composeRule.setContent {
+            TgCloudTheme {
+                SettingsScreen(
+                    settings = AppSettings(themeMode = ThemeMode.SYSTEM, dynamicColor = true),
+                    onThemeModeChange = {},
+                    onDynamicColorChange = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Follow device setting").assertIsDisplayed()
+        composeRule.onNodeWithText("Use dynamic color").assertIsDisplayed()
+        composeRule.onNodeWithText("Third-party storage notice").assertIsDisplayed()
+    }
+}

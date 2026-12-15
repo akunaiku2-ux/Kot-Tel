@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">TG Cloud</string>
+    <string name="app_loading">Loading your workspace</string>
+    <string name="settings_storage_error_title">Settings could not be loaded</string>
+    <string name="settings_storage_error_message">TG Cloud is using temporary default settings. Changes may not persist until local storage is available.</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="onboarding_title">Set up TG Cloud</string>
+    <string name="onboarding_description">A calm workspace for browsing Telegram files and understanding transfer status.</string>
+    <string name="onboarding_security_title">Prototype security notice</string>
+    <string name="onboarding_security_message">API ID and hash drafts stay only in memory and are cleared when you continue. They are not stored or sent. Do not enter production credentials until secure storage and Telegram integration are connected.</string>
+    <string name="onboarding_credentials_title">Telegram app credentials</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_credentials_hint">Create app credentials at my.telegram.org/apps. You can continue without entering them in this prototype.</string>
+    <string name="onboarding_open_telegram">Open my.telegram.org</string>
+    <string name="onboarding_permissions_title">Permissions</string>
+    <string name="onboarding_permissions_description">This shell requests no runtime permissions. Future features will explain each permission before opening Android settings or requesting access.</string>
+    <string name="onboarding_continue">Continue to app demo</string>
+
+    <string name="accounts_title">Telegram accounts</string>
+    <string name="accounts_description">The sign-in fields below exercise the account interface only.</string>
+    <string name="accounts_demo_notice_title">Local demo only</string>
+    <string name="accounts_demo_notice">No Telegram request is sent and no account is saved. Use placeholder values; a real client adapter is not connected.</string>
+    <string name="accounts_loading">Checking local sign-in state</string>
+    <string name="accounts_auth_logged_out_title">No Telegram account connected</string>
+    <string name="accounts_auth_logged_out_message">The local demo will not sign in to Telegram.</string>
+    <string name="accounts_auth_waiting_phone_title">Enter a phone number</string>
+    <string name="accounts_auth_waiting_code_title">Enter a verification code</string>
+    <string name="accounts_auth_waiting_password_title">Two-step verification</string>
+    <string name="accounts_auth_step_message">The local fake advances the screen only. It does not send or verify this value.</string>
+    <string name="accounts_auth_ready_title">Demo steps complete</string>
+    <string name="accounts_ready_message">The local fake reached its ready state. This does not mean a Telegram account is authenticated.</string>
+    <string name="accounts_auth_failed_title">Sign-in is not available</string>
+    <string name="accounts_auth_failed_message">A real Telegram authentication adapter is not connected in this build.</string>
+    <string name="accounts_auth_closed_title">Demo session closed</string>
+    <string name="accounts_auth_closed_message">Start again when you want to review the local sign-in flow.</string>
+    <string name="accounts_ready_disclaimer">This screen is a UI prototype. No account, phone number, code, or password is stored.</string>
+    <string name="accounts_phone_number">Phone number</string>
+    <string name="accounts_verification_code">Verification code</string>
+    <string name="accounts_password">Two-step password</string>
+    <string name="accounts_action_continue">Continue demo</string>
+    <string name="accounts_action_send_code">Continue with code</string>
+    <string name="accounts_action_verify">Continue with password</string>
+    <string name="accounts_reset_demo">Reset demo sign-in</string>
+
+    <string name="drive_title">Drive</string>
+    <string name="drive_search">Search files</string>
+    <string name="drive_loading">Loading files</string>
+    <string name="drive_empty_title">No files yet</string>
+    <string name="drive_empty_description">Connect a Telegram account to browse files. The file catalog is not connected in this build.</string>
+    <string name="drive_open_accounts">Open accounts</string>
+    <string name="drive_no_matches_title">No matching files</string>
+    <string name="drive_no_matches_description">Try another search term or clear the search field.</string>
+    <string name="drive_error_title">Drive is unavailable</string>
+    <string name="drive_error_description">The local file source could not be read. Try again later.</string>
+    <string name="drive_file_preview">Preview for %1$s</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_section">Appearance</string>
+    <string name="settings_theme_system">Follow device setting</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Use dynamic color</string>
+    <string name="settings_dynamic_color_description">Use the device color palette when available.</string>
+    <string name="settings_privacy_title">Third-party storage notice</string>
+    <string name="settings_privacy_message">Telegram is a third-party service whose availability and policies may change. Keep an independent local index export and a separate backup of important files.</string>
+    <string name="settings_about_title">About TG Cloud</string>
+    <string name="settings_about_message">Developer preview 0.1.0. Account, drive, and platform-service adapters are still being integrated. No production data is connected.</string>
+</resources>

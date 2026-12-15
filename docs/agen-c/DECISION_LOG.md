@@ -84,3 +84,11 @@
 - **Validasi:** akan dibuktikan CI run PR sesi ini (sebelum merge `main` hanya berisi placeholder `:core:testing`; setelah PR #9 masuk, task ini berlaku untuk kode A nyata).
 - **Validasi CI:** run `49534761695` (PR #12) gagal karena `:core:testing:testDebugUnitTest` tidak menemukan test pada placeholder `main`; `failOnNoDiscoveredTests=false` ditambahkan untuk `:core:testing` di root `build.gradle.kts` sehingga tes yang ditemukan tetap berjalan dan kegagalan hanya hilang bila suite kosong. Setelah PR #9 di-merge, suite fake A nyata akan dieksekusi.
 - **Membalikkan:** tetap dipertahankan; hapus pengecualian per modul saat semua modul punya suite test terdeteksi.
+
+## 2026-12-15 — C4 app shell awal
+- **Konteks:** A/B contract modules masih hanya tersedia pada PR terbuka, sementara C perlu segera menghasilkan APK/debug UI yang bisa diuji.
+- **Keputusan:** pakai single Activity + type-safe Navigation Compose, Hilt ViewModels, `collectAsStateWithLifecycle`, DataStore untuk status onboarding/tema, Coil untuk thumbnail, serta StrictMode/LeakCanary hanya di debug. Tambahkan shell onboarding, akun, drive, dan pengaturan dengan state UDF serta Compose semantics tests.
+- **Batas keamanan:** local `TelegramAuthState`/`TelegramClientProvider` fake hanya memajukan alur UI dan berlabel demo; tidak menghubungi Telegram. API ID/hash hanya draft memori yang dihapus saat lanjut, tidak disimpan atau dikirim. DataStore tidak memuat kredensial. Runtime permission belum diminta karena adapter `SystemRequirements` B belum terhubung.
+- **Dependensi:** pin Navigation Compose 2.10.2, Lifecycle runtime Compose 2.11.1, AndroidX Hilt ViewModel Compose 1.4.0, serialization JSON 1.13.0, DataStore Preferences 1.3.0, Coil 3.3.0, LeakCanary 3.0-alpha-9, coroutines-test 1.11.0; artefak/POM diverifikasi, CI compile belum.
+- **Validasi:** Robolectric SDK 35 Compose UI tests ditambahkan untuk empat layar dan unit test fake auth; hasil build/lint/Detekt akan dicatat setelah CI.
+- **Membalikkan:** saat PR A/B tersedia, ganti app-local auth/drive fake dengan adapter ke kontrak nyata; pertahankan pemisahan data sensitif dan semua UI state/accessibility tests.

@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">TG Cloud</string>
+    <string name="app_loading">Memuat ruang kerja</string>
+    <string name="settings_storage_error_title">Pengaturan tidak dapat dimuat</string>
+    <string name="settings_storage_error_message">TG Cloud memakai setelan sementara. Perubahan mungkin tidak tersimpan hingga penyimpanan lokal tersedia.</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_accounts">Akun</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <string name="onboarding_title">Siapkan TG Cloud</string>
+    <string name="onboarding_description">Ruang kerja yang tenang untuk menelusuri berkas Telegram dan memahami status transfer.</string>
+    <string name="onboarding_security_title">Pemberitahuan keamanan prototipe</string>
+    <string name="onboarding_security_message">Draf API ID dan hash hanya berada di memori dan dihapus saat Anda melanjutkan. Nilainya tidak disimpan atau dikirim. Jangan masukkan kredensial produksi sebelum penyimpanan aman dan integrasi Telegram tersedia.</string>
+    <string name="onboarding_credentials_title">Kredensial aplikasi Telegram</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_credentials_hint">Buat kredensial aplikasi di my.telegram.org/apps. Anda dapat melanjutkan tanpa mengisinya dalam prototipe ini.</string>
+    <string name="onboarding_open_telegram">Buka my.telegram.org</string>
+    <string name="onboarding_permissions_title">Izin</string>
+    <string name="onboarding_permissions_description">Kerangka aplikasi ini tidak meminta izin runtime. Fitur mendatang akan menjelaskan setiap izin sebelum membuka setelan Android atau meminta akses.</string>
+    <string name="onboarding_continue">Lanjutkan ke demo aplikasi</string>
+
+    <string name="accounts_title">Akun Telegram</string>
+    <string name="accounts_description">Kolom masuk di bawah hanya menguji antarmuka akun.</string>
+    <string name="accounts_demo_notice_title">Demo lokal saja</string>
+    <string name="accounts_demo_notice">Tidak ada permintaan Telegram yang dikirim dan akun tidak disimpan. Gunakan nilai contoh; adaptor klien nyata belum terhubung.</string>
+    <string name="accounts_loading">Memeriksa status masuk lokal</string>
+    <string name="accounts_auth_logged_out_title">Tidak ada akun Telegram yang terhubung</string>
+    <string name="accounts_auth_logged_out_message">Demo lokal tidak akan masuk ke Telegram.</string>
+    <string name="accounts_auth_waiting_phone_title">Masukkan nomor telepon</string>
+    <string name="accounts_auth_waiting_code_title">Masukkan kode verifikasi</string>
+    <string name="accounts_auth_waiting_password_title">Verifikasi dua langkah</string>
+    <string name="accounts_auth_step_message">Fake lokal hanya mengubah tampilan. Nilai ini tidak dikirim atau diverifikasi.</string>
+    <string name="accounts_auth_ready_title">Langkah demo selesai</string>
+    <string name="accounts_ready_message">Fake lokal mencapai status siap. Ini tidak berarti akun Telegram telah diautentikasi.</string>
+    <string name="accounts_auth_failed_title">Masuk belum tersedia</string>
+    <string name="accounts_auth_failed_message">Adaptor autentikasi Telegram yang nyata belum terhubung dalam build ini.</string>
+    <string name="accounts_auth_closed_title">Sesi demo ditutup</string>
+    <string name="accounts_auth_closed_message">Mulai lagi saat ingin meninjau alur masuk lokal.</string>
+    <string name="accounts_ready_disclaimer">Layar ini adalah prototipe UI. Akun, nomor telepon, kode, atau kata sandi tidak disimpan.</string>
+    <string name="accounts_phone_number">Nomor telepon</string>
+    <string name="accounts_verification_code">Kode verifikasi</string>
+    <string name="accounts_password">Kata sandi dua langkah</string>
+    <string name="accounts_action_continue">Lanjutkan demo</string>
+    <string name="accounts_action_send_code">Lanjutkan dengan kode</string>
+    <string name="accounts_action_verify">Lanjutkan dengan kata sandi</string>
+    <string name="accounts_reset_demo">Atur ulang masuk demo</string>
+
+    <string name="drive_title">Drive</string>
+    <string name="drive_search">Cari berkas</string>
+    <string name="drive_loading">Memuat berkas</string>
+    <string name="drive_empty_title">Belum ada berkas</string>
+    <string name="drive_empty_description">Hubungkan akun Telegram untuk menelusuri berkas. Katalog berkas belum terhubung dalam build ini.</string>
+    <string name="drive_open_accounts">Buka akun</string>
+    <string name="drive_no_matches_title">Tidak ada berkas yang cocok</string>
+    <string name="drive_no_matches_description">Coba istilah pencarian lain atau hapus teks pencarian.</string>
+    <string name="drive_error_title">Drive tidak tersedia</string>
+    <string name="drive_error_description">Sumber berkas lokal tidak dapat dibaca. Coba lagi nanti.</string>
+    <string name="drive_file_preview">Pratinjau untuk %1$s</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme_section">Tampilan</string>
+    <string name="settings_theme_system">Ikuti setelan perangkat</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Gunakan warna dinamis</string>
+    <string name="settings_dynamic_color_description">Gunakan palet warna perangkat bila tersedia.</string>
+    <string name="settings_privacy_title">Pemberitahuan penyimpanan pihak ketiga</string>
+    <string name="settings_privacy_message">Telegram adalah layanan pihak ketiga yang ketersediaan dan kebijakannya dapat berubah. Simpan ekspor indeks lokal yang terpisah dan cadangan tersendiri untuk berkas penting.</string>
+    <string name="settings_about_title">Tentang TG Cloud</string>
+    <string name="settings_about_message">Pratinjau pengembang 0.1.0. Adaptor akun, drive, dan layanan platform masih diintegrasikan. Belum ada data produksi yang terhubung.</string>
+</resources>

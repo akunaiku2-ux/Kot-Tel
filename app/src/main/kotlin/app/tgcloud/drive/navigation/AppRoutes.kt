@@ -1,0 +1,15 @@
+package app.tgcloud.drive.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+internal data object OnboardingRoute
+
+@Serializable
+internal data object DriveRoute
+
+@Serializable
+internal data object AccountsRoute
+
+@Serializable
+internal data object SettingsRoute
