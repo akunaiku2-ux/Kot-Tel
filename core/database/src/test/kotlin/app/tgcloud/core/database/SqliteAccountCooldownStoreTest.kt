@@ -12,10 +12,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import java.time.Instant
 
 /** Robolectric coverage for the SQLite-backed account cooldown store. */
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 public class SqliteAccountCooldownStoreTest {
     private lateinit var context: Context
 
