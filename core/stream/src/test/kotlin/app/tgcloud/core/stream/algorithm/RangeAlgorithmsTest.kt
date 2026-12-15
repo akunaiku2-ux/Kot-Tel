@@ -53,7 +53,7 @@ public class RangeAlgorithmsTest {
         val result = ChunkRangeMapper.map(3, 9, 10, 4, 16, 8) as ChunkMappingResult.Mapped
         assertEquals(listOf(0L, 1L, 2L), result.chunks.map { it.chunkIndex })
         assertEquals(listOf(8L, 28L, 48L), result.chunks.map { it.cipherOffset })
-        assertEquals(listOf(1L, 0L, 0L), result.chunks.map { it.plainChunkOffset })
+        assertEquals(listOf(3L, 0L, 0L), result.chunks.map { it.plainChunkOffset })
         assertEquals(7L, result.chunks.sumOf { it.requestedPlainLength })
     }
 
