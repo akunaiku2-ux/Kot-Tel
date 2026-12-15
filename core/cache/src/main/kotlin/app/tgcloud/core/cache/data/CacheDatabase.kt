@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import app.tgcloud.core.cache.api.CacheKind
 import kotlinx.coroutines.flow.Flow
 
 @Dao
