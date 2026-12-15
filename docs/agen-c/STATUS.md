@@ -4,20 +4,21 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
-- Fase: C-F1 bootstrap sedang berlangsung.
+- Fase: Bootstrap C-F1 selesai dan masuk main; C5 optimasi CI aktif.
 - Branch aktif: `arena/e69cb84d-kot-tel` (tetap mengikuti branch sesi Arena).
-- Base: `main` pada `a6a32a91a72a3aaa999155a7d8967bebee92541` saat mulai.
-- Repo awal hanya `LICENSE` dan `README.md`; tidak ada STATUS agen A/B atau issue koordinasi yang terbuka ketika diperiksa.
-- Progress terverifikasi: wrapper Gradle 9.6.0; 17 `:core:*`, 12 `:feature:*`, app dan benchmark dengan placeholder valid; convention build-logic Android/Kotlin/Compose + Hilt/KSP; catalog dan CI dasar; skrip release/ABI/dependency graph; docs bootstrap.
+- Bootstrap PR #1 merged squash pada 2026-12-15; merge commit `63f70d0da027c762eb62c249cb63d3747ff929a4`; tag `bootstrap-ready` berhasil didorong ke commit tersebut.
+- Issue koordinasi: Agen A #2, Agen B #3.
+- Progress bootstrap: 17 `:core:*`, 12 `:feature:*`, app/benchmark placeholders; convention build-logic Android/Compose/Hilt/KSP; katalog bertanda A/B; skrip/CI/docs.
+- C5 PR #4: Gradle wrapper 9.9.4, parallel CI worker2, docs-only path ignore. CI run `49480796657` hijau 3m00s vs baseline 3m13s; siap merge setelah update catatan hasil.
 
 ## Bukti / hambatan
 
-- Toolchain riset di `TOOLCHAIN.md`; sampel Compose resmi menunjukkan bentuk wrapper/catalog.
-- [HASIL-EKSPERIMEN] `python tomllib` + cek version refs, PyYAML untuk workflow/forms, `bash -n scripts/*.sh`, `scripts/verify-deps.sh` (31 modul), `git diff --cached --check` lulus.
-- [HASIL-EKSPERIMEN] CI sedang dipakai sebagai verifikasi build: perbaikan detekt sudah diperlukan (AGP/KGP API classpath), dan log selanjutnya menemukan Compose BOM 2026.12.00 mewajibkan compileSdk 37.1. Update DSL sudah dibuat; run terbaru perlu diperiksa.
+- [HASIL-EKSPERIMEN] bootstrap PR checks hijau pada run `49480039773`: debug assemble + unit test/lint + ktlint/detekt task + ABI/zipalign verification + debug APK artifact; total job 3m13s.
+- [HASIL-EKSPERIMEN] Setelah metadata error Hilt, versi Kotlin diturunkan dari 2.5.0 ke 2.4.10. Setelah compileSdk metadata error, compileSdk diset 37.1; terakhir run bootstrap lulus.
+- [HASIL-EKSPERIMEN] `python tomllib` + version refs, PyYAML workflow/forms, `bash -n scripts/*.sh`, `scripts/verify-deps.sh` (31 modul), `git diff --cached --check` lulus.
 - Sandbox lokal tetap tanpa Java/JDK/SDK/adb; `./gradlew help` gagal sebelum build karena `JAVA_HOME` kosong.
-- Belum ada dokumen Agen A/B atau implementasi business logic; layar memakai placeholder sampai kontrak masuk.
-- Belum ada issue/PR/tag bootstrap; perlu dibuat setelah validasi file, commit, dan push.
+- Belum ada implementasi business logic Agen A/B; seluruh 12 layar masih placeholder sampai C4.
+- C5 PR belum dibuat/CI belum diverifikasi; cek `gh pr checks` setelah push perubahan optimasi.
 
 ## Langkah berikutnya
 

@@ -2,7 +2,7 @@
 set -uo pipefail
 log_file="$(mktemp)"
 trap 'rm -f "$log_file"' EXIT
-./gradlew --no-daemon --stacktrace --console=plain :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ktlintCheck detekt >"$log_file" 2>&1
+./gradlew --no-daemon --parallel --stacktrace --console=plain :app:assembleDebug :app:testDebugUnitTest :app:lintDebug ktlintCheck detekt >"$log_file" 2>&1
 status=$?
 cat "$log_file"
 if [[ "$status" -ne 0 ]]; then
