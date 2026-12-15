@@ -33,6 +33,12 @@
 - **Keputusan:** upgrade wrapper dengan checksum, jalankan `--parallel` hanya CI; tetap serial lokal. Abaikan docs-only workflow dengan paths-ignore; path source/build/workflow tetap menguji. Pertahankan berdasarkan CI pass dan waktu yang tidak regresi; validasi skip docs-only pada PR dokumentasi mendatang.
 - **Membalikkan:** revert wrapper/flag/path filter bila run berulang menunjukkan regressi waktu/contention, Gradle CI gagal, atau required check tidak terlaksana pada perubahan relevan.
 
+## 2026-12-15 — C3 referensi visual dan M3 Expressive
+- **Konteks:** kebutuhan UI TG Cloud belum memiliki kontrak API bisnis A/B; riset desain wajib dilakukan sebelum Design System.
+- **Sumber:** coverage dan snapshot lengkap di `design/COVERAGE.md`; ringkasan arahan implementasi di `design/DESIGN_LANGUAGE.md`.
+- **Keputusan:** gunakan riset hanya sebagai panduan hierarchy/state clarity, adaptive layout, semantic M3 roles, aksesibilitas dan motion yang bermakna. Jangan mengambil kode/aset; Rhythm dan Orion GPL-3.0 menjadi inspirasi tingkat tinggi saja; Material 3 kit 2023 dianggap pra-Expressive. Tidak ada dependency/toolchain/UI yang berubah sebagai akibat riset.
+- **Membalikkan:** finalisasi visual/token hanya setelah kebutuhan produk/brand dan kontrak A/B tersedia; API M3 harus cocok dengan BOM aktual dan diuji CI.
+
 ## 2026-12-15 — Branch dan workflow
 - **Konteks:** instruksi master prompt menamai branch `agen-c/*`, sedangkan workspace Arena menetapkan branch sesi tetap `arena/e69cb84d-kot-tel`.
 - **Keputusan:** patuhi branch sesi Arena yang aktif; tidak mengganti/berpindah branch. PR diarahkan ke `main`; tidak ada push langsung ke `main`.
