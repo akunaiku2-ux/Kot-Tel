@@ -213,6 +213,14 @@ public class OkHttpLinkFetcherTest {
         FetchResponseValidator.validate("https://origin.example/start".toHttpUrl(), finalResponse)
     }
 
+    @Test
+    public fun acceptsHttpOriginRedirectingToHttps() {
+        val redirect = response("http://origin.example/start", code = 302)
+        val finalResponse = response("https://cdn.example/file", prior = redirect)
+
+        FetchResponseValidator.validate("http://origin.example/start".toHttpUrl(), finalResponse)
+    }
+
     private fun response(url: String, prior: Response? = null, code: Int = 200): Response = Response.Builder()
         .request(Request.Builder().url(url).build())
         .protocol(Protocol.HTTP_1_1)
