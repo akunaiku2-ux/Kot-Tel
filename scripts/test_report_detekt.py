@@ -42,6 +42,28 @@ class GradleFailureDetailsTest(unittest.TestCase):
         self.assertEqual([":core:designsystem:lintAnalyzeDebug"], details["tasks"])
         self.assertIn("Message: Metaspace", details["root_causes"])
 
+    def test_collects_failures_from_both_gradle_invocations(self) -> None:
+        log_lines = [
+            "* What went wrong:",
+            "Execution failed for task ':core:backup:kspDebugKotlin'.",
+            "* Try:",
+            "===== Separate Android lint pass (single worker) =====",
+            "* What went wrong:",
+            "Execution failed for task ':app:lintDebug'.",
+            "> A failure occurred while executing lint analysis.",
+            "> java.lang.OutOfMemoryError: Metaspace",
+            "* Try:",
+        ]
+
+        details = collect_gradle_failure_details(log_lines)
+
+        self.assertEqual(
+            [":core:backup:kspDebugKotlin", ":app:lintDebug"],
+            details["tasks"],
+        )
+        self.assertEqual(2, len(details["summaries"]))
+        self.assertTrue(any("OutOfMemoryError: Metaspace" in line for line in details["root_causes"]))
+
     def test_returns_empty_details_for_successful_output(self) -> None:
         details = collect_gradle_failure_details(["> Task :app:assembleDebug UP-TO-DATE"])
 
