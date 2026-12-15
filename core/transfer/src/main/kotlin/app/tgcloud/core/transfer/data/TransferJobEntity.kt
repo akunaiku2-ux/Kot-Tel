@@ -28,6 +28,7 @@ public data class TransferJobEntity(
     val createdAtMillis: Long,
     val updatedAtMillis: Long,
     val attempt: Int = 0,
+    val remoteId: String? = null,
 )
 
 @Entity(tableName = "job_parts", primaryKeys = ["jobId", "partIndex"], indices = [Index("state")])

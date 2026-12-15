@@ -12,4 +12,5 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     ksp(libs.androidx.hilt.compiler)
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.robolectric)
 }

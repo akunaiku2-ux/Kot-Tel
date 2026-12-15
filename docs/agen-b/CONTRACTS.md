@@ -1,6 +1,6 @@
 # Kontrak Agen B → Agen C (dan permintaan ke Agen A)
 
-**Versi: 0.1.0 (draf)** · 2026-12-15 UTC · Pemilik: Agen B. Sumber kebenaran ganda: dokumen ini + tanda tangan Kotlin di paket `api` tiap modul B. Perubahan breaking wajib issue `contract-change` (U3).
+**Versi: 0.2.0 (draf)** · 2026-12-15 UTC · Pemilik: Agen B. Sumber kebenaran ganda: dokumen ini + tanda tangan Kotlin di paket `api` tiap modul B. Perubahan breaking wajib issue `contract-change` (U3).
 
 ## Prinsip
 
@@ -39,6 +39,7 @@ data class JobUi(
     val displayName: String, val progressBytes: Long, val totalBytes: Long,
     val partsDone: Int, val partsTotal: Int, val error: String?,
     val resumeAtMillis: Long?, val createdAtMillis: Long, val updatedAtMillis: Long,
+    val remoteId: String? = null, // hanya diisi setelah TransferGateway.verify berhasil
 )
 enum class JobKind { UPLOAD, DOWNLOAD, FETCH, TORRENT, BACKUP, RESTORE }
 enum class JobState {

@@ -52,6 +52,7 @@ public data class JobUi(
     val resumeAtMillis: Long?,
     val createdAtMillis: Long,
     val updatedAtMillis: Long,
+    val remoteId: String? = null,
 )
 
 public data class EngineState(

@@ -5,6 +5,7 @@ import androidx.room.Room
 import app.tgcloud.core.transfer.api.TransferClock
 import app.tgcloud.core.transfer.data.TransferDao
 import app.tgcloud.core.transfer.data.TransferDatabase
+import app.tgcloud.core.transfer.data.TRANSFER_DATABASE_MIGRATION_1_2
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -19,7 +20,11 @@ public object TransferDatabaseModule {
     @Singleton
     public fun provideTransferDatabase(
         @ApplicationContext context: Context,
-    ): TransferDatabase = Room.databaseBuilder(context, TransferDatabase::class.java, "transfer.db").build()
+    ): TransferDatabase =
+        Room
+            .databaseBuilder(context, TransferDatabase::class.java, "transfer.db")
+            .addMigrations(TRANSFER_DATABASE_MIGRATION_1_2)
+            .build()
 
     @Provides
     public fun provideTransferDao(database: TransferDatabase): TransferDao = database.transferDao()

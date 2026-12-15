@@ -80,6 +80,16 @@ public interface TransferDao {
     ): Int
 
     @Query(
+        "UPDATE jobs SET state = 'COMPLETED', remoteId = :remoteId, error = NULL, " +
+            "resumeAtMillis = NULL, updatedAtMillis = :now WHERE id = :id AND state = 'VERIFYING'",
+    )
+    public suspend fun complete(
+        id: String,
+        remoteId: String,
+        now: Long,
+    ): Int
+
+    @Query(
         "UPDATE jobs SET progressBytes = :progress, totalBytes = :total, partsDone = :done, partsTotal = :parts, updatedAtMillis = :now WHERE id = :id AND state = 'RUNNING'",
     )
     public suspend fun checkpoint(

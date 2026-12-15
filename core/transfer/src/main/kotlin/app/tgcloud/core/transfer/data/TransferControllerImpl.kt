@@ -182,6 +182,12 @@ public class TransferControllerImpl
             }
         }
 
+        private suspend fun ensureStillVerifying(jobId: String) {
+            if (dao.get(jobId)?.state != JobState.VERIFYING) {
+                throw kotlinx.coroutines.CancellationException("Transfer is no longer verifying")
+            }
+        }
+
         public suspend fun drain(): Boolean {
             dao.interrupted().forEach { interrupted ->
                 if (dao.get(interrupted.id)?.state in setOf(JobState.PREPARING, JobState.RUNNING, JobState.VERIFYING)) {
@@ -307,13 +313,17 @@ public class TransferControllerImpl
                         continue
                     }
                     val verified = gateway.verify(outcome)
-                    ensureStillRunning(job.id)
-                    dao.transition(
-                        job.id,
-                        JobState.VERIFYING.name,
-                        if (verified) JobState.COMPLETED.name else JobState.FAILED.name,
-                        clock.nowMillis(),
-                    )
+                    ensureStillVerifying(job.id)
+                    if (verified) {
+                        dao.complete(job.id, outcome.remoteId, clock.nowMillis())
+                    } else {
+                        dao.transition(
+                            job.id,
+                            JobState.VERIFYING.name,
+                            JobState.FAILED.name,
+                            clock.nowMillis(),
+                        )
+                    }
                 } catch (cancelled: kotlinx.coroutines.CancellationException) {
                     val current = dao.get(job.id)
                     if (current?.state == JobState.RUNNING) {
@@ -360,6 +370,7 @@ private fun TransferJobEntity.toUi(): JobUi =
         resumeAtMillis,
         createdAtMillis,
         updatedAtMillis,
+        remoteId,
     )
 
 private fun JobPriority.toAlgorithm(): app.tgcloud.core.transfer.algorithm.JobPriority =
