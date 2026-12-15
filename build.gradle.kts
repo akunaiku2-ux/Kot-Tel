@@ -21,6 +21,7 @@ subprojects {
     }
     tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
         reports.checkstyle.required.set(true)
+        reports.checkstyle.outputLocation.set(layout.buildDirectory.file("reports/detekt/checkstyle.xml"))
     }
 }
 
