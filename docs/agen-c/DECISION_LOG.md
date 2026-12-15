@@ -82,4 +82,5 @@
 - **Konteks:** Agen A meminta task kompilasi/tes modul A dijalankan; PR #6 baru menjalankan task `:app`, `:core:designsystem`, dan enam modul B.
 - **Keputusan:** tambahkan `:core:testing:testDebugUnitTest` di `scripts/ci-verify.sh`. Modul `:core:testing` memakai `api(project(...))` untuk sembilan modul A lain sehingga task ini mengompilasi seluruh sumber A dan menjalankan JUnit fake A.
 - **Validasi:** akan dibuktikan CI run PR sesi ini (sebelum merge `main` hanya berisi placeholder `:core:testing`; setelah PR #9 masuk, task ini berlaku untuk kode A nyata).
-- **Membalikkan:** tetap dipertahankan; bila test A kosong, `failOnNoDiscoveredTests` harus dimatikan hanya jika Gradle melaporkan no-discovered-tests (pantau CI setelah PR #9 digabung).
+- **Validasi CI:** run `49534761695` (PR #12) gagal karena `:core:testing:testDebugUnitTest` tidak menemukan test pada placeholder `main`; `failOnNoDiscoveredTests=false` ditambahkan untuk `:core:testing` di root `build.gradle.kts` sehingga tes yang ditemukan tetap berjalan dan kegagalan hanya hilang bila suite kosong. Setelah PR #9 di-merge, suite fake A nyata akan dieksekusi.
+- **Membalikkan:** tetap dipertahankan; hapus pengecualian per modul saat semua modul punya suite test terdeteksi.
