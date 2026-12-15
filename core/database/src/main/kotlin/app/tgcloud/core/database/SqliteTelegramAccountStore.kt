@@ -8,7 +8,9 @@ import app.tgcloud.core.model.TelegramAccount
 import app.tgcloud.core.model.TelegramAccountId
 
 /** SQLite-backed persistence for non-secret Telegram account metadata. */
-public class SqliteTelegramAccountStore(context: Context) : TelegramAccountStore, AutoCloseable {
+public class SqliteTelegramAccountStore(context: Context) :
+    TelegramAccountStore,
+    AutoCloseable {
     private val helper: SqliteCoreDatabaseOpenHelper = SqliteCoreDatabaseOpenHelper(context.applicationContext)
 
     override suspend fun get(accountId: TelegramAccountId): TelegramAccount? {

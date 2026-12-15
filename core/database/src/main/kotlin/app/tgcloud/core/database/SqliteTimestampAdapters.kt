@@ -9,11 +9,10 @@ internal fun ContentValues.putInstant(secondsColumn: String, nanosColumn: String
     put(nanosColumn, instant.nano)
 }
 
-internal fun Cursor.readRequiredInstant(secondsColumn: String, nanosColumn: String): Instant {
-    return checkNotNull(readNullableInstant(secondsColumn, nanosColumn)) {
+internal fun Cursor.readRequiredInstant(secondsColumn: String, nanosColumn: String): Instant =
+    checkNotNull(readNullableInstant(secondsColumn, nanosColumn)) {
         "Required timestamp columns $secondsColumn and $nanosColumn are null."
     }
-}
 
 internal fun Cursor.readNullableInstant(secondsColumn: String, nanosColumn: String): Instant? {
     val secondsIndex = getColumnIndexOrThrow(secondsColumn)

@@ -21,18 +21,18 @@ public class SqliteFileCatalogTest {
     private lateinit var context: Context
 
     @Before
-    public fun setUp(): Unit {
+    public fun setUp() {
         context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @After
-    public fun tearDown(): Unit {
+    public fun tearDown() {
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @Test
-    public fun upsertAndDeletePreserveMetadataAndTombstone(): Unit {
+    public fun upsertAndDeletePreserveMetadataAndTombstone() {
         val file = sampleFile()
         val deletedAt = Instant.parse("2026-12-15T12:30:45.123456789Z")
         SqliteFileCatalog(context).use { catalog ->
@@ -60,7 +60,7 @@ public class SqliteFileCatalogTest {
     }
 
     @Test
-    public fun metadataSurvivesClosingAndReopeningTheDatabase(): Unit {
+    public fun metadataSurvivesClosingAndReopeningTheDatabase() {
         val file = sampleFile()
         SqliteFileCatalog(context).use { catalog -> runImmediate { catalog.upsert(file) } }
 

@@ -9,7 +9,9 @@ import app.tgcloud.core.model.AccountCooldownReason
 import app.tgcloud.core.model.TelegramAccountId
 
 /** SQLite-backed persistence for absolute, wall-clock account cooldown deadlines. */
-public class SqliteAccountCooldownStore(context: Context) : AccountCooldownStore, AutoCloseable {
+public class SqliteAccountCooldownStore(context: Context) :
+    AccountCooldownStore,
+    AutoCloseable {
     private val helper: SqliteCoreDatabaseOpenHelper = SqliteCoreDatabaseOpenHelper(context.applicationContext)
 
     override suspend fun get(accountId: TelegramAccountId): AccountCooldown? {

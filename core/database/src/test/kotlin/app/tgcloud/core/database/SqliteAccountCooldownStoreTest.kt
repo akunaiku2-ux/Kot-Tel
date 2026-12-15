@@ -20,18 +20,18 @@ public class SqliteAccountCooldownStoreTest {
     private lateinit var context: Context
 
     @Before
-    public fun setUp(): Unit {
+    public fun setUp() {
         context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @After
-    public fun tearDown(): Unit {
+    public fun tearDown() {
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @Test
-    public fun cooldownsPreserveAbsoluteDeadlinesAndCanBeReplacedAndCleared(): Unit {
+    public fun cooldownsPreserveAbsoluteDeadlinesAndCanBeReplacedAndCleared() {
         val cooldownA = AccountCooldown(
             accountId = TelegramAccountId("account-a"),
             resumeAt = Instant.parse("2026-12-15T12:00:45.123456789Z"),
@@ -63,7 +63,7 @@ public class SqliteAccountCooldownStoreTest {
     }
 
     @Test
-    public fun cooldownsSurviveClosingAndReopeningTheDatabase(): Unit {
+    public fun cooldownsSurviveClosingAndReopeningTheDatabase() {
         val cooldown = AccountCooldown(
             accountId = TelegramAccountId("account-a"),
             resumeAt = Instant.parse("2026-12-15T13:00:00.000000001Z"),

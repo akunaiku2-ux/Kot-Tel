@@ -19,18 +19,18 @@ public class SqliteTelegramAccountStoreTest {
     private lateinit var context: Context
 
     @Before
-    public fun setUp(): Unit {
+    public fun setUp() {
         context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @After
-    public fun tearDown(): Unit {
+    public fun tearDown() {
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @Test
-    public fun accountMetadataCanBeUpsertedFilteredAndRemoved(): Unit {
+    public fun accountMetadataCanBeUpsertedFilteredAndRemoved() {
         val enabled = sampleAccount("account-a", "Primary", true)
         val disabled = sampleAccount("account-b", "Backup", false)
         SqliteTelegramAccountStore(context).use { store ->
@@ -52,7 +52,7 @@ public class SqliteTelegramAccountStoreTest {
     }
 
     @Test
-    public fun accountMetadataSurvivesClosingAndReopeningTheDatabase(): Unit {
+    public fun accountMetadataSurvivesClosingAndReopeningTheDatabase() {
         val account = sampleAccount("account-a", "Primary", true)
         SqliteTelegramAccountStore(context).use { store -> runImmediate { store.upsert(account) } }
 

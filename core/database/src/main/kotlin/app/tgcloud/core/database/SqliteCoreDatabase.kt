@@ -27,6 +27,7 @@ internal class SqliteCoreDatabaseOpenHelper(context: Context) :
 
             oldVersion == SQLITE_FILE_CATALOG_ONLY_VERSION &&
                 newVersion == SQLITE_CORE_DATABASE_VERSION -> createAccountTables(database)
+
             else -> error("No SQLite migration exists from version $oldVersion to $newVersion.")
         }
     }

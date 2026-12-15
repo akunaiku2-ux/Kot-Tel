@@ -14,7 +14,9 @@ import java.time.Instant
  * Calls use synchronous SQLite APIs and must be invoked from a background dispatcher. This adapter stores no
  * Telegram credentials, session material, encryption keys, file contents, or remote Telegram file references.
  */
-public class SqliteFileCatalog(context: Context) : FileCatalog, AutoCloseable {
+public class SqliteFileCatalog(context: Context) :
+    FileCatalog,
+    AutoCloseable {
     private val helper: SqliteCoreDatabaseOpenHelper = SqliteCoreDatabaseOpenHelper(context.applicationContext)
 
     override suspend fun get(fileId: FileId): DriveFile? {

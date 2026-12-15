@@ -20,18 +20,18 @@ public class SqliteDatabaseMigrationTest {
     private lateinit var context: Context
 
     @Before
-    public fun setUp(): Unit {
+    public fun setUp() {
         context = RuntimeEnvironment.getApplication()
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @After
-    public fun tearDown(): Unit {
+    public fun tearDown() {
         context.deleteDatabase(SqliteFileCatalog.DATABASE_NAME)
     }
 
     @Test
-    public fun fileMetadataSurvivesMigrationAndNewStoresAreCreated(): Unit {
+    public fun fileMetadataSurvivesMigrationAndNewStoresAreCreated() {
         val file = sampleFile()
         createVersionOneDatabase(file)
 
@@ -47,7 +47,7 @@ public class SqliteDatabaseMigrationTest {
     }
 
     @Test
-    public fun tombstoneSurvivesMigrationWithNanosecondPrecision(): Unit {
+    public fun tombstoneSurvivesMigrationWithNanosecondPrecision() {
         val deletedAt = Instant.parse("2026-12-03T04:05:06.123456789Z")
         val file = sampleFile().copy(deletedAt = deletedAt)
         createVersionOneDatabase(file)
