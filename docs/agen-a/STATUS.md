@@ -4,6 +4,9 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
+- Checkpoint 2026-12-16 UTC: PR #13 C masih OPEN pada `3042a9d`; PR #14 head `8220e33` run `49700432154` gagal dengan stack Android lint, penyebab spesifik tidak tampak dalam anotasi. Jangan mengasumsikan semua kegagalan lint adalah Metaspace. Issue #2/#7/#8 sudah dibaca; inbox A tidak ada. Blocker B di main tetap terbuka meskipun fix callable reference ada di branch A dan C.
+- `ROOM-MIGRATION-PLAN.md` sekarang memuat invarian preservasi seluruh field v1/v2, cooldown orphan, pemetaan ID teks ke rowid FTS, eksklusi penulis, WAL/crash/recovery dan kebijakan query FTS yang belum diputuskan. Satu definisi tes Room menambah kasus tombstone/restore, nama duplikat dan upsert berulang. Tes Room baru **belum dijalankan**; smoke setara dengan Python desktop SQLite 3.40.1 FTS4 lulus, bukan bukti Room/Android.
+
 - Pembaruan CI: PR [#14](https://github.com/akunaiku2-ux/Kot-Tel/pull/14) memakai main `5820091` dan hanya mengubah wilayah A. Run `49604223559` lulus job debug dan tes `:core:testing`. Commit `6a11f25` menghubungkan task tes chunk/database ke task tes A tanpa mengubah CI C. Run `49607401701` menemukan Robolectric SDK 37 memerlukan Java 21, sementara CI memakai Java 17; tes database disetel ke SDK 35 (`fdeea72`). Run `49607732424` pada `fdeea72` lulus job debug termasuk task testing, chunk dan database; release-artifact dilewati. Diagnostik database sementara dihapus `85cf062`. Ini bukti tes Robolectric SDK 35, bukan uji perangkat, Room, atau SDK 37.
 - Worktree: demi mempertahankan isi file lokal saat sinkronisasi `main`, file C yang masih berisi versi checkout lama terlihat modified dibanding HEAD terkini; tidak distage atau diubah oleh A. `gradlew.bat` tidak di-stage/commit dan isinya tidak diubah. Jangan meng-commit perubahan lokal C tersebut.
 

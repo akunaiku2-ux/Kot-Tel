@@ -35,6 +35,13 @@ Diperbarui: 2026-12-15 UTC. A2 REA/A-G1 selesai; draft A3 Contract v0 + Fake mas
 - Lanjutkan hanya implementasi A yang terbatas pada kontrak draft; jangan menyatakan API disetujui atau menerbitkan `contract-v0`.
 - Tidak memilih binding atau crypto final, tidak memverifikasi Telegram size/rate limits, tidak mengubah workflow/file C, dan tidak menyatakan CI/test lulus tanpa bukti.
 
+## LANGKAH BERIKUTNYA — checkpoint 2026-12-16 UTC
+
+1. Cek `gh pr view 13 --json state,headRefOid,mergeCommit` dan `git fetch origin main`; bila mitigasi C sudah masuk main, integrasikan main ke branch aktif tanpa men-stage perubahan C lokal, lalu jalankan full CI PR #14. Jangan merge PR #13 sendiri.
+2. Jalankan `./gradlew :core:database:testDebugUnitTest :core:chunk:testDebugUnitTest :core:testing:testDebugUnitTest` saat JDK dan Android SDK tersedia; sekarang SDK tidak tersedia. Tes `RoomPrototypeDatabaseTest.tombstoneCanBeRestoredWithoutDuplicatingOrRetainingStaleSearchRows` baru didefinisikan, belum diuji Room/Android. Python SQLite 3.40.1 FTS4 hanya smoke SQL serupa.
+3. Gunakan `ROOM-MIGRATION-PLAN.md` untuk merancang pemetaan ID teks/FTS rowid dan protokol cutover/recovery yang aman; jangan migrate file nyata atau melakukan destructive fallback sebelum tervalidasi. Tentukan kebijakan MATCH, validasi schema export, WAL dan migrasi v1/v2; implementasi ledger persisten masih pending.
+4. Run `49700432154` gagal lint pada head `8220e33`; stack terpotong, penyebab spesifik tidak diketahui. PR #13 head `3042a9d` belum merge; hasil C tidak membuktikan CI A. Jangan mengubah file C atau men-stage perubahan pre-existing.
+
 ## Tindak lanjut CI main
 
 - PR #14: run `49604223559` lulus job debug termasuk tes `:core:testing`. Commit `6a11f25` menambahkan dependensi task chunk/database ke tes tersebut tanpa mengedit CI C. Setelah run `49607401701` menemukan SDK 37 memerlukan Java 21 pada Robolectric, tes database dikonfigurasi SDK 35 (`fdeea72`). Run `49607732424` pada `fdeea72` lulus job debug termasuk task test chunk, database dan testing; release-artifact dilewati. Ini belum memvalidasi SDK 37, device, atau Room. Diagnostik sementara dihapus pada `85cf062`.

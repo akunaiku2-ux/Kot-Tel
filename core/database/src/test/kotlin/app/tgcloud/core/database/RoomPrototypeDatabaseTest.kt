@@ -84,6 +84,30 @@ public class RoomPrototypeDatabaseTest {
         }
     }
 
+    @Test
+    public fun tombstoneCanBeRestoredWithoutDuplicatingOrRetainingStaleSearchRows() {
+        val files = database.files()
+        val original = RoomPrototypeFile(9L, "first draft", false)
+        val duplicateName = RoomPrototypeFile(10L, "first draft", false)
+        files.upsert(original)
+        files.upsert(duplicateName)
+        files.upsert(original.copy(deleted = true))
+        assertEquals(listOf(10L), files.search("first"))
+
+        val restored = original.copy(name = "final version")
+        files.upsert(restored)
+        files.upsert(restored)
+        assertEquals(restored, files.find(9L))
+        assertEquals(listOf(10L), files.search("first"))
+        assertEquals(listOf(9L), files.search("final"))
+
+        files.upsert(original.copy(name = "deleted title", deleted = true))
+        files.upsert(original.copy(name = "another deleted title", deleted = true))
+        assertEquals(emptyList<Long>(), files.search("final"))
+        assertEquals(emptyList<Long>(), files.search("deleted"))
+        assertEquals(listOf(10L), files.search("first"))
+    }
+
     private fun withDiskDatabase(context: Context, name: String, block: (RoomPrototypeDatabase) -> Unit) {
         val instance = Room.databaseBuilder(context, RoomPrototypeDatabase::class.java, name)
             .allowMainThreadQueries().build()
