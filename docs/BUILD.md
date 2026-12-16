@@ -64,6 +64,7 @@ scripts/verify-apk.sh dist/telegram-cloud-drive-arm64-v8a-release.apk --signed
 ## Perilaku GitHub Actions
 
 - Pull request menjalankan full Debug verification serta memverifikasi dan mengunggah APK debug. Job release dilewati pada PR.
+- Job Windows terpisah menjalankan `scripts/test_release_preflight.ps1` dengan dummy SDK, missing-keystore path, dan fake `gradlew.bat`. Ini hanya menguji bahwa PowerShell menolak keystore hilang sebelum Gradle; tidak membangun atau menandatangani APK. Hasil Actions pertama untuk job ini masih menunggu.
 - Push ke `main` setelah job verify lulus menjalankan `:app:assembleRelease`; workflow menandatangani jika seluruh release secrets tersedia, jika tidak artifact diberi label unsigned dan tetap diverifikasi.
 - Build release main yang pernah diverifikasi pada run `49535489112` menghasilkan APK **unsigned** karena secrets signing belum disediakan. Status tersebut bukan bukti release bertanda tangan.
 

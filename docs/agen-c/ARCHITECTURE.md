@@ -36,7 +36,7 @@ G3/G4 menunggu review kontrak A/B dan service APIs. Mapping kebutuhan sebelum in
 
 Fitur menggunakan state eksplisit untuk loading, empty/content, error/retry, serta callback yang relevan; Compose screen dan ViewModel diuji dengan local fakes. PR CI menjalankan debug assemble, test tasks app/design system/features/core yang dikonfigurasi, `ktlintCheck`, Detekt, serta `:app:lintDebug`; sesudahnya CI memeriksa ABI/zip alignment dan mengunggah APK debug.
 
-Run CI PR #13 `49629391982` pada 2026-12-15 (code head `6ec07c4`) lulus full Debug verification, Bash release-preflight test, dan upload APK. Job release dilewati karena run terjadi pada PR; lihat [STATUS.md](STATUS.md) dan [CI-OPTIMIZATION.md](CI-OPTIMIZATION.md) untuk rincian dan keterbatasan Agen A.
+Run CI PR #13 `49631718022` pada 2026-12-15 (head `3042a9d`) lulus full Debug verification, Bash release-preflight test, dan upload APK. Job release dilewati karena run terjadi pada PR; lihat [STATUS.md](STATUS.md) dan [CI-OPTIMIZATION.md](CI-OPTIMIZATION.md) untuk rincian dan keterbatasan Agen A.
 
 ## Release dan performa
 
