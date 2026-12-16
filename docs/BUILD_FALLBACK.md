@@ -13,7 +13,7 @@ Untuk perubahan pada source, Gradle, skrip, atau workflow, gunakan GitHub Action
 3. Periksa anotasi/summary dan artifact bila gagal. Jangan mengganti full check dengan task subset hanya agar job hijau.
 4. Pada PR, job release memang dilewati. Validasi release hanya pada push `main`; periksa apakah artifact ditandatangani atau unsigned.
 
-Full CI PR #13 run `49631718022` pada 2026-12-15 adalah bukti terbaru untuk code pada head `3042a9d`: Debug build/tests/lint, Detekt, Bash release-preflight test, ABI/zipalign, dan APK upload lulus dalam 7m19s. Release job dilewati karena PR. Job Windows smoke-test PowerShell preflight telah ditambahkan ke workflow, tetapi hasilnya masih menunggu Actions.
+Full CI PR #13 run `49706949184` pada head `dcfd394` lulus Debug build/tests/lint, Detekt, Bash dan PowerShell release-preflight, ABI/zipalign, serta APK upload dalam 7m50s. Job Windows selesai dalam 11s; release job dilewati karena PR. Run ini menguji missing-keystore guard saja, bukan build/sign release.
 
 ## Pemeriksaan lokal yang tidak memerlukan Android SDK
 
