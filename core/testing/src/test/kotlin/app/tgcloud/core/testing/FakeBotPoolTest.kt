@@ -43,6 +43,27 @@ public class FakeBotPoolTest {
     }
 
     @Test
+    public fun acquisitionSkipsClientsThatAreNotReady() {
+        val accountA = TelegramAccountId("account-a")
+        val accountB = TelegramAccountId("account-b")
+        val loggedOutClient = FakeTelegramClient(accountA, initialAuthState = TelegramAuthState.LoggedOut)
+        val readyClient = FakeTelegramClient(accountB)
+        val pool = FakeBotPool(listOf(loggedOutClient, readyClient), FakeTimeSource(Instant.EPOCH))
+
+        val acquired = runImmediate { pool.acquire(BotPoolRequest(), NeverCancelled) }
+        assertTrue(acquired is BotPoolAcquireResult.Acquired)
+        val lease = (acquired as BotPoolAcquireResult.Acquired).lease
+        assertEquals(accountB, lease.accountId)
+        lease.close()
+
+        val noReadyAccounts = FakeBotPool(listOf(loggedOutClient), FakeTimeSource(Instant.EPOCH))
+        assertEquals(
+            BotPoolAcquireResult.NoEligibleAccounts,
+            runImmediate { noReadyAccounts.acquire(BotPoolRequest(), NeverCancelled) },
+        )
+    }
+
+    @Test
     public fun fakeClientAuthObserverReceivesTransitionsAndRangeReadsReturnExactBytes() {
         val account = TelegramAccountId("account-a")
         val client = FakeTelegramClient(account, initialAuthState = TelegramAuthState.LoggedOut)

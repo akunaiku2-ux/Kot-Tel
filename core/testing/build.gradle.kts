@@ -15,3 +15,8 @@ dependencies {
 
     testImplementation(libs.junit4)
 }
+
+// Include the persistence and range contracts when running the Agent A fake contract suite.
+tasks.matching { it.name == "testDebugUnitTest" }.configureEach {
+    dependsOn(":core:chunk:testDebugUnitTest", ":core:database:testDebugUnitTest")
+}

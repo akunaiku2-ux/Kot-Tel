@@ -22,6 +22,7 @@ robolectric = "4.18.1"
 detekt = "2.0.0-alpha.8"
 
 # === AGEN-A ===
+aRoom = "2.8.5"
 # === /AGEN-A ===
 
 # === AGEN-B ===
@@ -51,6 +52,8 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 detekt-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
 # === AGEN-A ===
+a-room-runtime = { module = "androidx.room:room-runtime", version.ref = "aRoom" }
+a-room-compiler = { module = "androidx.room:room-compiler", version.ref = "aRoom" }
 # === /AGEN-A ===
 
 # === AGEN-B ===
@@ -66,6 +69,7 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 
 # === AGEN-A ===
+a-room = { id = "androidx.room", version.ref = "aRoom" }
 # === /AGEN-A ===
 
 # === AGEN-B ===
