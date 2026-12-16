@@ -1,0 +1,4 @@
+<resources>
+    <string name="torrent_channel">Torrent</string>
+    <string name="torrent_title">Torrent transfers</string>
+</resources>

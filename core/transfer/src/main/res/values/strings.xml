@@ -1,0 +1,5 @@
+<resources>
+    <string name="transfer_notification_title">TG Cloud transfers</string>
+    <string name="transfer_notification_running">Transfers are being processed</string>
+    <string name="transfer_notification_channel">Transfers</string>
+</resources>
