@@ -10,7 +10,7 @@ Aplikasi Android penyimpanan cloud pribadi berbasis Telegram. Kotlin + Jetpack C
 - `:benchmark`: Baseline Profile dan Macrobenchmark (akan diaktifkan di fase hardening).
 - `build-logic/`: convention plugins Android/Compose.
 
-Peta kepemilikan dan kontrak ada di [`docs/coordination/README.md`](docs/coordination/README.md) dan `docs/agen-{a,b,c}/`.
+Peta kepemilikan dan kontrak ada di [`docs/coordination/README.md`](docs/coordination/README.md) dan `docs/agen-{a,b,c}/`. Ringkasan komposisi aplikasi tersedia di [`docs/agen-c/ARCHITECTURE.md`](docs/agen-c/ARCHITECTURE.md).
 
 ## Build
 

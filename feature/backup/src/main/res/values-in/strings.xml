@@ -1,0 +1,16 @@
+<resources>
+    <string name="backup_title">Cadangan</string>
+    <string name="backup_loading">Memuat ringkasan cadangan lokal</string>
+    <string name="backup_error_title">Ringkasan cadangan tidak tersedia</string>
+    <string name="backup_error_message">Pratinjau lokal tidak dapat dimuat. Coba lagi.</string>
+    <string name="backup_retry">Coba lagi</string>
+    <string name="backup_preview_title">Pratinjau lokal saja</string>
+    <string name="backup_preview_message">Layanan cadangan belum terhubung. Tidak ada berkas yang dibaca atau ditulis.</string>
+    <string name="backup_history_section">Riwayat cadangan</string>
+    <string name="backup_empty_title">Belum ada riwayat cadangan</string>
+    <string name="backup_empty_description">Belum ada cadangan yang tercatat.</string>
+    <string name="backup_last_run">Cadangan terakhir</string>
+    <string name="backup_create_unavailable">Pembuatan cadangan belum tersedia sampai layanan cadangan terhubung.</string>
+    <string name="backup_create">Buat cadangan</string>
+    <string name="backup_back_to_settings">Kembali ke pengaturan</string>
+</resources>

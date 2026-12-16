@@ -1,0 +1,25 @@
+<resources>
+    <string name="channels_title">Channels and bot pool</string>
+    <string name="channels_loading">Loading local channel status</string>
+    <string name="channels_error_title">Channel status unavailable</string>
+    <string name="channels_error_message">The local preview could not be loaded. Try again.</string>
+    <string name="channels_retry">Try again</string>
+    <string name="channels_preview_title">Local preview only</string>
+    <string name="channels_preview_message">No Telegram channels or bots are connected. This sample does not contact Telegram or enable transfers.</string>
+    <string name="channels_pool_section">Bot pool health</string>
+    <string name="channels_pool_not_configured">Not configured</string>
+    <string name="channels_pool_healthy">Healthy</string>
+    <string name="channels_pool_degraded">Needs attention</string>
+    <string name="channels_pool_offline">Offline</string>
+    <string name="channels_bot_count">Ready bots: %1$d of %2$d</string>
+    <string name="channels_profile_section">Transfer profile</string>
+    <string name="channels_profile_conservative">Conservative</string>
+    <string name="channels_profile_description">A safe default is shown for reference; no transfer service is configured.</string>
+    <string name="channels_list_section">Storage channels</string>
+    <string name="channels_empty_title">No channels configured</string>
+    <string name="channels_empty_description">Connect a channel only after account and storage services are available.</string>
+    <string name="channels_add_disabled">Add channel unavailable</string>
+    <string name="channels_status_ready">Ready</string>
+    <string name="channels_status_offline">Offline</string>
+    <string name="channels_status_attention">Needs attention</string>
+</resources>

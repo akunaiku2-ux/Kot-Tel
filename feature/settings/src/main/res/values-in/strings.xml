@@ -1,0 +1,22 @@
+<resources>
+    <string name="settings_storage_error_title">Pengaturan tidak dapat dimuat</string>
+    <string name="settings_storage_error_message">TG Cloud memakai setelan sementara. Perubahan mungkin tidak tersimpan hingga penyimpanan lokal tersedia.</string>
+    <string name="settings_storage_error_retry">Coba lagi memuat pengaturan</string>
+    <string name="settings_storage_section">Penyimpanan</string>
+    <string name="settings_open_cache">Buka pratinjau cache</string>
+    <string name="settings_service_previews_section">Pratinjau layanan lokal</string>
+    <string name="settings_open_backup">Buka pratinjau cadangan</string>
+    <string name="settings_open_torrent">Buka pratinjau unduhan tautan</string>
+    <string name="settings_open_sync">Buka pratinjau sinkronisasi</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme_section">Tampilan</string>
+    <string name="settings_theme_system">Ikuti setelan perangkat</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Gunakan warna dinamis</string>
+    <string name="settings_dynamic_color_description">Gunakan palet warna perangkat bila tersedia.</string>
+    <string name="settings_privacy_title">Pemberitahuan penyimpanan pihak ketiga</string>
+    <string name="settings_privacy_message">Telegram adalah layanan pihak ketiga yang ketersediaan dan kebijakannya dapat berubah. Simpan ekspor indeks lokal yang terpisah dan cadangan tersendiri untuk berkas penting.</string>
+    <string name="settings_about_title">Tentang TG Cloud</string>
+    <string name="settings_about_message">Pratinjau pengembang 0.1.0. Adaptor akun, drive, dan layanan platform masih diintegrasikan. Belum ada data produksi yang terhubung.</string>
+</resources>

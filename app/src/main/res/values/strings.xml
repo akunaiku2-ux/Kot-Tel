@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">TG Cloud</string>
+    <string name="app_loading">Loading your workspace</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_channels">Channels</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_settings">Settings</string>
+</resources>

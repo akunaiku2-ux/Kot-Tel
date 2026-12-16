@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">TG Cloud</string>
+    <string name="app_loading">Memuat ruang kerja</string>
+    <string name="nav_drive">Drive</string>
+    <string name="nav_transfers">Transfer</string>
+    <string name="nav_channels">Kanal</string>
+    <string name="nav_accounts">Akun</string>
+    <string name="nav_settings">Pengaturan</string>
+</resources>

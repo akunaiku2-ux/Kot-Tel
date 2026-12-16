@@ -12,6 +12,10 @@ fi
 : "${KEYSTORE_PASSWORD:?Set KEYSTORE_PASSWORD in the environment.}"
 : "${KEY_ALIAS:?Set KEY_ALIAS in the environment.}"
 : "${KEY_PASSWORD:?Set KEY_PASSWORD in the environment.}"
+if [[ ! -f "$ANDROID_KEYSTORE_PATH" || ! -r "$ANDROID_KEYSTORE_PATH" ]]; then
+  echo "Release keystore not found or unreadable: $ANDROID_KEYSTORE_PATH" >&2
+  exit 2
+fi
 
 ./gradlew --no-daemon :app:assembleRelease
 source_apk="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"

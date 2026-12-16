@@ -1,0 +1,15 @@
+<resources>
+    <string name="torrent_title">Link downloads</string>
+    <string name="torrent_loading">Loading local link task summary</string>
+    <string name="torrent_error_title">Link task summary unavailable</string>
+    <string name="torrent_error_message">The local preview could not be loaded. Try again.</string>
+    <string name="torrent_retry">Try again</string>
+    <string name="torrent_preview_title">Local preview only</string>
+    <string name="torrent_preview_message">The link service is not connected. No link was parsed and no download was started.</string>
+    <string name="torrent_tasks_section">Link tasks</string>
+    <string name="torrent_empty_title">No link tasks</string>
+    <string name="torrent_empty_description">No link tasks are available yet.</string>
+    <string name="torrent_add_unavailable">Adding links is unavailable until a link service is connected.</string>
+    <string name="torrent_add_link">Add a link</string>
+    <string name="torrent_back_to_settings">Back to settings</string>
+</resources>

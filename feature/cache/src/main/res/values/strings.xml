@@ -1,0 +1,15 @@
+<resources>
+    <string name="cache_title">Cache</string>
+    <string name="cache_loading">Loading local cache summary</string>
+    <string name="cache_error_title">Cache summary unavailable</string>
+    <string name="cache_error_message">The local preview could not be loaded. Try again.</string>
+    <string name="cache_retry">Try again</string>
+    <string name="cache_preview_title">Local preview only</string>
+    <string name="cache_preview_message">The cache service is not connected. No files were inspected, cleared, or changed.</string>
+    <string name="cache_empty_title">Cache data is not connected</string>
+    <string name="cache_empty_description">A local cache service must be available before TG Cloud can show storage usage.</string>
+    <string name="cache_usage_section">Cache usage</string>
+    <string name="cache_clear">Clear cache</string>
+    <string name="cache_clear_unavailable">Clearing is unavailable until a cache service is connected.</string>
+    <string name="cache_back_to_settings">Back to settings</string>
+</resources>

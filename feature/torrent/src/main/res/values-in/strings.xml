@@ -1,0 +1,15 @@
+<resources>
+    <string name="torrent_title">Unduhan tautan</string>
+    <string name="torrent_loading">Memuat ringkasan tugas tautan lokal</string>
+    <string name="torrent_error_title">Ringkasan tugas tautan tidak tersedia</string>
+    <string name="torrent_error_message">Pratinjau lokal tidak dapat dimuat. Coba lagi.</string>
+    <string name="torrent_retry">Coba lagi</string>
+    <string name="torrent_preview_title">Pratinjau lokal saja</string>
+    <string name="torrent_preview_message">Layanan tautan belum terhubung. Tidak ada tautan yang diproses dan unduhan tidak dimulai.</string>
+    <string name="torrent_tasks_section">Tugas tautan</string>
+    <string name="torrent_empty_title">Belum ada tugas tautan</string>
+    <string name="torrent_empty_description">Belum ada tugas tautan.</string>
+    <string name="torrent_add_unavailable">Penambahan tautan belum tersedia sampai layanan tautan terhubung.</string>
+    <string name="torrent_add_link">Tambahkan tautan</string>
+    <string name="torrent_back_to_settings">Kembali ke pengaturan</string>
+</resources>

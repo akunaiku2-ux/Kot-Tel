@@ -1,0 +1,22 @@
+<resources>
+    <string name="settings_storage_error_title">Settings could not be loaded</string>
+    <string name="settings_storage_error_message">TG Cloud is using temporary default settings. Changes may not persist until local storage is available.</string>
+    <string name="settings_storage_error_retry">Retry settings</string>
+    <string name="settings_storage_section">Storage</string>
+    <string name="settings_open_cache">Open cache preview</string>
+    <string name="settings_service_previews_section">Local service previews</string>
+    <string name="settings_open_backup">Open backup preview</string>
+    <string name="settings_open_torrent">Open link downloads preview</string>
+    <string name="settings_open_sync">Open sync preview</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_section">Appearance</string>
+    <string name="settings_theme_system">Follow device setting</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Use dynamic color</string>
+    <string name="settings_dynamic_color_description">Use the device color palette when available.</string>
+    <string name="settings_privacy_title">Third-party storage notice</string>
+    <string name="settings_privacy_message">Telegram is a third-party service whose availability and policies may change. Keep an independent local index export and a separate backup of important files.</string>
+    <string name="settings_about_title">About TG Cloud</string>
+    <string name="settings_about_message">Developer preview 0.1.0. Account, drive, and platform-service adapters are still being integrated. No production data is connected.</string>
+</resources>

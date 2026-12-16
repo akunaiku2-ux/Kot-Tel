@@ -12,8 +12,16 @@ Diperiksa 2026-12-15 UTC. Label bukti: **[DARI-DOKUMENTASI]** sumber publik resm
 | Dagger Hilt | 2.61 | [DARI-DOKUMENTASI] latest GitHub release google/dagger `dagger-2.61` saat diperiksa. Hilt plugin + KSP compiler dipasang lewat convention; app memakai `@HiltAndroidApp`. |
 | AndroidX Hilt Work | 1.4.0 | [REQUEST-AGEN-B] pin stabil yang diminta berdasar riset dokumentasi B; app memakai HiltWorkerFactory. CI PR #6 run `49494133102` memvalidasi resolusi/kompilasi; modul B masih memakai alias namespaced dengan nilai sama. |
 | WorkManager | 2.12.0 | [REQUEST-AGEN-B] pin stabil yang diminta berdasar riset dokumentasi B; app memakai `work-runtime-ktx` dan `Configuration.Provider`. CI PR #6 run `49494133102` memvalidasi resolusi/kompilasi. |
-| Robolectric | 4.18.1 | [TERVERIFIKASI-KODE] latest release tag `robolectric-4.18.1` diperiksa via GitHub API; dipakai hanya untuk Compose semantics/UI tests JVM di `:core:designsystem`. CI run `49496028509` memvalidasi kompatibilitas dengan Compose BOM 2026.12.00. |
+| Robolectric | 4.18.1 | [TERVERIFIKASI-KODE] latest release tag `robolectric-4.18.1` diperiksa via GitHub API; dipakai untuk Compose semantics/UI tests JVM di `:core:designsystem` dan app/features. Run `49496028509` memvalidasi Design System; CI run PR #13 `49610710687` memvalidasi tests shell dan feature pada head `55e55b7`. |
 | Compose BOM | 2026.12.00 | [TERVERIFIKASI-KODE] Compose Samples menggunakan versi ini. Meliputi Compose 1.13.1 / Material 3 1.5.0 menurut catatan rilis yang ditinjau. |
+| Navigation Compose | 2.10.2 | [DARI-DOKUMENTASI] POM AndroidX tersedia; type-safe `@Serializable` routes didukung sejak 2.8.0. Route app/features dikompilasi dan diuji pada CI PR #13 run `49610710687` (head `55e55b7`). |
+| Lifecycle runtime Compose | 2.11.1 | [DARI-DOKUMENTASI] POM tersedia untuk `collectAsStateWithLifecycle`. Lifecycle 2.8+ memindahkan `viewModelScope` ke artifact utama; tidak menambah `lifecycle-viewmodel-ktx` yang kosong. |
+| AndroidX Hilt ViewModel Compose | 1.4.0 | [DARI-DOKUMENTASI] POM/package API tersedia untuk `hiltViewModel()`; app shell dan feature ViewModels dikompilasi/diuji oleh CI PR #13 run `49610710687` (head `55e55b7`). |
+| Kotlin serialization JSON / plugin | 1.13.0 / Kotlin 2.4.10 | [DARI-DOKUMENTASI] POM JSON dan marker plugin tersedia; plugin serialization dipasang pada app untuk route bertipe. |
+| DataStore Preferences | 1.3.0 | [DARI-DOKUMENTASI] POM dan `PreferenceDataStoreFactory` API tersedia; hanya menyimpan onboarding/theme, bukan API credentials. |
+| Coil Compose / network OkHttp | 3.3.0 | [TERVERIFIKASI-KODE] Coil README menyebut artifact dan API AsyncImage; dependency dipakai untuk thumbnail file. |
+| LeakCanary | 3.0-alpha-9 | [DARI-DOKUMENTASI] artifact tersedia; dependency hanya `debugImplementation`. |
+| Coroutines test | 1.11.0 | [DARI-DOKUMENTASI] POM tersedia; dipakai test local auth fake. |
 | Compile / target SDK | 37.1 / 37 | [HASIL-EKSPERIMEN] PR CI pertama menemukan Compose 1.13.1 AAR memerlukan compileSdk 37.1. AGP DSL memakai `release(37) { minorApiLevel = 1 }`; targetSdk tetap 37. |
 | minSdk | 26 | Kebutuhan proyek. |
 | Resource IDs | `android.nonFinalResIds=true` | [TERVERIFIKASI-LOG CI] `:app:minifyReleaseWithR8` di `main` gagal `Optimized resource shrinking requires non-final IDs` bila `false` (run `49531475292`, job `152499231360`). AGP 9 + R8 optimized resource shrinking mensyaratkan ID non-final. |

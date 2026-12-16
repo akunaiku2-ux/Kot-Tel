@@ -176,7 +176,7 @@ public class InMemoryUploadPartLedger : UploadPartLedger {
     override suspend fun listForReconciliation(): List<UploadPartRecord> = synchronized(lock) {
         entries.values
             .filter { it.state == UploadPartState.SENDING || it.state == UploadPartState.OUTCOME_UNKNOWN }
-            .map(Entry::toRecord)
+            .map { it.toRecord() }
             .sortedBy { it.identity.key.fileId.value + ":" + it.identity.key.partIndex.value }
     }
 

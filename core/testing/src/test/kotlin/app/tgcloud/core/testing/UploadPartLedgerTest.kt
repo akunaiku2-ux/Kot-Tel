@@ -71,7 +71,7 @@ public class UploadPartLedgerTest {
             },
         )
 
-        val changed = part.copy(storedSha256 = Sha256Digest("b".repeat(64)))
+        val changed = part.copy(storedSha256 = Sha256Digest("c".repeat(64)))
         assertEquals(
             UploadPartClaimResult.IdentityConflict,
             runImmediate {
