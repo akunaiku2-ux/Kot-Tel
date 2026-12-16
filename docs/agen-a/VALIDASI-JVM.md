@@ -8,7 +8,7 @@ Dijalankan 2026-12-15 UTC pada branch Agen A. Ini **bukan** Gradle Android, Robo
 - Kompiler: paket npm `kotlin-compiler@2.4.10`, sama dengan Kotlin version catalog proyek.
 - JUnit 4.13.2 dan Hamcrest 3.0: JAR di dalam paket npm `@vscjava/java-language-server@0.1.2`.
 - Kompilasi strict (`-Xexplicit-api=strict -jvm-target 17`) lulus untuk modul JVM `model`, `common`, `telegram`, `botpool`, `chunk`, `security`, `index`, `sync`, `testing`, dan **hanya interface** `database/Repositories.kt`. Setiap modul dikompilasi ke JAR terpisah sesuai urutan dependensi.
-- JUnitCore: 14 tes `core:testing` lulus (termasuk tiga tes persaingan claim dan rekonsiliasi fake) dan 11 tes `core:chunk` (mapper, planner, SHA-256) lulus. Ada warning nama parameter `Continuation.resumeWith` pada helper test `SuspendTest.kt`; bukan kegagalan. Tes threaded fake bukan bukti keamanan database persisten atau multi-proses.
+- JUnitCore: 14 tes `core:testing` lulus (termasuk tiga tes persaingan claim dan rekonsiliasi fake) dan 16 tes `core:chunk` (mapper, planner, SHA-256, borrowed slice) lulus. Ada warning nama parameter `Continuation.resumeWith` pada helper test `SuspendTest.kt`; bukan kegagalan. Tes threaded fake bukan bukti keamanan database persisten atau multi-proses.
 
 ## Reproduksi
 
@@ -55,10 +55,11 @@ java -cp "$dir/testing-tests.jar:$cp:$JUNIT:$HAM" org.junit.runner.JUnitCore \
   core/chunk/src/test/kotlin/app/tgcloud/core/chunk/PlaintextSha256Test.kt \
   core/chunk/src/test/kotlin/app/tgcloud/core/chunk/PartPlanTest.kt \
   core/chunk/src/test/kotlin/app/tgcloud/core/chunk/PlaintextRangeMappingTest.kt \
+  core/chunk/src/test/kotlin/app/tgcloud/core/chunk/BorrowedByteSliceTest.kt \
   -include-runtime -d "$dir/chunk-tests.jar"
 java -cp "$dir/chunk-tests.jar:$cp:$JUNIT:$HAM" org.junit.runner.JUnitCore \
   app.tgcloud.core.chunk.PlaintextSha256Test app.tgcloud.core.chunk.PartPlanTest \
-  app.tgcloud.core.chunk.PlaintextRangeMappingTest
+  app.tgcloud.core.chunk.PlaintextRangeMappingTest app.tgcloud.core.chunk.BorrowedByteSliceTest
 ```
 
 Hasil harus diperbarui saat source atau dependencies berubah. Verifikasi Android/Room tetap menggunakan CI yang mencakup task relevan, serta device/emulator bila diperlukan.
