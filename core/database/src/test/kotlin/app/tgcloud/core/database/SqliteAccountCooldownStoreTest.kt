@@ -3,6 +3,7 @@ package app.tgcloud.core.database
 import android.content.Context
 import app.tgcloud.core.model.AccountCooldown
 import app.tgcloud.core.model.AccountCooldownReason
+import app.tgcloud.core.model.TelegramAccount
 import app.tgcloud.core.model.TelegramAccountId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -61,6 +62,36 @@ public class SqliteAccountCooldownStoreTest {
             runImmediate { store.clear(cooldownB.accountId) }
             assertNull(runImmediate { store.get(cooldownB.accountId) })
             assertEquals(listOf(updated), runImmediate { store.list() })
+        }
+    }
+
+    @Test
+    public fun deletingAccountDoesNotDeleteCooldownAndPreservesNegativeEpochPrecision() {
+        val id = TelegramAccountId("account-é-1")
+        val account = TelegramAccount(
+            id = id,
+            label = "Test account",
+            enabled = true,
+            createdAt = Instant.ofEpochSecond(-2L, 1L),
+            updatedAt = Instant.ofEpochSecond(-1L, 999_999_999L),
+        )
+        val cooldown = AccountCooldown(
+            accountId = id,
+            resumeAt = Instant.ofEpochSecond(-1L, 999_999_999L),
+            reason = AccountCooldownReason.MANUAL,
+        )
+        SqliteTelegramAccountStore(context).use { accounts ->
+            SqliteAccountCooldownStore(context).use { cooldowns ->
+                runImmediate { accounts.upsert(account) }
+                runImmediate { cooldowns.put(cooldown) }
+                assertEquals(account, runImmediate { accounts.get(id) })
+                runImmediate { accounts.remove(id) }
+                assertNull(runImmediate { accounts.get(id) })
+                assertEquals(cooldown, runImmediate { cooldowns.get(id) })
+            }
+        }
+        SqliteAccountCooldownStore(context).use { reopened ->
+            assertEquals(cooldown, runImmediate { reopened.get(id) })
         }
     }
 

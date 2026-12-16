@@ -4,6 +4,8 @@ Terakhir diperbarui: 2026-12-15 UTC.
 
 ## Posisi
 
+- Checkpoint terbaru: CI `49706812170` pada `554a244` gagal di lint worker; anotasi tidak menunjukkan penyebab spesifik. C PR #13 head `defb123` masih OPEN. Ditambahkan definisi tes SQLite draft untuk cooldown yang tetap ada setelah akun dihapus, ID non-ASCII dan timestamp epoch negatif nanodetik. Tes Robolectric ini belum dijalankan; eksperimen desktop SQLite 3.40.1 memakai DDL aktual dan membuktikan round-trip SQL terkait, bukan perilaku adapter Android atau Room.
+
 - Checkpoint 2026-12-16 UTC: PR #13 C masih OPEN pada `3042a9d`; PR #14 head `8220e33` run `49700432154` gagal dengan stack Android lint, penyebab spesifik tidak tampak dalam anotasi. Jangan mengasumsikan semua kegagalan lint adalah Metaspace. Issue #2/#7/#8 sudah dibaca; inbox A tidak ada. Blocker B di main tetap terbuka meskipun fix callable reference ada di branch A dan C.
 - `ROOM-MIGRATION-PLAN.md` sekarang memuat invarian preservasi seluruh field v1/v2, cooldown orphan, pemetaan ID teks ke rowid FTS, eksklusi penulis, WAL/crash/recovery dan kebijakan query FTS yang belum diputuskan. Satu definisi tes Room menambah kasus tombstone/restore, nama duplikat dan upsert berulang. Tes Room baru **belum dijalankan**; smoke setara dengan Python desktop SQLite 3.40.1 FTS4 lulus, bukan bukti Room/Android.
 
